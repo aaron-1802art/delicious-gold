@@ -39,8 +39,8 @@ export function Navbar({
         style={{
           backgroundColor: '#1f1510',
           color: '#f5ebd6',
-          fontSize: 12,
-          padding: '8px 16px',
+          fontSize: 11.5,
+          padding: '7px 14px',
           textAlign: 'center',
           letterSpacing: '0.03em',
           display: 'flex',
@@ -62,7 +62,7 @@ export function Navbar({
       {/* Main Sticky Navigation */}
       <div
         style={{
-          backgroundColor: 'rgba(250, 247, 242, 0.92)',
+          backgroundColor: 'rgba(250, 247, 242, 0.94)',
           backdropFilter: 'blur(12px)',
           borderBottom: '1px solid var(--border-warm)',
         }}
@@ -73,8 +73,8 @@ export function Navbar({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            height: 74,
-            gap: 16,
+            height: 68,
+            gap: 12,
           }}
         >
           {/* Brand Mark */}
@@ -90,14 +90,14 @@ export function Navbar({
               color: 'inherit',
               display: 'flex',
               alignItems: 'center',
-              gap: 10,
+              gap: 9,
               flexShrink: 0,
             }}
           >
             <div
               style={{
-                width: 38,
-                height: 38,
+                width: 36,
+                height: 36,
                 borderRadius: '50%',
                 background: 'linear-gradient(135deg, #c69336 0%, #8f6216 100%)',
                 color: '#fff',
@@ -105,7 +105,7 @@ export function Navbar({
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontFamily: 'var(--font-serif)',
-                fontSize: 20,
+                fontSize: 19,
                 fontWeight: 700,
                 boxShadow: '0 4px 12px rgba(159, 112, 31, 0.25)',
               }}
@@ -114,7 +114,7 @@ export function Navbar({
             </div>
             <div>
               <div
-                className="font-serif"
+                className="font-serif brand-title-mobile"
                 style={{
                   fontSize: 22,
                   fontWeight: 700,
@@ -126,6 +126,7 @@ export function Navbar({
                 DELICIOUS GOLD
               </div>
               <div
+                className="brand-subtitle-mobile-hide"
                 style={{
                   fontSize: 10,
                   letterSpacing: '0.18em',
@@ -139,7 +140,7 @@ export function Navbar({
             </div>
           </a>
 
-          {/* Category Navigation Links */}
+          {/* Desktop Category Navigation Links */}
           <nav
             className="hide-mobile"
             style={{ display: 'flex', alignItems: 'center', gap: 20 }}
@@ -172,7 +173,7 @@ export function Navbar({
           </nav>
 
           {/* Search + Wishlist + Cart Actions */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <div
               className="hide-mobile"
               style={{
@@ -211,10 +212,11 @@ export function Navbar({
             <button
               onClick={onToggleWishlistFilter}
               title="Saved Wishlist"
+              aria-label="Saved Wishlist"
               style={{
                 position: 'relative',
-                width: 40,
-                height: 40,
+                width: 38,
+                height: 38,
                 borderRadius: '50%',
                 border: `1px solid ${onlyWishlist ? '#b8862d' : 'var(--border-warm)'}`,
                 backgroundColor: onlyWishlist ? '#f5ebd6' : '#ffffff',
@@ -223,17 +225,18 @@ export function Navbar({
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
+                flexShrink: 0,
               }}
             >
-              <Heart size={18} fill={onlyWishlist ? '#9e2a2b' : 'none'} />
+              <Heart size={17} fill={onlyWishlist ? '#9e2a2b' : 'none'} />
               {wishlistCount > 0 && (
                 <span
                   style={{
                     position: 'absolute',
                     top: -4,
                     right: -4,
-                    minWidth: 18,
-                    height: 18,
+                    minWidth: 17,
+                    height: 17,
                     borderRadius: 999,
                     backgroundColor: '#9e2a2b',
                     color: '#fff',
@@ -252,11 +255,12 @@ export function Navbar({
 
             <button
               onClick={onOpenCart}
+              aria-label="Open Royal Bag"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 8,
-                padding: '9px 15px',
+                gap: 7,
+                padding: '8px 12px',
                 borderRadius: 999,
                 border: '1px solid #1f1510',
                 backgroundColor: '#1f1510',
@@ -264,10 +268,11 @@ export function Navbar({
                 fontSize: 13,
                 fontWeight: 600,
                 cursor: 'pointer',
+                flexShrink: 0,
               }}
             >
               <ShoppingBag size={16} color="#e2b857" />
-              <span>Bag</span>
+              <span className="hide-mobile">Bag</span>
               <span
                 style={{
                   minWidth: 20,
@@ -286,6 +291,46 @@ export function Navbar({
                 {cartCount}
               </span>
             </button>
+          </div>
+        </div>
+
+        {/* Mobile Search Bar */}
+        <div
+          className="mobile-only container"
+          style={{ paddingBottom: 10 }}
+        >
+          <div style={{ position: 'relative', width: '100%' }}>
+            <Search
+              size={15}
+              style={{
+                position: 'absolute',
+                left: 13,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: '#8a7a6e',
+              }}
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => {
+                onSearchChange(e.target.value);
+                if (e.target.value.trim()) {
+                  document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+              placeholder="Search Royal Ajwa, Medjool, Saffron, Hampers..."
+              style={{
+                width: '100%',
+                padding: '9px 14px 9px 36px',
+                borderRadius: 999,
+                border: '1px solid var(--border-warm)',
+                backgroundColor: '#ffffff',
+                fontSize: 13.5,
+                color: '#1f1510',
+                outline: 'none',
+              }}
+            />
           </div>
         </div>
       </div>

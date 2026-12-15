@@ -44,17 +44,16 @@ export function ProductModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
+        className="product-modal-grid"
         style={{
           width: '100%',
           maxWidth: 880,
           maxHeight: '90vh',
           overflowY: 'auto',
           backgroundColor: '#faf7f2',
-          borderRadius: 22,
+          borderRadius: 20,
           border: '1px solid var(--border-warm)',
           boxShadow: '0 32px 72px rgba(20, 12, 8, 0.35)',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
           position: 'relative',
         }}
       >
@@ -83,9 +82,9 @@ export function ProductModal({
 
         {/* Image Column */}
         <div
+          className="product-modal-img-col"
           style={{
             background: product.accentGradient,
-            minHeight: 320,
             position: 'relative',
           }}
         >
@@ -112,7 +111,7 @@ export function ProductModal({
         </div>
 
         {/* Details Column */}
-        <div style={{ padding: '28px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div style={{ padding: '22px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span
               style={{

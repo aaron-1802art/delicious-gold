@@ -317,7 +317,7 @@ export function CartDrawer({
         {items.length > 0 && (
           <div
             style={{
-              padding: '16px 20px 20px',
+              padding: '16px 20px calc(20px + env(safe-area-inset-bottom))',
               backgroundColor: '#ffffff',
               borderTop: '1px solid var(--border-warm)',
             }}

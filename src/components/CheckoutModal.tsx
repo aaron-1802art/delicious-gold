@@ -185,7 +185,7 @@ export function CheckoutModal({
               </h2>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div className="checkout-two-col">
               <input
                 type="text"
                 placeholder="Full Name *"
@@ -202,7 +202,7 @@ export function CheckoutModal({
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div className="checkout-two-col">
               <input
                 type="email"
                 placeholder="Email (for tracking)"
@@ -239,7 +239,7 @@ export function CheckoutModal({
               <div style={{ fontSize: 12, fontWeight: 700, color: '#5a4c42', marginBottom: 8 }}>
                 SELECT PAYMENT METHOD
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+              <div className="checkout-pay-grid">
                 {[
                   { id: 'COD' as const, label: 'Cash on Delivery', icon: Truck },
                   { id: 'UPI' as const, label: 'UPI / GPay', icon: Smartphone },

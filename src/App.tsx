@@ -259,7 +259,10 @@ export function App() {
               >
                 {onlyWishlist ? 'SAVED WISHLIST' : 'CURATED HARVEST CATALOGUE'}
               </div>
-              <h2 className="font-serif" style={{ margin: 0, fontSize: 38, lineHeight: 1.1 }}>
+              <h2
+                className="font-serif"
+                style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 38px)', lineHeight: 1.1 }}
+              >
                 {onlyWishlist
                   ? 'Your Saved Favorites'
                   : activeCategory === 'All'
@@ -323,16 +326,8 @@ export function App() {
             </div>
           </div>
 
-          {/* Category Filter Pills */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              flexWrap: 'wrap',
-              marginBottom: 26,
-            }}
-          >
+          {/* Category Filter Pills (scrollable strip on mobile) */}
+          <div className="category-pills-row" style={{ marginBottom: 24 }}>
             {CATEGORIES.map((cat) => {
               const active = !onlyWishlist && activeCategory === cat;
               return (
@@ -389,13 +384,7 @@ export function App() {
               </button>
             </div>
           ) : (
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(275px, 1fr))',
-                gap: 22,
-              }}
-            >
+            <div className="catalog-grid">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -455,24 +444,28 @@ export function App() {
         <div
           style={{
             position: 'fixed',
-            bottom: 22,
+            bottom: 18,
             left: '50%',
             transform: 'translateX(-50%)',
+            width: 'max-content',
+            maxWidth: 'calc(100vw - 28px)',
             backgroundColor: '#1f1510',
             color: '#faf7f2',
-            padding: '10px 18px',
+            padding: '10px 16px',
             borderRadius: 999,
             border: '1px solid #b8862d',
             boxShadow: '0 14px 32px rgba(20, 12, 8, 0.3)',
-            fontSize: 13,
+            fontSize: 12.5,
             fontWeight: 600,
             zIndex: 90,
             display: 'flex',
             alignItems: 'center',
             gap: 8,
+            textAlign: 'center',
           }}
         >
-          <CheckCircle2 size={15} color="#e5bd67" /> {toast}
+          <CheckCircle2 size={15} color="#e5bd67" style={{ flexShrink: 0 }} />
+          <span>{toast}</span>
         </div>
       )}
     </div>

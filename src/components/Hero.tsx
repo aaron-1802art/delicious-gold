@@ -15,17 +15,7 @@ export function Hero({ onExploreCategory }: HeroProps) {
         borderBottom: '1px solid var(--border-warm)',
       }}
     >
-      <div
-        className="container"
-        style={{
-          paddingTop: 52,
-          paddingBottom: 56,
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-          alignItems: 'center',
-          gap: 44,
-        }}
-      >
+      <div className="container hero-grid">
         {/* Left Editorial Copy */}
         <div>
           <div
@@ -33,14 +23,14 @@ export function Hero({ onExploreCategory }: HeroProps) {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
-              padding: '6px 14px',
+              padding: '6px 13px',
               borderRadius: 999,
               backgroundColor: '#efe2c7',
               color: '#7c5514',
-              fontSize: 11.5,
+              fontSize: 11,
               fontWeight: 700,
-              letterSpacing: '0.1em',
-              marginBottom: 18,
+              letterSpacing: '0.09em',
+              marginBottom: 14,
             }}
           >
             NEW SEASON HARVEST • AL-MADINAH &amp; KASHMIR
@@ -50,8 +40,8 @@ export function Hero({ onExploreCategory }: HeroProps) {
             className="font-serif"
             style={{
               margin: 0,
-              fontSize: 'clamp(42px, 5.2vw, 64px)',
-              lineHeight: 1.04,
+              fontSize: 'clamp(34px, 5.2vw, 64px)',
+              lineHeight: 1.05,
               fontWeight: 700,
               color: '#1f1510',
               letterSpacing: '-0.01em',
@@ -63,10 +53,10 @@ export function Hero({ onExploreCategory }: HeroProps) {
 
           <p
             style={{
-              marginTop: 18,
-              marginBottom: 28,
-              fontSize: 16,
-              lineHeight: 1.65,
+              marginTop: 14,
+              marginBottom: 24,
+              fontSize: 'clamp(14.5px, 2vw, 16px)',
+              lineHeight: 1.6,
               color: '#5a4c42',
               maxWidth: 530,
             }}
@@ -76,7 +66,7 @@ export function Hero({ onExploreCategory }: HeroProps) {
             delivered across India.
           </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <button
               className="btn-gold"
               onClick={() => {
@@ -99,13 +89,11 @@ export function Hero({ onExploreCategory }: HeroProps) {
 
           {/* Trust Bar */}
           <div
+            className="hero-trust-grid"
             style={{
-              marginTop: 34,
-              paddingTop: 22,
+              marginTop: 28,
+              paddingTop: 18,
               borderTop: '1px solid var(--border-warm)',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))',
-              gap: 14,
             }}
           >
             {[
@@ -116,8 +104,8 @@ export function Hero({ onExploreCategory }: HeroProps) {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 9 }}>
-                  <Icon size={17} color="#a8741e" style={{ marginTop: 2, flexShrink: 0 }} />
+                <div key={item.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+                  <Icon size={16} color="#a8741e" style={{ marginTop: 2, flexShrink: 0 }} />
                   <div>
                     <div style={{ fontSize: 12.5, fontWeight: 700, color: '#1f1510' }}>
                       {item.title}
@@ -135,11 +123,11 @@ export function Hero({ onExploreCategory }: HeroProps) {
           <div
             style={{
               position: 'relative',
-              borderRadius: 24,
+              borderRadius: 20,
               overflow: 'hidden',
               background: 'linear-gradient(145deg, #2b1d14 0%, #4d321d 100%)',
-              boxShadow: '0 28px 60px rgba(31, 21, 16, 0.18)',
-              aspectRatio: '4 / 3.4',
+              boxShadow: '0 24px 52px rgba(31, 21, 16, 0.16)',
+              aspectRatio: '4 / 3.2',
             }}
           >
             <img
@@ -157,7 +145,7 @@ export function Hero({ onExploreCategory }: HeroProps) {
                 position: 'absolute',
                 inset: 0,
                 background:
-                  'linear-gradient(180deg, rgba(20,12,8,0.05) 45%, rgba(20,12,8,0.78) 100%)',
+                  'linear-gradient(180deg, rgba(20,12,8,0.05) 45%, rgba(20,12,8,0.82) 100%)',
               }}
             />
 
@@ -165,28 +153,35 @@ export function Hero({ onExploreCategory }: HeroProps) {
             <div
               style={{
                 position: 'absolute',
-                bottom: 20,
-                left: 20,
-                right: 20,
+                bottom: 14,
+                left: 14,
+                right: 14,
                 display: 'flex',
                 alignItems: 'flex-end',
                 justifyContent: 'space-between',
-                gap: 12,
+                gap: 10,
                 color: '#faf7f2',
               }}
             >
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <div
                   style={{
-                    fontSize: 10.5,
-                    letterSpacing: '0.16em',
+                    fontSize: 10,
+                    letterSpacing: '0.15em',
                     color: '#e5bd67',
                     fontWeight: 700,
                   }}
                 >
                   SIGNATURE SELECTION
                 </div>
-                <div className="font-serif" style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.15 }}>
+                <div
+                  className="font-serif"
+                  style={{
+                    fontSize: 'clamp(19px, 3.6vw, 26px)',
+                    fontWeight: 700,
+                    lineHeight: 1.12,
+                  }}
+                >
                   Medina Royal Ajwa — 500g Jar
                 </div>
               </div>
@@ -194,7 +189,7 @@ export function Hero({ onExploreCategory }: HeroProps) {
                 style={{
                   backgroundColor: 'rgba(250, 247, 242, 0.96)',
                   color: '#1f1510',
-                  padding: '8px 14px',
+                  padding: '7px 12px',
                   borderRadius: 12,
                   textAlign: 'right',
                   flexShrink: 0,
@@ -203,7 +198,7 @@ export function Hero({ onExploreCategory }: HeroProps) {
                 <div style={{ fontSize: 10, color: '#736255', textDecoration: 'line-through' }}>
                   ₹1,299
                 </div>
-                <div style={{ fontSize: 17, fontWeight: 800, color: '#9f701f' }}>₹1,050</div>
+                <div style={{ fontSize: 16, fontWeight: 800, color: '#9f701f' }}>₹1,050</div>
               </div>
             </div>
           </div>

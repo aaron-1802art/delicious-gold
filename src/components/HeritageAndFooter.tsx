@@ -25,15 +25,7 @@ export function HeritageAndFooter() {
           marginTop: 56,
         }}
       >
-        <div
-          className="container"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-            gap: 40,
-            alignItems: 'center',
-          }}
-        >
+        <div className="container heritage-grid">
           <div>
             <div
               style={{
@@ -46,7 +38,7 @@ export function HeritageAndFooter() {
             >
               OUR SOURCING PROMISE
             </div>
-            <h2 className="font-serif" style={{ margin: 0, fontSize: 40, lineHeight: 1.1 }}>
+            <h2 className="font-serif" style={{ margin: 0, fontSize: 'clamp(30px, 5vw, 40px)', lineHeight: 1.1 }}>
               From Medina Palm Groves to Your Family Table.
             </h2>
             <p style={{ marginTop: 16, fontSize: 15, lineHeight: 1.7, color: '#d7c9b6' }}>
@@ -66,19 +58,19 @@ export function HeritageAndFooter() {
               }}
             >
               <div>
-                <div className="font-serif" style={{ fontSize: 32, fontWeight: 700, color: '#e5bd67' }}>
+                <div className="font-serif" style={{ fontSize: 'clamp(22px, 5.5vw, 32px)', fontWeight: 700, color: '#e5bd67' }}>
                   48 hrs
                 </div>
                 <div style={{ fontSize: 12, color: '#d7c9b6' }}>Batch-to-jar sealing</div>
               </div>
               <div>
-                <div className="font-serif" style={{ fontSize: 32, fontWeight: 700, color: '#e5bd67' }}>
+                <div className="font-serif" style={{ fontSize: 'clamp(22px, 5.5vw, 32px)', fontWeight: 700, color: '#e5bd67' }}>
                   0%
                 </div>
                 <div style={{ fontSize: 12, color: '#d7c9b6' }}>Added sugar or glaze</div>
               </div>
               <div>
-                <div className="font-serif" style={{ fontSize: 32, fontWeight: 700, color: '#e5bd67' }}>
+                <div className="font-serif" style={{ fontSize: 'clamp(22px, 5.5vw, 32px)', fontWeight: 700, color: '#e5bd67' }}>
                   18,000+
                 </div>
                 <div style={{ fontSize: 12, color: '#d7c9b6' }}>PIN codes served</div>
@@ -137,8 +129,8 @@ export function HeritageAndFooter() {
                   onChange={(e) => setCorpEmail(e.target.value)}
                   placeholder="Enter your work or personal email"
                   style={{
-                    flex: 1,
-                    minWidth: 200,
+                    flex: '1 1 180px',
+                    minWidth: 0,
                     padding: '11px 14px',
                     borderRadius: 999,
                     border: '1px solid rgba(229, 189, 103, 0.35)',
@@ -223,11 +215,8 @@ export function HeritageAndFooter() {
         }}
       >
         <div
-          className="container"
+          className="container footer-grid"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-            gap: 28,
             paddingBottom: 28,
             borderBottom: '1px solid var(--border-warm)',
           }}
