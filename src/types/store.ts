@@ -1,45 +1,30 @@
-export type ProductCategory =
-  | 'All'
-  | 'Arabian Dates'
-  | 'Dry Fruits & Anjeer'
-  | 'Combos & Hampers';
+export type PillTone = 'emerald' | 'gold' | 'crimson';
 
 export interface Product {
   id: string;
   slug: string;
   name: string;
   weight: string;
-  category: Exclude<ProductCategory, 'All'>;
-  badge: string;
+  pillText: string;
+  pillTone: PillTone;
   subtitle: string;
+  revealNote: string;
   price: number;
   compareAtPrice?: number;
   origin: string;
   image: string;
   description: string;
   highlights: string[];
+  tasteProfile: string;
+  textureProfile: string;
+  bestFor: string;
   nutritionPer100g: {
     energy: string;
     fiber: string;
     potassium: string;
   };
-  isSignature?: boolean;
   toggleableStock?: boolean;
   defaultInStock: boolean;
-}
-
-export interface ComparisonRow {
-  attribute: string;
-  ajwa: string;
-  safawi: string;
-}
-
-export interface BulkTier {
-  variety: string;
-  origin: string;
-  pack10kg: string;
-  pack25kg: string;
-  pack100kg: string;
 }
 
 export interface CartItem {

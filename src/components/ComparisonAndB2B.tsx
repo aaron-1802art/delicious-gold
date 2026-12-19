@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   ArrowRight,
-  Award,
   Building2,
   CheckCircle2,
   Gift,
@@ -11,20 +10,28 @@ import {
   Star,
   Truck,
 } from 'lucide-react';
-import { BULK_TIERS, DATE_COMPARISON, TESTIMONIALS } from '../data/products';
-import type { InquiryMode, PolicyKey, ProductCategory } from '../types/store';
+import { SIGNATURE_PRODUCTS, SUPPLY_CITIES, TESTIMONIALS } from '../data/products';
+import type { InquiryMode, PillTone, PolicyKey, Product } from '../types/store';
 
 interface ComparisonAndB2BProps {
-  onAddById: (productId: string) => void;
+  isProductInStock: (product: Product) => boolean;
+  onAddToCart: (product: Product) => void;
+  onNotifyMe: (product: Product) => void;
   onOpenInquiry: (mode: Exclude<InquiryMode, 'notify'>) => void;
-  onSelectCategory: (cat: ProductCategory) => void;
   onOpenPolicy: (policy: PolicyKey) => void;
 }
 
+const PILL_COLORS: Record<PillTone, { bg: string; text: string }> = {
+  emerald: { bg: '#1F7A5C', text: '#FFF7EA' },
+  gold: { bg: '#EAB94D', text: '#240B13' },
+  crimson: { bg: '#D62839', text: '#FFF7EA' },
+};
+
 export function ComparisonAndB2B({
-  onAddById,
+  isProductInStock,
+  onAddToCart,
+  onNotifyMe,
   onOpenInquiry,
-  onSelectCategory,
   onOpenPolicy,
 }: ComparisonAndB2BProps) {
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -39,283 +46,163 @@ export function ComparisonAndB2B({
 
   return (
     <>
-      {/* Cream/Ivory Contrast Section: Date Comparison + Bulk Carton Pricing + B2B Banners */}
+      {/* 3-Column Date Comparison Strip + 2-Column Jewel B2B Promo Banners */}
       <section
         style={{
-          backgroundColor: '#f7f3eb',
-          color: '#120e0b',
-          padding: '64px 0',
-          borderTop: '1px solid rgba(200, 162, 90, 0.25)',
-          borderBottom: '1px solid rgba(200, 162, 90, 0.25)',
+          background: 'linear-gradient(180deg, #3B1420 0%, #240B13 100%)',
+          padding: '62px 0',
+          borderTop: '1px solid rgba(234, 185, 77, 0.22)',
+          borderBottom: '1px solid rgba(234, 185, 77, 0.22)',
         }}
       >
         <div className="container">
-          {/* Choose Your Date Comparison Card */}
-          <div style={{ textAlign: 'center', marginBottom: 28 }}>
+          <div style={{ textAlign: 'center', marginBottom: 30 }}>
             <div
               style={{
+                display: 'inline-block',
+                padding: '5px 14px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(31, 122, 92, 0.28)',
+                border: '1px solid rgba(31, 122, 92, 0.65)',
+                color: '#FFF7EA',
                 fontSize: 11,
                 fontWeight: 700,
-                letterSpacing: '0.16em',
-                color: '#9c7834',
-                marginBottom: 6,
+                letterSpacing: '0.14em',
+                marginBottom: 10,
               }}
             >
-              CURATED TASTING GUIDE
+              COMPARE OUR MEDINA HARVESTS
             </div>
-            <h2 className="font-serif" style={{ margin: 0, fontSize: 'clamp(30px, 4vw, 42px)' }}>
-              Choose Your Date: Ajwa vs. Safawi
+            <h2
+              className="font-serif"
+              style={{ margin: 0, fontSize: 'clamp(30px, 4vw, 42px)', color: '#FFF7EA' }}
+            >
+              Ajwa vs. Safawi vs. Twin Pack Combo
             </h2>
-            <p style={{ margin: '8px auto 0', maxWidth: 540, fontSize: 14.5, color: '#625448' }}>
-              Compare our flagship Al-Madinah harvests across sweetness, texture, origin, and
-              daily pairing before adding to cart.
+            <p style={{ margin: '8px auto 0', maxWidth: 540, fontSize: 14.5, color: '#E6CBB2' }}>
+              Compare taste, texture, and ideal pairing at a glance before choosing your pack.
             </p>
           </div>
 
-          <div
-            style={{
-              backgroundColor: '#ffffff',
-              borderRadius: 20,
-              border: '1px solid rgba(18, 14, 11, 0.12)',
-              boxShadow: '0 16px 40px rgba(18, 14, 11, 0.06)',
-              overflow: 'hidden',
-              marginBottom: 52,
-            }}
-          >
-            <div style={{ overflowX: 'auto' }}>
-              <table
-                style={{
-                  width: '100%',
-                  borderCollapse: 'collapse',
-                  minWidth: 520,
-                  textAlign: 'left',
-                }}
-              >
-                <thead>
-                  <tr style={{ backgroundColor: '#120e0b', color: '#f7f3eb' }}>
-                    <th
+          {/* 3-Column Date Comparison Strip */}
+          <div className="comparison-grid" style={{ marginBottom: 44 }}>
+            {SIGNATURE_PRODUCTS.map((prod) => {
+              const badge = PILL_COLORS[prod.pillTone];
+              const inStock = isProductInStock(prod);
+              return (
+                <div
+                  key={prod.id}
+                  style={{
+                    background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
+                    border: '1px solid rgba(234, 185, 77, 0.32)',
+                    borderRadius: 20,
+                    padding: '24px 22px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 14,
+                    boxShadow: '0 16px 36px rgba(15, 4, 8, 0.42)',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 8,
+                    }}
+                  >
+                    <span
                       style={{
-                        padding: '16px 20px',
-                        fontSize: 12,
-                        letterSpacing: '0.1em',
-                        color: '#c8a25a',
+                        padding: '4px 11px',
+                        borderRadius: 999,
+                        backgroundColor: badge.bg,
+                        color: badge.text,
+                        fontSize: 10.5,
+                        fontWeight: 800,
+                        letterSpacing: '0.06em',
+                        textTransform: 'uppercase',
                       }}
                     >
-                      CHARACTERISTIC
-                    </th>
-                    <th
-                      style={{
-                        padding: '16px 20px',
-                        fontFamily: 'var(--font-serif)',
-                        fontSize: 22,
-                      }}
-                    >
-                      Ajwa Dates (500g)
-                    </th>
-                    <th
-                      style={{
-                        padding: '16px 20px',
-                        fontFamily: 'var(--font-serif)',
-                        fontSize: 22,
-                      }}
-                    >
-                      Safawi Dates (500g)
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DATE_COMPARISON.map((row, idx) => (
-                    <tr
-                      key={row.attribute}
-                      style={{
-                        backgroundColor: idx % 2 === 0 ? '#ffffff' : '#faf6ee',
-                        borderBottom: '1px solid rgba(18, 14, 11, 0.08)',
-                      }}
-                    >
-                      <td
-                        style={{
-                          padding: '15px 20px',
-                          fontSize: 13.5,
-                          fontWeight: 700,
-                          color: '#120e0b',
-                        }}
-                      >
-                        {row.attribute}
-                      </td>
-                      <td style={{ padding: '15px 20px', fontSize: 13.5, color: '#473c33' }}>
-                        {row.ajwa}
-                      </td>
-                      <td style={{ padding: '15px 20px', fontSize: 13.5, color: '#473c33' }}>
-                        {row.safawi}
-                      </td>
-                    </tr>
-                  ))}
-                  <tr>
-                    <td style={{ padding: '15px 20px', fontSize: 13.5, fontWeight: 700 }}>
-                      Quick Order
-                    </td>
-                    <td style={{ padding: '14px 20px' }}>
+                      {prod.pillText}
+                    </span>
+                    <span style={{ fontSize: 16, fontWeight: 800, color: '#EAB94D' }}>
+                      ₹{prod.price.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+
+                  <h3
+                    className="font-serif"
+                    style={{ margin: 0, fontSize: 26, color: '#FFF7EA', lineHeight: 1.12 }}
+                  >
+                    {prod.name}
+                  </h3>
+
+                  <div
+                    style={{
+                      display: 'grid',
+                      gap: 10,
+                      paddingTop: 10,
+                      borderTop: '1px solid rgba(234, 185, 77, 0.18)',
+                      fontSize: 13,
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: 10.5, color: '#EAB94D', fontWeight: 700, letterSpacing: '0.1em' }}>
+                        TASTE
+                      </div>
+                      <div style={{ color: '#FFF7EA', marginTop: 2 }}>{prod.tasteProfile}</div>
+                    </div>
+                    <div>
+                      <div style={{ fontSize: 10.5, color: '#EAB94D', fontWeight: 700, letterSpacing: '0.1em' }}>
+                        TEXTURE
+                      </div>
+                      <div style={{ color: '#FFF7EA', marginTop: 2 }}>{prod.textureProfile}</div>
+                    </div>
+                    <div>
+                      <div style={{ fontSize: 10.5, color: '#EAB94D', fontWeight: 700, letterSpacing: '0.1em' }}>
+                        BEST FOR
+                      </div>
+                      <div style={{ color: '#E6CBB2', marginTop: 2 }}>{prod.bestFor}</div>
+                    </div>
+                  </div>
+
+                  <div style={{ marginTop: 'auto', paddingTop: 6 }}>
+                    {inStock ? (
                       <button
                         className="btn-gold"
-                        style={{ padding: '9px 16px', fontSize: 12.5 }}
-                        onClick={() => onAddById('ajwa-500g')}
+                        style={{ width: '100%', padding: '10px 16px' }}
+                        onClick={() => onAddToCart(prod)}
                       >
-                        Add Ajwa · ₹1,050
+                        Add {prod.weight} · ₹{prod.price.toLocaleString('en-IN')}
                       </button>
-                    </td>
-                    <td style={{ padding: '14px 20px' }}>
+                    ) : (
                       <button
-                        className="btn-outline-dark"
-                        style={{ padding: '9px 16px', fontSize: 12.5 }}
-                        onClick={() => onAddById('safawi-500g')}
+                        className="btn-outline-gold"
+                        style={{ width: '100%', padding: '10px 16px' }}
+                        onClick={() => onNotifyMe(prod)}
                       >
-                        Add Safawi · ₹1,050
+                        Notify Me on Restock
                       </button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Exotic Crate–Style Wholesale Carton Rate Table */}
-          <div id="bulk-pricing" style={{ marginBottom: 44 }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'flex-end',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: 12,
-                marginBottom: 18,
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 700,
-                    letterSpacing: '0.15em',
-                    color: '#9c7834',
-                    marginBottom: 4,
-                  }}
-                >
-                  DIRECT IMPORTER B2B RATES
+                    )}
+                  </div>
                 </div>
-                <h3 className="font-serif" style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 36px)' }}>
-                  Wholesale &amp; Bulk Carton Supply
-                </h3>
-              </div>
-              <button
-                className="btn-outline-dark"
-                onClick={() => onOpenInquiry('wholesale')}
-              >
-                Request Custom Bulk Rate <ArrowRight size={15} />
-              </button>
-            </div>
-
-            <div
-              style={{
-                backgroundColor: '#ffffff',
-                borderRadius: 18,
-                border: '1px solid rgba(18, 14, 11, 0.12)',
-                overflow: 'hidden',
-              }}
-            >
-              <div style={{ overflowX: 'auto' }}>
-                <table
-                  style={{
-                    width: '100%',
-                    borderCollapse: 'collapse',
-                    minWidth: 560,
-                    textAlign: 'left',
-                  }}
-                >
-                  <thead>
-                    <tr style={{ backgroundColor: '#efe8da', color: '#120e0b' }}>
-                      <th style={{ padding: '14px 18px', fontSize: 12, letterSpacing: '0.08em' }}>
-                        VARIETY
-                      </th>
-                      <th style={{ padding: '14px 18px', fontSize: 12, letterSpacing: '0.08em' }}>
-                        ORIGIN
-                      </th>
-                      <th style={{ padding: '14px 18px', fontSize: 12, letterSpacing: '0.08em' }}>
-                        10 KG CARTON
-                      </th>
-                      <th style={{ padding: '14px 18px', fontSize: 12, letterSpacing: '0.08em' }}>
-                        25 KG TRADER PACK
-                      </th>
-                      <th style={{ padding: '14px 18px', fontSize: 12, letterSpacing: '0.08em' }}>
-                        100 KG+ PALLET
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {BULK_TIERS.map((tier, idx) => (
-                      <tr
-                        key={tier.variety}
-                        style={{
-                          backgroundColor: idx % 2 === 0 ? '#ffffff' : '#faf6ee',
-                          borderBottom: '1px solid rgba(18, 14, 11, 0.08)',
-                        }}
-                      >
-                        <td style={{ padding: '14px 18px', fontWeight: 700, fontSize: 13.5 }}>
-                          {tier.variety}
-                        </td>
-                        <td style={{ padding: '14px 18px', fontSize: 13, color: '#625448' }}>
-                          {tier.origin}
-                        </td>
-                        <td style={{ padding: '14px 18px', fontWeight: 700, fontSize: 13.5 }}>
-                          {tier.pack10kg}
-                        </td>
-                        <td
-                          style={{
-                            padding: '14px 18px',
-                            fontWeight: 700,
-                            fontSize: 13.5,
-                            color: '#2f5e42',
-                          }}
-                        >
-                          {tier.pack25kg}
-                        </td>
-                        <td style={{ padding: '14px 18px' }}>
-                          <button
-                            onClick={() => onOpenInquiry('wholesale')}
-                            style={{
-                              background: 'none',
-                              border: '1px solid rgba(156, 120, 52, 0.45)',
-                              borderRadius: 999,
-                              padding: '5px 12px',
-                              fontSize: 12,
-                              fontWeight: 700,
-                              color: '#9c7834',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            {tier.pack100kg}
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+              );
+            })}
           </div>
 
-          {/* 2-Column B2B & Gifting Promo Banners */}
+          {/* 2-Column Jewel-Toned B2B Promo Banners */}
           <div id="b2b" className="b2b-grid">
             <div
               style={{
-                background: 'linear-gradient(145deg, #120e0b 0%, #241b14 100%)',
-                color: '#f7f3eb',
-                borderRadius: 20,
-                padding: '28px 26px',
-                border: '1px solid rgba(200, 162, 90, 0.36)',
+                background: 'linear-gradient(150deg, #7F182A 0%, #380D17 100%)',
+                border: '1px solid rgba(234, 185, 77, 0.42)',
+                borderRadius: 22,
+                padding: '30px 26px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 gap: 18,
+                boxShadow: '0 18px 40px rgba(15, 4, 8, 0.45)',
               }}
             >
               <div>
@@ -324,41 +211,47 @@ export function ComparisonAndB2B({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 8,
-                    color: '#c8a25a',
-                    fontSize: 11,
-                    fontWeight: 700,
-                    letterSpacing: '0.14em',
-                    marginBottom: 10,
+                    padding: '4px 11px',
+                    borderRadius: 999,
+                    backgroundColor: '#D62839',
+                    color: '#FFF7EA',
+                    fontSize: 10.5,
+                    fontWeight: 800,
+                    letterSpacing: '0.12em',
+                    marginBottom: 12,
                   }}
                 >
-                  <Gift size={15} /> BESPOKE HAMPER CONCIERGE
+                  <Gift size={13} /> BESPOKE GIFTING DESK
                 </div>
-                <h3 className="font-serif" style={{ margin: 0, fontSize: 30, lineHeight: 1.12 }}>
-                  Corporate &amp; Festive Gifting
+                <h3
+                  className="font-serif"
+                  style={{ margin: 0, fontSize: 32, lineHeight: 1.1, color: '#FFF7EA' }}
+                >
+                  Festive &amp; Corporate Gifting
                 </h3>
-                <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.6, color: '#c4b7a7' }}>
-                  Custom gold-foil sleeves, personalized greeting cards, and priority Pan-India
-                  delivery for Eid, Diwali, weddings, and executive teams.
+                <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.6, color: '#E6CBB2' }}>
+                  Gold-foiled sleeves, custom greeting notes, and priority dispatch for Diwali,
+                  Eid, weddings, and executive teams across India.
                 </p>
               </div>
               <div>
                 <button className="btn-gold" onClick={() => onOpenInquiry('corporate')}>
-                  Inquire on WhatsApp / Form <ArrowRight size={15} />
+                  Request Gifting Quote <ArrowRight size={15} />
                 </button>
               </div>
             </div>
 
             <div
               style={{
-                backgroundColor: '#efe8da',
-                color: '#120e0b',
-                borderRadius: 20,
-                padding: '28px 26px',
-                border: '1px solid rgba(18, 14, 11, 0.14)',
+                background: 'linear-gradient(150deg, #1F7A5C 0%, #124634 100%)',
+                border: '1px solid rgba(234, 185, 77, 0.42)',
+                borderRadius: 22,
+                padding: '30px 26px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 gap: 18,
+                boxShadow: '0 18px 40px rgba(15, 4, 8, 0.45)',
               }}
             >
               <div>
@@ -367,26 +260,35 @@ export function ComparisonAndB2B({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 8,
-                    color: '#9c7834',
-                    fontSize: 11,
-                    fontWeight: 700,
-                    letterSpacing: '0.14em',
-                    marginBottom: 10,
+                    padding: '4px 11px',
+                    borderRadius: 999,
+                    backgroundColor: '#EAB94D',
+                    color: '#240B13',
+                    fontSize: 10.5,
+                    fontWeight: 800,
+                    letterSpacing: '0.12em',
+                    marginBottom: 12,
                   }}
                 >
-                  <Building2 size={15} /> RETAIL &amp; HORECA SUPPLY
+                  <Building2 size={13} /> DIRECT B2B IMPORTER
                 </div>
-                <h3 className="font-serif" style={{ margin: 0, fontSize: 30, lineHeight: 1.12 }}>
+                <h3
+                  className="font-serif"
+                  style={{ margin: 0, fontSize: 32, lineHeight: 1.1, color: '#FFF7EA' }}
+                >
                   Wholesale &amp; Bulk Supply
                 </h3>
-                <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.6, color: '#5b4d41' }}>
-                  Direct importer pricing on 10kg to 500kg+ cartons of Grade-A Medina Ajwa,
-                  Safawi, Medjool, and Kimia dates for gourmet stores and distributors.
+                <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.6, color: '#FFF7EA', opacity: 0.9 }}>
+                  Carton pricing on 10kg to 500kg+ lots of Medina Ajwa &amp; Safawi dates for
+                  gourmet stores, hotels, and regional distributors.
                 </p>
               </div>
               <div>
-                <button className="btn-outline-dark" onClick={() => onOpenInquiry('wholesale')}>
-                  Request Wholesale Quote <ArrowRight size={15} />
+                <button
+                  className="btn-gold"
+                  onClick={() => onOpenInquiry('wholesale')}
+                >
+                  Get Wholesale Rates <ArrowRight size={15} />
                 </button>
               </div>
             </div>
@@ -394,67 +296,28 @@ export function ComparisonAndB2B({
         </div>
       </section>
 
-      {/* Dark TrustElite Strip & Customer Testimonials */}
-      <section style={{ backgroundColor: '#120e0b', padding: '58px 0' }}>
+      {/* Quality Badges, Testimonials & Supply-Network City Strip */}
+      <section style={{ backgroundColor: '#240B13', padding: '58px 0' }}>
         <div className="container">
-          {/* TrustElite Certification Banner */}
-          <div
-            style={{
-              backgroundColor: '#1a1410',
-              border: '1px solid rgba(200, 162, 90, 0.34)',
-              borderRadius: 16,
-              padding: '16px 22px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: 14,
-              marginBottom: 26,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <Award size={26} color="#c8a25a" />
-              <div>
-                <div style={{ fontSize: 14.5, fontWeight: 700, color: '#f7f3eb' }}>
-                  TrustElite &amp; FSSAI Certified Quality Assurance
-                </div>
-                <div style={{ fontSize: 12.5, color: '#b6a898' }}>
-                  Cold-chain imported batches with zero artificial glucose syrup or chemical polish.
-                </div>
-              </div>
-            </div>
-            <span
-              style={{
-                padding: '6px 14px',
-                borderRadius: 999,
-                backgroundColor: 'rgba(47, 94, 66, 0.35)',
-                border: '1px solid rgba(74, 222, 128, 0.45)',
-                color: '#bbf7d0',
-                fontSize: 12,
-                fontWeight: 700,
-              }}
-            >
-              4.9 / 5 Verified Buyer Rating
-            </span>
-          </div>
-
-          {/* 3 Trust Pillars */}
-          <div className="trust-grid" style={{ marginBottom: 52 }}>
+          <div className="trust-grid" style={{ marginBottom: 48 }}>
             {[
               {
                 icon: ShieldCheck,
                 title: 'Quality Checked',
-                desc: 'Every Medina batch is hand-graded for softness, moisture balance, and zero artificial glaze.',
+                desc: 'Hand-graded Medina batches inspected for softness, purity, and zero artificial glaze.',
+                accent: '#1F7A5C',
               },
               {
                 icon: PackageCheck,
                 title: 'Hygienic Packaging',
-                desc: 'Food-grade airtight packs sealed inside dust-free facilities for long-lasting freshness.',
+                desc: 'Food-grade airtight packs sealed inside dust-free cold storage facilities.',
+                accent: '#EAB94D',
               },
               {
                 icon: Truck,
                 title: 'Fast Delivery',
-                desc: '24-hour dispatch across 18,000+ Indian PIN codes with Cash on Delivery support.',
+                desc: '24-hour dispatch across India with Cash on Delivery and cushioned transit wrap.',
+                accent: '#D62839',
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -462,9 +325,9 @@ export function ComparisonAndB2B({
                 <div
                   key={item.title}
                   style={{
-                    backgroundColor: '#1a1410',
-                    border: '1px solid rgba(200, 162, 90, 0.22)',
-                    borderRadius: 16,
+                    background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
+                    border: '1px solid rgba(234, 185, 77, 0.25)',
+                    borderRadius: 18,
                     padding: '22px 20px',
                     display: 'flex',
                     alignItems: 'flex-start',
@@ -476,21 +339,21 @@ export function ComparisonAndB2B({
                       width: 42,
                       height: 42,
                       borderRadius: 12,
-                      backgroundColor: 'rgba(200, 162, 90, 0.12)',
-                      border: '1px solid rgba(200, 162, 90, 0.35)',
+                      backgroundColor: item.accent,
+                      color: item.accent === '#EAB94D' ? '#240B13' : '#FFF7EA',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
                     }}
                   >
-                    <Icon size={20} color="#c8a25a" />
+                    <Icon size={20} />
                   </div>
                   <div>
-                    <div style={{ fontSize: 15.5, fontWeight: 700, color: '#f7f3eb' }}>
+                    <div style={{ fontSize: 16, fontWeight: 700, color: '#FFF7EA' }}>
                       {item.title}
                     </div>
-                    <div style={{ fontSize: 13, lineHeight: 1.55, color: '#b6a898', marginTop: 4 }}>
+                    <div style={{ fontSize: 13, lineHeight: 1.55, color: '#E6CBB2', marginTop: 4 }}>
                       {item.desc}
                     </div>
                   </div>
@@ -499,32 +362,35 @@ export function ComparisonAndB2B({
             })}
           </div>
 
-          {/* Customer Testimonials Strip */}
+          {/* Testimonials */}
           <div style={{ textAlign: 'center', marginBottom: 28 }}>
             <div
               style={{
                 fontSize: 11,
                 fontWeight: 700,
                 letterSpacing: '0.16em',
-                color: '#c8a25a',
+                color: '#EAB94D',
                 marginBottom: 6,
               }}
             >
-              CUSTOMER REVIEWS
+              VERIFIED SOCIAL PROOF
             </div>
-            <h2 className="font-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 38px)' }}>
-              Loved Across India
+            <h2
+              className="font-serif"
+              style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 38px)', color: '#FFF7EA' }}
+            >
+              Loved by Families &amp; Corporate Buyers
             </h2>
           </div>
 
-          <div className="testimonials-grid">
+          <div className="testimonials-grid" style={{ marginBottom: 44 }}>
             {TESTIMONIALS.map((t) => (
               <div
                 key={t.id}
                 style={{
-                  backgroundColor: '#1a1410',
-                  border: '1px solid rgba(200, 162, 90, 0.2)',
-                  borderRadius: 16,
+                  background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
+                  border: '1px solid rgba(234, 185, 77, 0.24)',
+                  borderRadius: 18,
                   padding: 22,
                   display: 'flex',
                   flexDirection: 'column',
@@ -535,77 +401,107 @@ export function ComparisonAndB2B({
                 <div>
                   <div style={{ display: 'flex', gap: 3, marginBottom: 10 }}>
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} size={14} fill="#c8a25a" color="#c8a25a" />
+                      <Star key={i} size={14} fill="#F59E0B" color="#F59E0B" />
                     ))}
                   </div>
-                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#e5dac8' }}>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#FFF7EA' }}>
                     &ldquo;{t.quote}&rdquo;
                   </p>
                 </div>
                 <div>
-                  <div style={{ fontSize: 13.5, fontWeight: 700, color: '#f7f3eb' }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: '#FFF7EA' }}>
                     {t.name}{' '}
-                    <span style={{ fontWeight: 500, color: '#9c8e7f' }}>· {t.city}</span>
+                    <span style={{ fontWeight: 500, color: '#E6CBB2' }}>· {t.city}</span>
                   </div>
-                  <div style={{ fontSize: 11.5, color: '#c8a25a', marginTop: 2 }}>{t.tag}</div>
+                  <div style={{ fontSize: 11.5, color: '#EAB94D', marginTop: 2 }}>{t.tag}</div>
                 </div>
               </div>
             ))}
           </div>
+
+          {/* Pan-India Supply-Network City Strip */}
+          <div
+            style={{
+              background: 'linear-gradient(90deg, #3B1420 0%, #541D2D 50%, #3B1420 100%)',
+              border: '1px solid rgba(234, 185, 77, 0.3)',
+              borderRadius: 16,
+              padding: '16px 22px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 12,
+            }}
+          >
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                fontSize: 12,
+                fontWeight: 800,
+                letterSpacing: '0.1em',
+                color: '#EAB94D',
+              }}
+            >
+              <MapPin size={15} /> PAN-INDIA EXPRESS NETWORK:
+            </span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              {SUPPLY_CITIES.map((city) => (
+                <span
+                  key={city}
+                  style={{
+                    padding: '4px 11px',
+                    borderRadius: 999,
+                    backgroundColor: 'rgba(36, 11, 19, 0.72)',
+                    border: '1px solid rgba(234, 185, 77, 0.24)',
+                    color: '#FFF7EA',
+                    fontSize: 12,
+                    fontWeight: 600,
+                  }}
+                >
+                  {city}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Exotic Crate–Style Structured Footer with Policies, Categories & Newsletter */}
+      {/* Jewel Footer with Newsletter Signup */}
       <footer
         id="contact"
         style={{
-          backgroundColor: '#0c0907',
-          borderTop: '1px solid rgba(200, 162, 90, 0.22)',
+          backgroundColor: '#19070D',
+          borderTop: '1px solid rgba(234, 185, 77, 0.26)',
           padding: '48px 0 28px',
         }}
       >
         <div
-          className="container"
+          className="container footer-grid"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-            gap: 28,
-            paddingBottom: 32,
-            borderBottom: '1px solid rgba(200, 162, 90, 0.14)',
+            paddingBottom: 30,
+            borderBottom: '1px solid rgba(234, 185, 77, 0.16)',
           }}
         >
           <div>
             <div
               className="font-serif"
-              style={{ fontSize: 24, fontWeight: 700, letterSpacing: '0.08em', color: '#f7f3eb' }}
+              style={{ fontSize: 24, fontWeight: 700, letterSpacing: '0.08em', color: '#FFF7EA' }}
             >
               DELICIOUS GOLD
             </div>
-            <p style={{ margin: '10px 0 14px', fontSize: 13, lineHeight: 1.6, color: '#b6a898' }}>
-              Authentic Arabian Ajwa, Safawi &amp; Medjool dates and dry fruits packed hygienically
-              for retail homes and wholesale buyers across India.
+            <p style={{ margin: '10px 0 16px', fontSize: 13.5, lineHeight: 1.6, color: '#E6CBB2' }}>
+              Premium Al-Madinah Ajwa &amp; Safawi dates, packed hygienically in India for daily
+              wellness, festive hampers, and bulk supply.
             </p>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                fontSize: 12,
-                color: '#d4c8b8',
-                marginBottom: 14,
-              }}
+            <button
+              className="btn-outline-gold"
+              style={{ padding: '8px 16px', fontSize: 12.5 }}
+              onClick={() => onOpenInquiry('contact')}
             >
-              <MapPin size={14} color="#c8a25a" /> Mumbai &amp; New Delhi Cold-Chain Hubs
-            </div>
-            <div>
-              <button
-                className="btn-outline-gold"
-                style={{ padding: '8px 16px', fontSize: 12.5 }}
-                onClick={() => onOpenInquiry('contact')}
-              >
-                WhatsApp &amp; Bulk Desk
-              </button>
-            </div>
+              WhatsApp &amp; Bulk Desk
+            </button>
           </div>
 
           <div>
@@ -614,11 +510,11 @@ export function ComparisonAndB2B({
                 fontSize: 11.5,
                 fontWeight: 700,
                 letterSpacing: '0.14em',
-                color: '#c8a25a',
+                color: '#EAB94D',
                 marginBottom: 12,
               }}
             >
-              CATEGORIES
+              SHOP &amp; BULK
             </div>
             <ul
               style={{
@@ -627,32 +523,28 @@ export function ComparisonAndB2B({
                 listStyle: 'none',
                 display: 'grid',
                 gap: 8,
-                fontSize: 13,
-                color: '#d4c8b8',
+                fontSize: 13.5,
+                color: '#E6CBB2',
               }}
             >
-              {(
-                [
-                  ['Arabian Dates', 'Arabian Dates'],
-                  ['Dry Fruits & Anjeer', 'Dry Fruits & Anjeer'],
-                  ['Combos & Hampers', 'Combos & Hampers'],
-                ] as Array<[string, ProductCategory]>
-              ).map(([label, cat]) => (
-                <li key={label}>
-                  <button
-                    onClick={() => {
-                      onSelectCategory(cat);
-                      document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    style={footerLinkBtnStyle}
-                  >
-                    {label}
-                  </button>
-                </li>
-              ))}
               <li>
-                <a href="#bulk-pricing" style={{ color: 'inherit', textDecoration: 'none' }}>
-                  Wholesale Carton Rates
+                <a href="#collection" style={{ color: 'inherit', textDecoration: 'none' }}>
+                  Ajwa Dates (500g)
+                </a>
+              </li>
+              <li>
+                <a href="#collection" style={{ color: 'inherit', textDecoration: 'none' }}>
+                  Safawi Dates (500g)
+                </a>
+              </li>
+              <li>
+                <a href="#collection" style={{ color: 'inherit', textDecoration: 'none' }}>
+                  Ajwa Combo (1kg)
+                </a>
+              </li>
+              <li>
+                <a href="#b2b" style={{ color: 'inherit', textDecoration: 'none' }}>
+                  Wholesale &amp; Corporate
                 </a>
               </li>
             </ul>
@@ -664,11 +556,11 @@ export function ComparisonAndB2B({
                 fontSize: 11.5,
                 fontWeight: 700,
                 letterSpacing: '0.14em',
-                color: '#c8a25a',
+                color: '#EAB94D',
                 marginBottom: 12,
               }}
             >
-              POLICIES &amp; SERVICE
+              POLICIES
             </div>
             <ul
               style={{
@@ -677,8 +569,8 @@ export function ComparisonAndB2B({
                 listStyle: 'none',
                 display: 'grid',
                 gap: 8,
-                fontSize: 13,
-                color: '#d4c8b8',
+                fontSize: 13.5,
+                color: '#E6CBB2',
               }}
             >
               <li>
@@ -693,12 +585,12 @@ export function ComparisonAndB2B({
               </li>
               <li>
                 <button onClick={() => onOpenPolicy('refund')} style={footerLinkBtnStyle}>
-                  Return &amp; Freshness Policy
+                  Freshness &amp; Returns
                 </button>
               </li>
               <li>
                 <button onClick={() => onOpenPolicy('shipping')} style={footerLinkBtnStyle}>
-                  Shipping &amp; COD Policy
+                  Pan-India Shipping
                 </button>
               </li>
             </ul>
@@ -710,14 +602,14 @@ export function ComparisonAndB2B({
                 fontSize: 11.5,
                 fontWeight: 700,
                 letterSpacing: '0.14em',
-                color: '#c8a25a',
+                color: '#EAB94D',
                 marginBottom: 10,
               }}
             >
               HARVEST NEWSLETTER
             </div>
-            <p style={{ margin: '0 0 12px', fontSize: 13, color: '#b6a898', lineHeight: 1.5 }}>
-              Get notified when fresh Medina Ajwa batches &amp; festive combo boxes restock.
+            <p style={{ margin: '0 0 12px', fontSize: 13, color: '#E6CBB2', lineHeight: 1.5 }}>
+              Get restock alerts on Ajwa Combo packs &amp; festive corporate releases.
             </p>
             {subscribed ? (
               <div
@@ -727,13 +619,13 @@ export function ComparisonAndB2B({
                   gap: 8,
                   padding: '10px 14px',
                   borderRadius: 12,
-                  backgroundColor: 'rgba(47, 94, 66, 0.35)',
-                  border: '1px solid #4ade80',
-                  color: '#dcfce7',
+                  backgroundColor: 'rgba(31, 122, 92, 0.35)',
+                  border: '1px solid #1F7A5C',
+                  color: '#FFF7EA',
                   fontSize: 13,
                 }}
               >
-                <CheckCircle2 size={16} /> Subscribed to harvest alerts.
+                <CheckCircle2 size={16} color="#EAB94D" /> Subscribed to Delicious Gold alerts.
               </div>
             ) : (
               <form
@@ -751,9 +643,9 @@ export function ComparisonAndB2B({
                     minWidth: 0,
                     padding: '10px 14px',
                     borderRadius: 999,
-                    border: '1px solid rgba(200, 162, 90, 0.35)',
-                    backgroundColor: '#1a1410',
-                    color: '#f7f3eb',
+                    border: '1px solid rgba(234, 185, 77, 0.4)',
+                    backgroundColor: '#3B1420',
+                    color: '#FFF7EA',
                     fontSize: 13,
                     outline: 'none',
                   }}
@@ -775,11 +667,12 @@ export function ComparisonAndB2B({
             flexWrap: 'wrap',
             gap: 10,
             fontSize: 12,
-            color: '#8f8274',
+            color: '#E6CBB2',
+            opacity: 0.78,
           }}
         >
           <span>© {new Date().getFullYear()} Delicious Gold India. All rights reserved.</span>
-          <span>care@deliciousgold.in · +91 98200 00000 · Pan-India Delivery</span>
+          <span>care@deliciousgold.in · +91 98200 00000</span>
         </div>
       </footer>
     </>

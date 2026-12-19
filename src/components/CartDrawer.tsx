@@ -40,8 +40,8 @@ export function CartDrawer({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(10, 7, 5, 0.65)',
-        backdropFilter: 'blur(4px)',
+        backgroundColor: 'rgba(18, 4, 9, 0.72)',
+        backdropFilter: 'blur(5px)',
         zIndex: 70,
         display: 'flex',
         justifyContent: 'flex-end',
@@ -53,27 +53,27 @@ export function CartDrawer({
           width: '100%',
           maxWidth: 420,
           height: '100%',
-          backgroundColor: '#16110d',
-          color: '#f7f3eb',
-          borderLeft: '1px solid rgba(200, 162, 90, 0.28)',
+          backgroundColor: '#240B13',
+          color: '#FFF7EA',
+          borderLeft: '1px solid rgba(234, 185, 77, 0.32)',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '-18px 0 48px rgba(0, 0, 0, 0.5)',
+          boxShadow: '-18px 0 48px rgba(0, 0, 0, 0.55)',
         }}
       >
         {/* Header */}
         <div
           style={{
             padding: '18px 20px',
-            borderBottom: '1px solid rgba(200, 162, 90, 0.18)',
+            borderBottom: '1px solid rgba(234, 185, 77, 0.2)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#120e0b',
+            backgroundColor: '#1B070E',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <ShoppingBag size={19} color="#c8a25a" />
+            <ShoppingBag size={19} color="#EAB94D" />
             <h2 className="font-serif" style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>
               Your Cart
             </h2>
@@ -85,9 +85,9 @@ export function CartDrawer({
               width: 34,
               height: 34,
               borderRadius: '50%',
-              border: '1px solid rgba(200, 162, 90, 0.3)',
-              backgroundColor: '#1a1410',
-              color: '#f7f3eb',
+              border: '1px solid rgba(234, 185, 77, 0.35)',
+              backgroundColor: '#3B1420',
+              color: '#FFF7EA',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -102,8 +102,8 @@ export function CartDrawer({
         <div
           style={{
             padding: '12px 20px',
-            backgroundColor: '#1f1712',
-            borderBottom: '1px solid rgba(200, 162, 90, 0.16)',
+            backgroundColor: '#3B1420',
+            borderBottom: '1px solid rgba(234, 185, 77, 0.18)',
           }}
         >
           <div
@@ -113,18 +113,21 @@ export function CartDrawer({
               gap: 8,
               fontSize: 12.5,
               fontWeight: 600,
-              color: '#e5dac8',
+              color: '#FFF7EA',
               marginBottom: 8,
             }}
           >
-            <Truck size={15} color="#c8a25a" />
+            <Truck size={15} color="#EAB94D" />
             {remainingForFree === 0 && subtotal > 0 ? (
-              <span style={{ color: '#dfc07f' }}>
-                Unlocked! Free express Pan-India shipping on this order.
+              <span style={{ color: '#6EE7B7' }}>
+                Unlocked! Free express Pan-India shipping on your order.
               </span>
             ) : (
               <span>
-                Add <strong style={{ color: '#c8a25a' }}>₹{remainingForFree.toLocaleString('en-IN')}</strong>{' '}
+                Add{' '}
+                <strong style={{ color: '#EAB94D' }}>
+                  ₹{remainingForFree.toLocaleString('en-IN')}
+                </strong>{' '}
                 more for Free Pan-India Shipping
               </span>
             )}
@@ -132,7 +135,7 @@ export function CartDrawer({
           <div
             style={{
               height: 6,
-              backgroundColor: '#2d221a',
+              backgroundColor: '#240B13',
               borderRadius: 999,
               overflow: 'hidden',
             }}
@@ -141,7 +144,7 @@ export function CartDrawer({
               style={{
                 width: `${progressPct}%`,
                 height: '100%',
-                background: 'linear-gradient(90deg, #c8a25a, #dfc07f)',
+                background: 'linear-gradient(90deg, #1F7A5C, #EAB94D)',
                 transition: 'width 260ms ease',
               }}
             />
@@ -151,16 +154,16 @@ export function CartDrawer({
         {/* Cart Items */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px' }}>
           {items.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '64px 18px', color: '#b6a898' }}>
-              <ShoppingBag size={40} color="#7c6852" style={{ marginBottom: 12 }} />
-              <div className="font-serif" style={{ fontSize: 25, color: '#f7f3eb', marginBottom: 6 }}>
+            <div style={{ textAlign: 'center', padding: '64px 18px', color: '#E6CBB2' }}>
+              <ShoppingBag size={40} color="#EAB94D" style={{ marginBottom: 12, opacity: 0.7 }} />
+              <div className="font-serif" style={{ fontSize: 25, color: '#FFF7EA', marginBottom: 6 }}>
                 Your cart is empty
               </div>
               <p style={{ fontSize: 13.5, margin: '0 0 20px' }}>
                 Add Medina Ajwa or Safawi dates to begin your order.
               </p>
               <button className="btn-gold" onClick={onClose}>
-                Explore Signature Dates
+                Explore Collection
               </button>
             </div>
           ) : (
@@ -172,8 +175,8 @@ export function CartDrawer({
                   <div
                     key={item.productId}
                     style={{
-                      backgroundColor: '#1f1712',
-                      border: '1px solid rgba(200, 162, 90, 0.2)',
+                      background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
+                      border: '1px solid rgba(234, 185, 77, 0.25)',
                       borderRadius: 14,
                       padding: 12,
                       display: 'flex',
@@ -200,7 +203,7 @@ export function CartDrawer({
                           gap: 6,
                         }}
                       >
-                        <div style={{ fontWeight: 700, fontSize: 14.5, color: '#f7f3eb' }}>
+                        <div style={{ fontWeight: 700, fontSize: 14.5, color: '#FFF7EA' }}>
                           {product.name}
                         </div>
                         <button
@@ -209,7 +212,7 @@ export function CartDrawer({
                           style={{
                             border: 'none',
                             background: 'none',
-                            color: '#9c8e7f',
+                            color: '#E6CBB2',
                             cursor: 'pointer',
                             padding: 2,
                           }}
@@ -217,7 +220,7 @@ export function CartDrawer({
                           <Trash2 size={14} />
                         </button>
                       </div>
-                      <div style={{ fontSize: 12, color: '#c8a25a', marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: '#EAB94D', marginTop: 2 }}>
                         {product.weight} · ₹{product.price.toLocaleString('en-IN')} each
                       </div>
 
@@ -233,9 +236,9 @@ export function CartDrawer({
                           style={{
                             display: 'inline-flex',
                             alignItems: 'center',
-                            border: '1px solid rgba(200, 162, 90, 0.3)',
+                            border: '1px solid rgba(234, 185, 77, 0.35)',
                             borderRadius: 999,
-                            backgroundColor: '#120e0b',
+                            backgroundColor: '#240B13',
                             padding: '2px 7px',
                             gap: 10,
                           }}
@@ -246,7 +249,7 @@ export function CartDrawer({
                             style={{
                               border: 'none',
                               background: 'none',
-                              color: '#f7f3eb',
+                              color: '#FFF7EA',
                               cursor: 'pointer',
                               display: 'flex',
                             }}
@@ -260,7 +263,7 @@ export function CartDrawer({
                             style={{
                               border: 'none',
                               background: 'none',
-                              color: '#f7f3eb',
+                              color: '#FFF7EA',
                               cursor: 'pointer',
                               display: 'flex',
                             }}
@@ -269,7 +272,7 @@ export function CartDrawer({
                           </button>
                         </div>
 
-                        <div style={{ fontWeight: 800, fontSize: 15.5, color: '#f7f3eb' }}>
+                        <div style={{ fontWeight: 800, fontSize: 15.5, color: '#EAB94D' }}>
                           ₹{(product.price * item.quantity).toLocaleString('en-IN')}
                         </div>
                       </div>
@@ -286,18 +289,18 @@ export function CartDrawer({
           <div
             style={{
               padding: '16px 20px calc(20px + env(safe-area-inset-bottom))',
-              backgroundColor: '#120e0b',
-              borderTop: '1px solid rgba(200, 162, 90, 0.22)',
+              backgroundColor: '#1B070E',
+              borderTop: '1px solid rgba(234, 185, 77, 0.25)',
             }}
           >
             <div style={{ display: 'grid', gap: 6, fontSize: 13.5, marginBottom: 14 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#c4b7a7' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#E6CBB2' }}>
                 <span>Subtotal</span>
                 <span>₹{subtotal.toLocaleString('en-IN')}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#c4b7a7' }}>
-                <span>Pan-India Delivery</span>
-                <span style={{ color: shipping === 0 ? '#dfc07f' : '#c4b7a7' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#E6CBB2' }}>
+                <span>Pan-India Shipping</span>
+                <span style={{ color: shipping === 0 ? '#6EE7B7' : '#E6CBB2', fontWeight: 600 }}>
                   {shipping === 0 ? 'FREE' : `₹${shipping}`}
                 </span>
               </div>
@@ -307,13 +310,13 @@ export function CartDrawer({
                   justifyContent: 'space-between',
                   fontSize: 18,
                   fontWeight: 800,
-                  color: '#f7f3eb',
+                  color: '#FFF7EA',
                   paddingTop: 8,
-                  borderTop: '1px solid rgba(200, 162, 90, 0.16)',
+                  borderTop: '1px solid rgba(234, 185, 77, 0.18)',
                 }}
               >
                 <span>Total</span>
-                <span style={{ color: '#c8a25a' }}>₹{total.toLocaleString('en-IN')}</span>
+                <span style={{ color: '#EAB94D' }}>₹{total.toLocaleString('en-IN')}</span>
               </div>
             </div>
 

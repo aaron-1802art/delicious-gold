@@ -1,19 +1,16 @@
 :root {
-  --bg-obsidian: #120e0b;
-  --bg-espresso: #1a1410;
-  --bg-espresso-elevated: #221a14;
-  --bg-ivory: #f7f3eb;
-  --bg-ivory-soft: #efe8da;
-  --ink-ivory: #f7f3eb;
-  --ink-espresso: #120e0b;
-  --ink-muted-dark: #b6a898;
-  --ink-muted-light: #625448;
-  --gold: #c8a25a;
-  --gold-bright: #dfc07f;
-  --gold-deep: #9c7834;
-  --border-gold: rgba(200, 162, 90, 0.24);
-  --border-ivory: rgba(18, 14, 11, 0.12);
-  --sage: #2f5e42;
+  --bg-plum: #240b13;
+  --bg-mahogany: #3b1420;
+  --bg-card-grad: linear-gradient(160deg, #541d2d 0%, #2b1018 100%);
+  --bg-emerald-grad: linear-gradient(150deg, #1f7a5c 0%, #124634 100%);
+  --bg-crimson-grad: linear-gradient(150deg, #7f182a 0%, #380d17 100%);
+  --gold: #eab94d;
+  --amber: #f59e0b;
+  --emerald: #1f7a5c;
+  --crimson: #d62839;
+  --ivory: #fff7ea;
+  --champagne: #e6cbb2;
+  --border-gold: rgba(234, 185, 77, 0.28);
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -27,8 +24,8 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  background-color: var(--bg-obsidian);
-  color: var(--ink-ivory);
+  background-color: var(--bg-plum);
+  color: var(--ivory);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -40,7 +37,7 @@ body {
 }
 
 .container {
-  max-width: 1220px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 22px;
 }
@@ -51,22 +48,22 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 12px 24px;
-  background: linear-gradient(135deg, #d6b16a 0%, #b0893f 100%);
-  color: #120e0b;
+  background: linear-gradient(135deg, #f59e0b 0%, #eab94d 55%, #d99b26 100%);
+  color: #240b13;
   border: none;
   border-radius: 999px;
   font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
-  box-shadow: 0 10px 24px rgba(200, 162, 90, 0.22);
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.28);
 }
 
 .btn-gold:hover {
   transform: translateY(-1px);
   filter: brightness(1.06);
-  box-shadow: 0 14px 28px rgba(200, 162, 90, 0.3);
+  box-shadow: 0 14px 30px rgba(245, 158, 11, 0.38);
 }
 
 .btn-outline-gold {
@@ -75,9 +72,9 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 11px 22px;
-  background: transparent;
-  color: var(--ink-ivory);
-  border: 1px solid rgba(200, 162, 90, 0.42);
+  background: rgba(59, 20, 32, 0.45);
+  color: var(--ivory);
+  border: 1px solid rgba(234, 185, 77, 0.45);
   border-radius: 999px;
   font-size: 13.5px;
   font-weight: 600;
@@ -87,57 +84,54 @@ body {
 
 .btn-outline-gold:hover {
   border-color: var(--gold);
-  background-color: rgba(200, 162, 90, 0.12);
-  color: var(--gold-bright);
+  background-color: rgba(234, 185, 77, 0.16);
+  color: #fff7ea;
 }
 
-.btn-outline-dark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 20px;
-  background: transparent;
-  color: var(--ink-espresso);
-  border: 1px solid rgba(18, 14, 11, 0.22);
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease;
+/* Jewel Signature Card Hover & Inner Date Reveal */
+.jewel-card {
+  background: var(--bg-card-grad);
+  border: 1px solid rgba(234, 185, 77, 0.28);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 42px rgba(15, 4, 8, 0.45);
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
 }
 
-.btn-outline-dark:hover {
-  border-color: var(--gold-deep);
-  background-color: rgba(200, 162, 90, 0.15);
+.jewel-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(234, 185, 77, 0.65);
+  box-shadow: 0 24px 54px rgba(15, 4, 8, 0.62);
 }
 
-/* Signature Product Hover Zoom */
-.product-card-img {
-  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+.jewel-card-img {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms ease;
 }
 
-.product-card:hover .product-card-img {
-  transform: scale(1.06);
+.jewel-card:hover .jewel-card-img {
+  transform: scale(1.07);
 }
 
-.product-card {
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+.jewel-card-reveal {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 240ms ease, transform 240ms ease;
 }
 
-.product-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(200, 162, 90, 0.55) !important;
-  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
+.jewel-card:hover .jewel-card-reveal {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Responsive Grids */
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: 1.06fr 0.94fr;
   align-items: center;
-  gap: 44px;
-  padding: 46px 0 54px;
+  gap: 42px;
+  padding: 42px 0 48px;
 }
 
 .signature-grid {
@@ -146,18 +140,19 @@ body {
   gap: 24px;
 }
 
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
 .b2b-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
-.trust-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
+.trust-grid,
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -166,8 +161,8 @@ body {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.85fr 1.15fr;
-  gap: 32px;
+  grid-template-columns: 1.25fr 0.85fr 0.9fr 1.15fr;
+  gap: 28px;
 }
 
 .product-modal-grid {
@@ -199,15 +194,13 @@ body {
   .hero-grid,
   .product-modal-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 26px;
   }
 
-  .signature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .testimonials-grid,
-  .trust-grid {
+  .signature-grid,
+  .comparison-grid,
+  .trust-grid,
+  .testimonials-grid {
     grid-template-columns: 1fr;
   }
 
@@ -239,7 +232,6 @@ body {
     gap: 22px;
   }
 
-  .signature-grid,
   .b2b-grid,
   .footer-grid {
     grid-template-columns: 1fr;

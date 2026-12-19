@@ -10,33 +10,33 @@ const POLICY_CONTENT: Record<PolicyKey, { title: string; points: string[] }> = {
   privacy: {
     title: 'Privacy Policy',
     points: [
-      'Delicious Gold collects only the contact and shipping details required to fulfill your retail or bulk order and share tracking updates.',
-      'We never sell, rent, or trade customer phone numbers or email addresses with third-party marketers.',
-      'Cart and preference data stored in your browser remains strictly local to your device.',
+      'Delicious Gold collects only the contact and shipping details needed to fulfill your retail or bulk order and send tracking updates.',
+      'We never sell or share customer phone numbers or email addresses with third-party marketers.',
+      'Cart preferences saved in your browser remain strictly local to your device.',
     ],
   },
   terms: {
     title: 'Terms & Conditions',
     points: [
       'All prices listed on Delicious Gold are inclusive of applicable GST for domestic Indian orders.',
-      'Wholesale carton rates apply to verified minimum order quantities (10kg, 25kg, or 100kg+) dispatched via surface or air cargo.',
-      'Product weights are measured accurately prior to airtight sealing.',
+      'Bulk carton rates apply to confirmed minimum order quantities dispatched across our Pan-India logistics network.',
+      'Pack weights are checked prior to airtight sealing.',
     ],
   },
   refund: {
-    title: 'Return & Freshness Guarantee',
+    title: 'Freshness & Returns Policy',
     points: [
-      'Every retail jar and combo pack carries a 7-Day Freshness Replacement Guarantee from the date of delivery.',
+      'Every pack is covered by a 7-Day Freshness Replacement Guarantee from delivery.',
       'If a seal arrives damaged in transit, share a photo within 48 hours on WhatsApp or care@deliciousgold.in for an immediate free replacement.',
-      'Opened food items without transit defects are ineligible for return due to FSSAI hygiene standards.',
+      'Opened food items without transit defects cannot be returned for FSSAI hygiene safety.',
     ],
   },
   shipping: {
     title: 'Pan-India Shipping Policy',
     points: [
-      'Orders placed before 2:00 PM IST dispatch the same business day from our temperature-controlled fulfillment hubs.',
-      'Free express shipping applies automatically on orders of ₹1,499 or more; orders below ₹1,499 carry a flat ₹79 delivery fee.',
-      'Cash on Delivery (COD), UPI, and Cards are accepted across 18,000+ Indian PIN codes.',
+      'Orders placed before 2:00 PM IST dispatch the same business day from our cold-storage fulfillment centers.',
+      'Free Pan-India express shipping applies automatically at ₹1,499 or above; orders below ₹1,499 carry a flat ₹79 delivery fee.',
+      'Cash on Delivery (COD), UPI, and Cards are supported across major Indian cities and towns.',
     ],
   },
 };
@@ -51,7 +51,7 @@ export function PolicyModal({ policy, onClose }: PolicyModalProps) {
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(10, 7, 5, 0.76)',
+        backgroundColor: 'rgba(18, 4, 9, 0.78)',
         backdropFilter: 'blur(6px)',
         zIndex: 90,
         display: 'flex',
@@ -65,10 +65,10 @@ export function PolicyModal({ policy, onClose }: PolicyModalProps) {
         style={{
           width: '100%',
           maxWidth: 500,
-          backgroundColor: '#1a1410',
-          color: '#f7f3eb',
-          border: '1px solid rgba(200, 162, 90, 0.4)',
-          borderRadius: 18,
+          background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
+          color: '#FFF7EA',
+          border: '1px solid rgba(234, 185, 77, 0.42)',
+          borderRadius: 20,
           padding: 24,
           position: 'relative',
           boxShadow: '0 24px 60px rgba(0, 0, 0, 0.65)',
@@ -84,9 +84,9 @@ export function PolicyModal({ policy, onClose }: PolicyModalProps) {
             width: 32,
             height: 32,
             borderRadius: '50%',
-            border: '1px solid rgba(200, 162, 90, 0.3)',
-            backgroundColor: '#120e0b',
-            color: '#f7f3eb',
+            border: '1px solid rgba(234, 185, 77, 0.35)',
+            backgroundColor: '#240B13',
+            color: '#FFF7EA',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
@@ -101,7 +101,7 @@ export function PolicyModal({ policy, onClose }: PolicyModalProps) {
             fontSize: 10.5,
             fontWeight: 700,
             letterSpacing: '0.14em',
-            color: '#c8a25a',
+            color: '#EAB94D',
             marginBottom: 4,
           }}
         >
@@ -118,7 +118,7 @@ export function PolicyModal({ policy, onClose }: PolicyModalProps) {
             gap: 10,
             fontSize: 13.5,
             lineHeight: 1.6,
-            color: '#d4c8b8',
+            color: '#E6CBB2',
           }}
         >
           {info.points.map((pt) => (

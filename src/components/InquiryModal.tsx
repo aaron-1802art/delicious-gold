@@ -20,7 +20,7 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
   const isNotify = mode === 'notify';
   const title =
     mode === 'corporate'
-      ? 'Corporate & Festive Gifting'
+      ? 'Festive & Corporate Gifting'
       : mode === 'wholesale'
         ? 'Wholesale & Bulk Supply'
         : isNotify
@@ -29,12 +29,12 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
 
   const subtitle =
     mode === 'corporate'
-      ? 'Share your hamper count and branding preferences—our gifting desk responds within 2 hours.'
+      ? 'Share your pack quantity and gifting timeline—our concierge responds within 2 hours.'
       : mode === 'wholesale'
-        ? 'Direct carton rates for gourmet retailers, hotels, and distributors across India.'
+        ? 'Direct carton pricing for gourmet stores, hotels, and bulk distributors across India.'
         : isNotify
-          ? 'Enter your WhatsApp number or email to get first access when the next Medina batch lands.'
-          : 'Questions about your order, delivery PIN code, or bulk packs? Reach us directly.';
+          ? 'Enter your WhatsApp number or email to get priority access when the next batch arrives.'
+          : 'Questions about orders, PIN code delivery, or corporate packs? Message us directly.';
 
   const whatsappText = encodeURIComponent(
     isNotify
@@ -60,7 +60,7 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(10, 7, 5, 0.76)',
+        backgroundColor: 'rgba(18, 4, 9, 0.78)',
         backdropFilter: 'blur(6px)',
         zIndex: 85,
         display: 'flex',
@@ -74,13 +74,13 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
         style={{
           width: '100%',
           maxWidth: 480,
-          backgroundColor: '#1a1410',
-          border: '1px solid rgba(200, 162, 90, 0.42)',
-          borderRadius: 20,
+          background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
+          border: '1px solid rgba(234, 185, 77, 0.45)',
+          borderRadius: 22,
           padding: 26,
-          color: '#f7f3eb',
+          color: '#FFF7EA',
           position: 'relative',
-          boxShadow: '0 28px 64px rgba(0, 0, 0, 0.6)',
+          boxShadow: '0 28px 64px rgba(0, 0, 0, 0.65)',
         }}
       >
         <button
@@ -93,9 +93,9 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
             width: 34,
             height: 34,
             borderRadius: '50%',
-            border: '1px solid rgba(200, 162, 90, 0.3)',
-            backgroundColor: '#120e0b',
-            color: '#f7f3eb',
+            border: '1px solid rgba(234, 185, 77, 0.35)',
+            backgroundColor: '#240B13',
+            color: '#FFF7EA',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -107,13 +107,13 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
 
         {submitted ? (
           <div style={{ textAlign: 'center', padding: '16px 6px' }}>
-            <CheckCircle2 size={46} color="#4ade80" style={{ marginBottom: 10 }} />
+            <CheckCircle2 size={46} color="#6EE7B7" style={{ marginBottom: 10 }} />
             <h3 className="font-serif" style={{ margin: '0 0 8px', fontSize: 30 }}>
               {isNotify ? "You're on the Priority List" : 'Inquiry Received'}
             </h3>
-            <p style={{ margin: '0 0 20px', fontSize: 13.5, lineHeight: 1.6, color: '#c4b7a7' }}>
+            <p style={{ margin: '0 0 20px', fontSize: 13.5, lineHeight: 1.6, color: '#E6CBB2' }}>
               {isNotify
-                ? `We'll alert ${contact} the moment ${notifyProduct?.name ?? 'Ajwa Dates Combo (1kg)'} is restocked.`
+                ? `We'll notify ${contact} as soon as ${notifyProduct?.name ?? 'Ajwa Dates Combo (1kg)'} is back in stock.`
                 : `Thank you${name ? `, ${name}` : ''}. Our Delicious Gold desk will reach out on ${contact} shortly.`}
             </p>
             <button className="btn-gold" onClick={handleClose}>
@@ -128,7 +128,7 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
                   fontSize: 10.5,
                   fontWeight: 700,
                   letterSpacing: '0.15em',
-                  color: '#c8a25a',
+                  color: '#EAB94D',
                   marginBottom: 4,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -136,12 +136,12 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
                 }}
               >
                 {isNotify ? <Bell size={12} /> : <MessageCircle size={12} />}
-                {isNotify ? 'RESTOCK NOTIFICATION' : 'DIRECT WHATSAPP & B2B DESK'}
+                {isNotify ? 'RESTOCK ALERT' : 'WHATSAPP & B2B DESK'}
               </div>
               <h3 className="font-serif" style={{ margin: 0, fontSize: 30, lineHeight: 1.1 }}>
                 {title}
               </h3>
-              <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.55, color: '#b6a898' }}>
+              <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.55, color: '#E6CBB2' }}>
                 {subtitle}
               </p>
             </div>
@@ -152,7 +152,7 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
                 placeholder="Your Name / Company"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                style={darkInputStyle}
+                style={jewelInputStyle}
               />
             )}
 
@@ -166,7 +166,7 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
               }
               value={contact}
               onChange={(e) => setContact(e.target.value)}
-              style={darkInputStyle}
+              style={jewelInputStyle}
             />
 
             {!isNotify && (
@@ -174,7 +174,7 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
                 <select
                   value={volume}
                   onChange={(e) => setVolume(e.target.value)}
-                  style={darkInputStyle}
+                  style={jewelInputStyle}
                 >
                   <option value="10 – 25 Packs">10 – 25 Packs (Family / Small Event)</option>
                   <option value="25 – 100 Packs">25 – 100 Packs (Corporate / Wedding)</option>
@@ -182,17 +182,17 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
                 </select>
                 <textarea
                   rows={2}
-                  placeholder="Preferred dates (Ajwa / Safawi / Combos) & delivery city"
+                  placeholder="Preferred packs (Ajwa / Safawi / Combo) & city"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  style={{ ...darkInputStyle, resize: 'vertical' }}
+                  style={{ ...jewelInputStyle, resize: 'vertical' }}
                 />
               </>
             )}
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 9, marginTop: 4 }}>
               <button type="submit" className="btn-gold" style={{ width: '100%' }}>
-                {isNotify ? 'Notify Me on Restock' : 'Submit Request'}
+                {isNotify ? 'Notify Me on Restock' : 'Submit Inquiry'}
               </button>
 
               {!isNotify && (
@@ -203,7 +203,7 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
                   className="btn-outline-gold"
                   style={{ width: '100%', textDecoration: 'none' }}
                 >
-                  <MessageCircle size={15} color="#c8a25a" /> Chat Directly on WhatsApp
+                  <MessageCircle size={15} color="#EAB94D" /> Chat Directly on WhatsApp
                 </a>
               )}
             </div>
@@ -214,13 +214,13 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
   );
 }
 
-const darkInputStyle: React.CSSProperties = {
+const jewelInputStyle: React.CSSProperties = {
   width: '100%',
   padding: '10px 13px',
   borderRadius: 10,
-  border: '1px solid rgba(200, 162, 90, 0.3)',
-  backgroundColor: '#120e0b',
-  color: '#f7f3eb',
+  border: '1px solid rgba(234, 185, 77, 0.34)',
+  backgroundColor: '#240B13',
+  color: '#FFF7EA',
   fontSize: 13.5,
   outline: 'none',
   fontFamily: 'inherit',

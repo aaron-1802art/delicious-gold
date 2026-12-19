@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Bell, Check, Minus, Plus, ShieldCheck, X } from 'lucide-react';
-import type { Product } from '../types/store';
+import type { PillTone, Product } from '../types/store';
 
 interface ProductModalProps {
   product: Product | null;
@@ -9,6 +9,12 @@ interface ProductModalProps {
   onAddToCart: (product: Product, qty: number) => void;
   onNotifyMe: (product: Product) => void;
 }
+
+const PILL_STYLES: Record<PillTone, { bg: string; color: string }> = {
+  emerald: { bg: '#1F7A5C', color: '#FFF7EA' },
+  gold: { bg: '#EAB94D', color: '#240B13' },
+  crimson: { bg: '#D62839', color: '#FFF7EA' },
+};
 
 export function ProductModal({
   product,
@@ -20,6 +26,7 @@ export function ProductModal({
   const [quantity, setQuantity] = useState(1);
 
   if (!product) return null;
+  const pill = PILL_STYLES[product.pillTone];
 
   return (
     <div
@@ -27,8 +34,8 @@ export function ProductModal({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(10, 7, 5, 0.76)',
-        backdropFilter: 'blur(6px)',
+        backgroundColor: 'rgba(18, 4, 9, 0.78)',
+        backdropFilter: 'blur(7px)',
         zIndex: 65,
         display: 'flex',
         alignItems: 'center',
@@ -44,11 +51,11 @@ export function ProductModal({
           maxWidth: 840,
           maxHeight: '90vh',
           overflowY: 'auto',
-          backgroundColor: '#1a1410',
-          color: '#f7f3eb',
-          borderRadius: 20,
-          border: '1px solid rgba(200, 162, 90, 0.35)',
-          boxShadow: '0 32px 72px rgba(0, 0, 0, 0.65)',
+          background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
+          color: '#FFF7EA',
+          borderRadius: 22,
+          border: '1px solid rgba(234, 185, 77, 0.42)',
+          boxShadow: '0 32px 72px rgba(10, 2, 5, 0.72)',
           position: 'relative',
         }}
       >
@@ -63,9 +70,9 @@ export function ProductModal({
             width: 36,
             height: 36,
             borderRadius: '50%',
-            border: '1px solid rgba(200, 162, 90, 0.35)',
-            backgroundColor: '#120e0b',
-            color: '#f7f3eb',
+            border: '1px solid rgba(234, 185, 77, 0.4)',
+            backgroundColor: '#240B13',
+            color: '#FFF7EA',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -75,28 +82,43 @@ export function ProductModal({
           <X size={17} />
         </button>
 
-        {/* Image Column */}
+        {/* Image Column with Warm Radial Amber Spotlight */}
         <div
           className="product-modal-img-col"
-          style={{ backgroundColor: '#120e0b', position: 'relative' }}
+          style={{
+            background:
+              'radial-gradient(circle at 50% 48%, rgba(245, 158, 11, 0.36) 0%, rgba(43, 16, 24, 0.94) 80%)',
+            padding: 18,
+            position: 'relative',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
         >
           <img
             src={product.image}
             alt={product.name}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              borderRadius: 14,
+              border: '1px solid rgba(234, 185, 77, 0.3)',
+              display: 'block',
+            }}
           />
           <div
             style={{
               position: 'absolute',
-              bottom: 14,
-              left: 14,
+              bottom: 28,
+              left: 28,
               padding: '5px 12px',
               borderRadius: 999,
-              backgroundColor: 'rgba(18, 14, 11, 0.88)',
-              border: '1px solid rgba(200, 162, 90, 0.45)',
-              color: '#dfc07f',
+              backgroundColor: 'rgba(36, 11, 19, 0.9)',
+              border: '1px solid rgba(234, 185, 77, 0.48)',
+              color: '#EAB94D',
               fontSize: 11.5,
-              fontWeight: 600,
+              fontWeight: 700,
             }}
           >
             {product.origin} · {product.weight}
@@ -108,21 +130,20 @@ export function ProductModal({
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span
               style={{
-                padding: '4px 10px',
+                padding: '4px 11px',
                 borderRadius: 999,
-                backgroundColor: 'rgba(200, 162, 90, 0.14)',
-                border: '1px solid rgba(200, 162, 90, 0.4)',
-                color: '#dfc07f',
+                backgroundColor: pill.bg,
+                color: pill.color,
                 fontSize: 10.5,
-                fontWeight: 700,
-                letterSpacing: '0.08em',
+                fontWeight: 800,
+                letterSpacing: '0.07em',
                 textTransform: 'uppercase',
               }}
             >
-              {product.badge}
+              {product.pillText}
             </span>
             {!isInStock && (
-              <span style={{ fontSize: 11.5, color: '#f87171', fontWeight: 700 }}>
+              <span style={{ fontSize: 11.5, color: '#FCA5A5', fontWeight: 700 }}>
                 Currently Sold Out
               </span>
             )}
@@ -132,7 +153,7 @@ export function ProductModal({
             <h2 className="font-serif" style={{ margin: 0, fontSize: 32, lineHeight: 1.1 }}>
               {product.name}
             </h2>
-            <p style={{ margin: '8px 0 0', fontSize: 13.5, lineHeight: 1.6, color: '#c4b7a7' }}>
+            <p style={{ margin: '8px 0 0', fontSize: 13.5, lineHeight: 1.6, color: '#E6CBB2' }}>
               {product.description}
             </p>
           </div>
@@ -146,19 +167,18 @@ export function ProductModal({
                   alignItems: 'center',
                   gap: 8,
                   fontSize: 13,
-                  color: '#e5dac8',
+                  color: '#FFF7EA',
                 }}
               >
-                <Check size={14} color="#c8a25a" /> {h}
+                <Check size={14} color="#EAB94D" /> {h}
               </li>
             ))}
           </ul>
 
-          {/* Nutrition Strip */}
           <div
             style={{
-              backgroundColor: '#120e0b',
-              border: '1px solid rgba(200, 162, 90, 0.2)',
+              backgroundColor: '#240B13',
+              border: '1px solid rgba(234, 185, 77, 0.24)',
               borderRadius: 12,
               padding: '10px 14px',
               display: 'grid',
@@ -168,25 +188,24 @@ export function ProductModal({
             }}
           >
             <div>
-              <div style={{ color: '#9c8e7f', fontSize: 10 }}>ENERGY / 100G</div>
+              <div style={{ color: '#E6CBB2', fontSize: 10 }}>ENERGY / 100G</div>
               <div style={{ fontWeight: 700 }}>{product.nutritionPer100g.energy}</div>
             </div>
             <div>
-              <div style={{ color: '#9c8e7f', fontSize: 10 }}>FIBER</div>
+              <div style={{ color: '#E6CBB2', fontSize: 10 }}>FIBER</div>
               <div style={{ fontWeight: 700 }}>{product.nutritionPer100g.fiber}</div>
             </div>
             <div>
-              <div style={{ color: '#9c8e7f', fontSize: 10 }}>POTASSIUM</div>
+              <div style={{ color: '#E6CBB2', fontSize: 10 }}>POTASSIUM</div>
               <div style={{ fontWeight: 700 }}>{product.nutritionPer100g.potassium}</div>
             </div>
           </div>
 
-          {/* Price + Quantity + CTA */}
           <div
             style={{
               marginTop: 'auto',
               paddingTop: 14,
-              borderTop: '1px solid rgba(200, 162, 90, 0.16)',
+              borderTop: '1px solid rgba(234, 185, 77, 0.2)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -196,14 +215,15 @@ export function ProductModal({
           >
             <div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-                <span style={{ fontSize: 24, fontWeight: 800, color: '#f7f3eb' }}>
+                <span style={{ fontSize: 24, fontWeight: 800, color: '#EAB94D' }}>
                   ₹{(product.price * quantity).toLocaleString('en-IN')}
                 </span>
                 {product.compareAtPrice && (
                   <span
                     style={{
                       fontSize: 14,
-                      color: '#9c8e7f',
+                      color: '#E6CBB2',
+                      opacity: 0.72,
                       textDecoration: 'line-through',
                     }}
                   >
@@ -211,7 +231,7 @@ export function ProductModal({
                   </span>
                 )}
               </div>
-              <div style={{ fontSize: 11.5, color: '#9c8e7f' }}>{product.weight} Sealed Pack</div>
+              <div style={{ fontSize: 11.5, color: '#E6CBB2' }}>{product.weight} Sealed Pack</div>
             </div>
 
             {isInStock ? (
@@ -220,9 +240,9 @@ export function ProductModal({
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    border: '1px solid rgba(200, 162, 90, 0.35)',
+                    border: '1px solid rgba(234, 185, 77, 0.4)',
                     borderRadius: 999,
-                    backgroundColor: '#120e0b',
+                    backgroundColor: '#240B13',
                     padding: '4px 6px',
                     gap: 10,
                   }}
@@ -234,8 +254,8 @@ export function ProductModal({
                       height: 28,
                       borderRadius: '50%',
                       border: 'none',
-                      backgroundColor: '#221a14',
-                      color: '#f7f3eb',
+                      backgroundColor: '#3B1420',
+                      color: '#FFF7EA',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -254,8 +274,8 @@ export function ProductModal({
                       height: 28,
                       borderRadius: '50%',
                       border: 'none',
-                      backgroundColor: '#221a14',
-                      color: '#f7f3eb',
+                      backgroundColor: '#3B1420',
+                      color: '#FFF7EA',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -278,13 +298,25 @@ export function ProductModal({
               </div>
             ) : (
               <button
-                className="btn-outline-gold"
                 onClick={() => {
                   onClose();
                   onNotifyMe(product);
                 }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 7,
+                  padding: '10px 18px',
+                  borderRadius: 999,
+                  border: '1px solid rgba(214, 40, 57, 0.75)',
+                  background: 'linear-gradient(135deg, #D62839 0%, #9E1B28 100%)',
+                  color: '#FFF7EA',
+                  fontSize: 13,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
               >
-                <Bell size={15} color="#c8a25a" /> Notify Me
+                <Bell size={15} /> Notify Me
               </button>
             )}
           </div>
@@ -295,10 +327,11 @@ export function ProductModal({
               alignItems: 'center',
               gap: 6,
               fontSize: 12,
-              color: '#c8a25a',
+              color: '#E6CBB2',
             }}
           >
-            <ShieldCheck size={14} /> Hygienically Packed · Pan-India Cash on Delivery
+            <ShieldCheck size={14} color="#1F7A5C" /> Hygienically Packed · Pan-India Cash on
+            Delivery
           </div>
         </div>
       </div>

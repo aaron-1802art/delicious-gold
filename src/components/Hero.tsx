@@ -1,101 +1,55 @@
-import { ArrowDownRight, Award, Box, Gift, Layers, ShieldCheck, Sparkles, Truck } from 'lucide-react';
-import type { ProductCategory } from '../types/store';
+import { ArrowDownRight, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 
 interface HeroProps {
   onShopCollection: () => void;
-  onSelectCategory: (cat: ProductCategory) => void;
   onOpenBulk: () => void;
 }
 
-export function Hero({ onShopCollection, onSelectCategory, onOpenBulk }: HeroProps) {
-  const categoryTiles: Array<{
-    title: string;
-    sub: string;
-    icon: typeof Sparkles;
-    action: () => void;
-  }> = [
-    {
-      title: 'Arabian Dates',
-      sub: 'Ajwa, Safawi, Medjool, Kimia',
-      icon: Sparkles,
-      action: () => {
-        onSelectCategory('Arabian Dates');
-        document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
-      },
-    },
-    {
-      title: 'Dry Figs & Nuts',
-      sub: 'Afghani Anjeer, Mamra, Pista',
-      icon: Layers,
-      action: () => {
-        onSelectCategory('Dry Fruits & Anjeer');
-        document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
-      },
-    },
-    {
-      title: 'Combos & Gifting',
-      sub: 'Twin Packs & Festive Boxes',
-      icon: Gift,
-      action: () => {
-        onSelectCategory('Combos & Hampers');
-        document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
-      },
-    },
-    {
-      title: 'Wholesale Cartons',
-      sub: '10kg – 500kg+ Direct Rates',
-      icon: Box,
-      action: () => {
-        document.getElementById('bulk-pricing')?.scrollIntoView({ behavior: 'smooth' });
-      },
-    },
-  ];
-
+export function Hero({ onShopCollection, onOpenBulk }: HeroProps) {
   return (
     <section
       id="top"
       style={{
         background:
-          'radial-gradient(circle at 76% 28%, rgba(200, 162, 90, 0.16) 0%, rgba(18, 14, 11, 0) 54%), linear-gradient(180deg, #120e0b 0%, #17120e 100%)',
-        borderBottom: '1px solid rgba(200, 162, 90, 0.18)',
+          'radial-gradient(circle at 76% 36%, rgba(245, 158, 11, 0.22) 0%, rgba(84, 29, 45, 0.35) 35%, rgba(36, 11, 19, 0) 68%), linear-gradient(180deg, #240B13 0%, #3B1420 100%)',
+        borderBottom: '1px solid rgba(234, 185, 77, 0.24)',
       }}
     >
       <div className="container hero-grid">
-        {/* Left Editorial Copy */}
+        {/* Left Copy */}
         <div>
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 8,
+              gap: 7,
               padding: '6px 14px',
               borderRadius: 999,
-              border: '1px solid rgba(200, 162, 90, 0.36)',
-              backgroundColor: 'rgba(200, 162, 90, 0.08)',
-              color: '#dfc07f',
+              backgroundColor: '#1F7A5C',
+              color: '#FFF7EA',
               fontSize: 11,
               fontWeight: 700,
-              letterSpacing: '0.13em',
+              letterSpacing: '0.12em',
               marginBottom: 16,
+              boxShadow: '0 6px 18px rgba(31, 122, 92, 0.32)',
             }}
           >
-            <Award size={13} /> INDIA&apos;S TRUSTED ARABIAN DATES &amp; DRY FRUITS STORE
+            <Sparkles size={12} /> AL-MADINAH ORIGIN · DIRECT TO INDIA
           </div>
 
           <h1
             className="font-serif"
             style={{
               margin: 0,
-              fontSize: 'clamp(36px, 5vw, 60px)',
-              lineHeight: 1.05,
+              fontSize: 'clamp(38px, 5vw, 60px)',
+              lineHeight: 1.04,
               fontWeight: 700,
-              color: '#f7f3eb',
+              color: '#FFF7EA',
               letterSpacing: '-0.01em',
             }}
           >
-            Farm-Direct{' '}
-            <span style={{ color: '#c8a25a', fontStyle: 'italic' }}>Arabian Dates</span> &amp;
-            Royal Dry Fruits.
+            Royal <span style={{ color: '#EAB94D', fontStyle: 'italic' }}>Ajwa &amp; Safawi</span>{' '}
+            Arabian Dates.
           </h1>
 
           <p
@@ -104,12 +58,12 @@ export function Hero({ onShopCollection, onSelectCategory, onOpenBulk }: HeroPro
               marginBottom: 24,
               fontSize: 'clamp(14.5px, 1.8vw, 16px)',
               lineHeight: 1.65,
-              color: '#c2b5a6',
-              maxWidth: 520,
+              color: '#E6CBB2',
+              maxWidth: 510,
             }}
           >
-            Direct imports from Al-Madinah, Jordan Valley, and Kashmir—hand-graded Ajwa &amp;
-            Safawi Khajoor, Medjool, Kimia, and sulfur-free Anjeer for homes and wholesale buyers.
+            Hand-graded Medina Khajoor with luscious natural sweetness, zero added sugar, and
+            hygienic sealed packaging—ready for daily wellness, festive gifting, and bulk orders.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
@@ -117,7 +71,7 @@ export function Hero({ onShopCollection, onSelectCategory, onOpenBulk }: HeroPro
               Shop Collection <ArrowDownRight size={16} />
             </button>
             <button className="btn-outline-gold" onClick={onOpenBulk}>
-              Bulk &amp; B2B Quote
+              Bulk &amp; Corporate Orders
             </button>
           </div>
 
@@ -125,47 +79,53 @@ export function Hero({ onShopCollection, onSelectCategory, onOpenBulk }: HeroPro
             style={{
               marginTop: 26,
               paddingTop: 16,
-              borderTop: '1px solid rgba(200, 162, 90, 0.16)',
+              borderTop: '1px solid rgba(234, 185, 77, 0.2)',
               display: 'flex',
               flexWrap: 'wrap',
               gap: '10px 24px',
               fontSize: 12.5,
-              color: '#d4c8b8',
+              color: '#E6CBB2',
             }}
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-              <ShieldCheck size={15} color="#c8a25a" /> TrustElite Quality Verified
+              <ShieldCheck size={15} color="#1F7A5C" /> 100% Pure · Zero Syrup Glaze
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-              <Truck size={15} color="#c8a25a" /> Retail &amp; Bulk Dispatch Pan-India
+              <Truck size={15} color="#EAB94D" /> Free Shipping Above ₹1,499
             </span>
           </div>
         </div>
 
-        {/* Right Luxury Showcase Frame */}
+        {/* Right Jewel Spotlight Frame */}
         <div style={{ position: 'relative' }}>
           <div
             style={{
               position: 'relative',
-              borderRadius: 20,
+              borderRadius: 24,
               overflow: 'hidden',
-              border: '1px solid rgba(200, 162, 90, 0.34)',
-              boxShadow: '0 28px 60px rgba(0, 0, 0, 0.55)',
-              aspectRatio: '4 / 3.05',
-              backgroundColor: '#1a1410',
+              background:
+                'radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.34) 0%, rgba(84, 29, 45, 0.6) 55%, #2B1018 100%)',
+              border: '1px solid rgba(234, 185, 77, 0.48)',
+              boxShadow: '0 26px 58px rgba(15, 4, 8, 0.6)',
+              aspectRatio: '4 / 3.1',
             }}
           >
             <img
               src="/images/hero-dates.jpg"
-              alt="Delicious Gold Arabian Ajwa and Safawi Dates"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              alt="Delicious Gold Ajwa and Safawi Dates"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                display: 'block',
+              }}
             />
             <div
               style={{
                 position: 'absolute',
                 inset: 0,
                 background:
-                  'linear-gradient(180deg, rgba(18,14,11,0.06) 40%, rgba(18,14,11,0.86) 100%)',
+                  'linear-gradient(180deg, rgba(36,11,19,0.06) 42%, rgba(36,11,19,0.88) 100%)',
               }}
             />
 
@@ -184,99 +144,41 @@ export function Hero({ onShopCollection, onSelectCategory, onOpenBulk }: HeroPro
               <div>
                 <div
                   style={{
-                    fontSize: 10,
-                    letterSpacing: '0.18em',
-                    color: '#c8a25a',
+                    fontSize: 10.5,
+                    letterSpacing: '0.16em',
+                    color: '#EAB94D',
                     fontWeight: 700,
                   }}
                 >
-                  COLD-CHAIN IMPORT · AL-MADINAH
+                  HARVESTED IN AL-MADINAH
                 </div>
                 <div
                   className="font-serif"
-                  style={{ fontSize: 'clamp(20px, 3vw, 25px)', fontWeight: 700, color: '#f7f3eb' }}
+                  style={{
+                    fontSize: 'clamp(20px, 3vw, 26px)',
+                    fontWeight: 700,
+                    color: '#FFF7EA',
+                  }}
                 >
                   Ajwa &amp; Safawi Reserve
                 </div>
               </div>
-              <div
+
+              <span
                 style={{
-                  padding: '6px 12px',
+                  padding: '6px 13px',
                   borderRadius: 999,
-                  backgroundColor: 'rgba(18, 14, 11, 0.88)',
-                  border: '1px solid rgba(200, 162, 90, 0.45)',
-                  color: '#dfc07f',
-                  fontSize: 12.5,
-                  fontWeight: 700,
+                  backgroundColor: '#D62839',
+                  color: '#FFF7EA',
+                  fontSize: 12,
+                  fontWeight: 800,
                   flexShrink: 0,
                 }}
               >
-                From ₹490
-              </div>
+                From ₹1,050
+              </span>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Exotic Crate-Inspired 4-Tile Category Quick-Jump Strip */}
-      <div className="container" style={{ paddingBottom: 38 }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-            gap: 14,
-          }}
-        >
-          {categoryTiles.map((tile) => {
-            const Icon = tile.icon;
-            return (
-              <button
-                key={tile.title}
-                onClick={tile.action}
-                style={{
-                  textAlign: 'left',
-                  padding: '14px 16px',
-                  borderRadius: 14,
-                  border: '1px solid rgba(200, 162, 90, 0.24)',
-                  backgroundColor: 'rgba(26, 20, 16, 0.86)',
-                  color: '#f7f3eb',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 12,
-                  cursor: 'pointer',
-                  transition: 'border-color 150ms ease, transform 150ms ease',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#c8a25a';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(200, 162, 90, 0.24)';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
-                <span
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: 10,
-                    backgroundColor: 'rgba(200, 162, 90, 0.14)',
-                    border: '1px solid rgba(200, 162, 90, 0.35)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  <Icon size={18} color="#c8a25a" />
-                </span>
-                <div>
-                  <div style={{ fontSize: 14, fontWeight: 700 }}>{tile.title}</div>
-                  <div style={{ fontSize: 11.5, color: '#b6a898', marginTop: 2 }}>{tile.sub}</div>
-                </div>
-              </button>
-            );
-          })}
         </div>
       </div>
     </section>

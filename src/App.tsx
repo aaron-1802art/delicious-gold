@@ -9,23 +9,16 @@ import { Navbar } from './components/Navbar';
 import { PolicyModal } from './components/PolicyModal';
 import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
-import { PRODUCTS } from './data/products';
+import { SIGNATURE_PRODUCTS } from './data/products';
 import type {
   CartItem,
   InquiryMode,
   OrderRecord,
   PolicyKey,
   Product,
-  ProductCategory,
 } from './types/store';
 
-const CART_KEY = 'delicious_gold_cart_v2';
-const CATEGORIES: ProductCategory[] = [
-  'All',
-  'Arabian Dates',
-  'Dry Fruits & Anjeer',
-  'Combos & Hampers',
-];
+const CART_KEY = 'delicious_gold_cart_v3';
 
 function loadCart(): CartItem[] {
   try {
@@ -33,7 +26,7 @@ function loadCart(): CartItem[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw) as CartItem[];
     return Array.isArray(parsed)
-      ? parsed.filter((i) => PRODUCTS.some((p) => p.id === i.productId))
+      ? parsed.filter((i) => SIGNATURE_PRODUCTS.some((p) => p.id === i.productId))
       : [];
   } catch {
     return [];
@@ -42,7 +35,6 @@ function loadCart(): CartItem[] {
 
 export function App() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
   const [comboInStock, setComboInStock] = useState(false);
   const [cart, setCart] = useState<CartItem[]>(loadCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -85,11 +77,6 @@ export function App() {
     showToast(`Added ${product.name} to your cart`);
   };
 
-  const handleAddById = (productId: string) => {
-    const product = PRODUCTS.find((p) => p.id === productId);
-    if (product) handleAddToCart(product, 1);
-  };
-
   const handleUpdateQty = (productId: string, delta: number) => {
     setCart((prev) =>
       prev
@@ -104,26 +91,17 @@ export function App() {
     setCart((prev) => prev.filter((item) => item.productId !== productId));
   };
 
-  const signatureProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.isSignature),
-    []
-  );
-
-  const catalogProducts = useMemo(() => {
+  const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return PRODUCTS.filter((p) => {
-      if (activeCategory !== 'All' && p.category !== activeCategory) return false;
-      if (q) {
-        const hay = `${p.name} ${p.subtitle} ${p.badge} ${p.origin} ${p.category}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }, [activeCategory, searchQuery]);
+    if (!q) return SIGNATURE_PRODUCTS;
+    return SIGNATURE_PRODUCTS.filter((p) =>
+      `${p.name} ${p.subtitle} ${p.pillText} ${p.weight}`.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
 
   const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
   const subtotal = cart.reduce((sum, item) => {
-    const prod = PRODUCTS.find((p) => p.id === item.productId);
+    const prod = SIGNATURE_PRODUCTS.find((p) => p.id === item.productId);
     return sum + (prod ? prod.price * item.quantity : 0);
   }, 0);
   const shipping = subtotal === 0 || subtotal >= 1499 ? 0 : 79;
@@ -134,7 +112,6 @@ export function App() {
       <Navbar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        onSelectCategory={setActiveCategory}
         cartCount={cartCount}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenInquiry={(mode) => setInquiryMode(mode)}
@@ -145,7 +122,6 @@ export function App() {
           onShopCollection={() =>
             document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' })
           }
-          onSelectCategory={setActiveCategory}
           onOpenBulk={() => setInquiryMode('wholesale')}
         />
 
@@ -153,8 +129,8 @@ export function App() {
           <div className="container" style={{ marginTop: 22 }}>
             <div
               style={{
-                backgroundColor: 'rgba(47, 94, 66, 0.25)',
-                border: '1px solid rgba(74, 222, 128, 0.45)',
+                backgroundColor: 'rgba(31, 122, 92, 0.3)',
+                border: '1px solid rgba(110, 231, 183, 0.45)',
                 borderRadius: 14,
                 padding: '12px 18px',
                 display: 'flex',
@@ -163,11 +139,11 @@ export function App() {
                 gap: 12,
                 flexWrap: 'wrap',
                 fontSize: 13.5,
-                color: '#dcfce7',
+                color: '#FFF7EA',
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                <CheckCircle2 size={16} color="#4ade80" /> Order{' '}
+                <CheckCircle2 size={16} color="#6EE7B7" /> Order{' '}
                 <strong>{recentOrder.orderId}</strong> confirmed for ₹
                 {recentOrder.total.toLocaleString('en-IN')} ({recentOrder.paymentMethod})
               </span>
@@ -176,7 +152,7 @@ export function App() {
                 style={{
                   border: 'none',
                   background: 'none',
-                  color: '#86efac',
+                  color: '#EAB94D',
                   fontWeight: 700,
                   cursor: 'pointer',
                 }}
@@ -187,65 +163,12 @@ export function App() {
           </div>
         )}
 
-        {/* Section 1: Signature 3-Product Spotlight */}
+        {/* Signature 3-Card Showcase */}
         <section
           id="collection"
           style={{
-            backgroundColor: '#15100c',
-            padding: '54px 0 42px',
-          }}
-        >
-          <div className="container">
-            <div style={{ marginBottom: 28 }}>
-              <div
-                style={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                  letterSpacing: '0.16em',
-                  color: '#c8a25a',
-                  marginBottom: 6,
-                }}
-              >
-                DELICIOUS GOLD SIGNATURE
-              </div>
-              <h2
-                className="font-serif"
-                style={{ margin: 0, fontSize: 'clamp(30px, 4vw, 42px)', lineHeight: 1.08 }}
-              >
-                Flagship Medina Harvest
-              </h2>
-            </div>
-
-            <div className="signature-grid">
-              {signatureProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  isInStock={isProductInStock(product)}
-                  onToggleStock={
-                    product.toggleableStock
-                      ? () => setComboInStock((prev) => !prev)
-                      : undefined
-                  }
-                  onQuickView={setQuickViewProduct}
-                  onAddToCart={(p) => handleAddToCart(p, 1)}
-                  onNotifyMe={(p) => {
-                    setNotifyProduct(p);
-                    setInquiryMode('notify');
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Section 2: Exotic Crate–Inspired Full Varieties & Dry Fruits Marketplace Catalog */}
-        <section
-          id="catalog"
-          style={{
-            backgroundColor: '#120e0b',
-            padding: '32px 0 64px',
-            borderTop: '1px solid rgba(200, 162, 90, 0.14)',
+            background: 'linear-gradient(180deg, #240B13 0%, #3B1420 100%)',
+            padding: '56px 0 64px',
           }}
         >
           <div className="container">
@@ -256,83 +179,67 @@ export function App() {
                 justifyContent: 'space-between',
                 flexWrap: 'wrap',
                 gap: 14,
-                marginBottom: 22,
+                marginBottom: 30,
               }}
             >
               <div>
                 <div
                   style={{
                     fontSize: 11,
-                    fontWeight: 700,
+                    fontWeight: 800,
                     letterSpacing: '0.16em',
-                    color: '#c8a25a',
+                    color: '#EAB94D',
                     marginBottom: 6,
                   }}
                 >
-                  COMPLETE MARKETPLACE CATALOG
+                  SIGNATURE HARVEST SHOWCASE
                 </div>
                 <h2
                   className="font-serif"
-                  style={{ margin: 0, fontSize: 'clamp(28px, 3.8vw, 38px)', lineHeight: 1.1 }}
+                  style={{
+                    margin: 0,
+                    fontSize: 'clamp(30px, 4vw, 42px)',
+                    lineHeight: 1.08,
+                    color: '#FFF7EA',
+                  }}
                 >
-                  All Dates, Figs &amp; Dry Fruits
+                  Finest Arabian Dates
                 </h2>
               </div>
 
-              {/* Category Tabs */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {CATEGORIES.map((cat) => {
-                  const active = activeCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      onClick={() => setActiveCategory(cat)}
-                      style={{
-                        padding: '8px 16px',
-                        borderRadius: 999,
-                        border: `1px solid ${active ? '#c8a25a' : 'rgba(200, 162, 90, 0.28)'}`,
-                        backgroundColor: active ? '#c8a25a' : '#1a1410',
-                        color: active ? '#120e0b' : '#e5dac8',
-                        fontSize: 12.5,
-                        fontWeight: active ? 700 : 500,
-                        cursor: 'pointer',
-                      }}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
-              </div>
+              {searchQuery && (
+                <button
+                  className="btn-outline-gold"
+                  style={{ padding: '7px 14px', fontSize: 12.5 }}
+                  onClick={() => setSearchQuery('')}
+                >
+                  Clear Search: &ldquo;{searchQuery}&rdquo;
+                </button>
+              )}
             </div>
 
-            {catalogProducts.length === 0 ? (
+            {filteredProducts.length === 0 ? (
               <div
                 style={{
-                  backgroundColor: '#1a1410',
-                  border: '1px solid rgba(200, 162, 90, 0.24)',
-                  borderRadius: 18,
+                  background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
+                  border: '1px solid rgba(234, 185, 77, 0.3)',
+                  borderRadius: 20,
                   padding: '44px 20px',
                   textAlign: 'center',
                 }}
               >
-                <div className="font-serif" style={{ fontSize: 26, marginBottom: 8 }}>
-                  No items matched &ldquo;{searchQuery}&rdquo;
+                <div className="font-serif" style={{ fontSize: 26, marginBottom: 10 }}>
+                  No dates matched &ldquo;{searchQuery}&rdquo;
                 </div>
-                <button
-                  className="btn-gold"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setActiveCategory('All');
-                  }}
-                >
-                  Reset Filters
+                <button className="btn-gold" onClick={() => setSearchQuery('')}>
+                  Show Signature Dates
                 </button>
               </div>
             ) : (
               <div className="signature-grid">
-                {catalogProducts.map((product) => (
+                {filteredProducts.map((product) => (
                   <ProductCard
-                    key={`cat-${product.id}`}
+                    key={product.id}
                     product={product}
                     isInStock={isProductInStock(product)}
                     onToggleStock={
@@ -354,14 +261,18 @@ export function App() {
         </section>
 
         <ComparisonAndB2B
-          onAddById={handleAddById}
+          isProductInStock={isProductInStock}
+          onAddToCart={(p) => handleAddToCart(p, 1)}
+          onNotifyMe={(p) => {
+            setNotifyProduct(p);
+            setInquiryMode('notify');
+          }}
           onOpenInquiry={(mode) => setInquiryMode(mode)}
-          onSelectCategory={setActiveCategory}
           onOpenPolicy={setActivePolicy}
         />
       </main>
 
-      {/* Modals & Slide-Out Cart Drawer */}
+      {/* Modals & Cart Drawer */}
       <ProductModal
         key={quickViewProduct?.id ?? 'closed'}
         product={quickViewProduct}
@@ -378,7 +289,7 @@ export function App() {
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         items={cart}
-        products={PRODUCTS}
+        products={SIGNATURE_PRODUCTS}
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onCheckout={() => {
@@ -419,12 +330,12 @@ export function App() {
             transform: 'translateX(-50%)',
             width: 'max-content',
             maxWidth: 'calc(100vw - 28px)',
-            backgroundColor: '#120e0b',
-            color: '#f7f3eb',
+            background: 'linear-gradient(135deg, #541D2D 0%, #240B13 100%)',
+            color: '#FFF7EA',
             padding: '10px 18px',
             borderRadius: 999,
-            border: '1px solid #c8a25a',
-            boxShadow: '0 14px 32px rgba(0, 0, 0, 0.5)',
+            border: '1px solid #EAB94D',
+            boxShadow: '0 14px 32px rgba(0, 0, 0, 0.55)',
             fontSize: 13,
             fontWeight: 600,
             zIndex: 95,
@@ -433,7 +344,7 @@ export function App() {
             gap: 8,
           }}
         >
-          <CheckCircle2 size={15} color="#c8a25a" style={{ flexShrink: 0 }} />
+          <CheckCircle2 size={15} color="#EAB94D" style={{ flexShrink: 0 }} />
           <span>{toast}</span>
         </div>
       )}
