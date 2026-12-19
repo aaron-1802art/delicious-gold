@@ -1,5 +1,6 @@
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
 import type { CartItem, Product } from '../types/store';
+import { MagneticButton } from './MagneticButton';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -37,242 +38,123 @@ export function CartDrawer({
   return (
     <div
       onClick={onClose}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(18, 4, 9, 0.72)',
-        backdropFilter: 'blur(5px)',
-        zIndex: 70,
-        display: 'flex',
-        justifyContent: 'flex-end',
-      }}
+      className="fixed inset-0 z-50 flex justify-end bg-[#0D110C]/80 backdrop-blur-sm"
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        style={{
-          width: '100%',
-          maxWidth: 420,
-          height: '100%',
-          backgroundColor: '#240B13',
-          color: '#FFF7EA',
-          borderLeft: '1px solid rgba(234, 185, 77, 0.32)',
-          display: 'flex',
-          flexDirection: 'column',
-          boxShadow: '-18px 0 48px rgba(0, 0, 0, 0.55)',
-        }}
+        className="flex h-full w-full max-w-md flex-col border-l border-[#A3B18A]/25 bg-[#0D110C] text-[#F4F1E8] shadow-2xl"
       >
         {/* Header */}
-        <div
-          style={{
-            padding: '18px 20px',
-            borderBottom: '1px solid rgba(234, 185, 77, 0.2)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            backgroundColor: '#1B070E',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <ShoppingBag size={19} color="#EAB94D" />
-            <h2 className="font-serif" style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>
-              Your Cart
+        <div className="flex items-center justify-between border-b border-[#A3B18A]/20 px-5 py-4">
+          <div className="flex items-center gap-2.5">
+            <ShoppingBag size={18} className="text-[#D9A84E]" />
+            <h2 className="m-0 font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide">
+              Your Harvest Bag
             </h2>
           </div>
           <button
             onClick={onClose}
             aria-label="Close Cart"
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: '50%',
-              border: '1px solid rgba(234, 185, 77, 0.35)',
-              backgroundColor: '#3B1420',
-              color: '#FFF7EA',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
+            className="flex h-8 w-8 items-center justify-center border border-[#A3B18A]/30 bg-[#171E15] text-[#F4F1E8] hover:border-[#D9A84E] cursor-pointer"
           >
-            <X size={16} />
+            <X size={15} />
           </button>
         </div>
 
-        {/* Free Shipping Progress Bar */}
-        <div
-          style={{
-            padding: '12px 20px',
-            backgroundColor: '#3B1420',
-            borderBottom: '1px solid rgba(234, 185, 77, 0.18)',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              fontSize: 12.5,
-              fontWeight: 600,
-              color: '#FFF7EA',
-              marginBottom: 8,
-            }}
-          >
-            <Truck size={15} color="#EAB94D" />
+        {/* Free Shipping Bar */}
+        <div className="border-b border-[#A3B18A]/15 bg-[#171E15] px-5 py-3.5">
+          <div className="mb-2 flex items-center gap-2 font-mono text-[11.5px] text-[#F4F1E8]">
+            <Truck size={14} className="shrink-0 text-[#D9A84E]" />
             {remainingForFree === 0 && subtotal > 0 ? (
-              <span style={{ color: '#6EE7B7' }}>
-                Unlocked! Free express Pan-India shipping on your order.
+              <span className="text-[#A3B18A]">
+                Unlocked · Free Pan-India cold-chain shipping
               </span>
             ) : (
               <span>
                 Add{' '}
-                <strong style={{ color: '#EAB94D' }}>
+                <strong className="text-[#D9A84E]">
                   ₹{remainingForFree.toLocaleString('en-IN')}
                 </strong>{' '}
-                more for Free Pan-India Shipping
+                for Free Pan-India Shipping
               </span>
             )}
           </div>
-          <div
-            style={{
-              height: 6,
-              backgroundColor: '#240B13',
-              borderRadius: 999,
-              overflow: 'hidden',
-            }}
-          >
+          <div className="h-1.5 w-full bg-[#0D110C]">
             <div
-              style={{
-                width: `${progressPct}%`,
-                height: '100%',
-                background: 'linear-gradient(90deg, #1F7A5C, #EAB94D)',
-                transition: 'width 260ms ease',
-              }}
+              className="h-full bg-gradient-to-r from-[#5F733E] to-[#D9A84E] transition-all duration-300"
+              style={{ width: `${progressPct}%` }}
             />
           </div>
         </div>
 
-        {/* Cart Items */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px' }}>
+        {/* Items */}
+        <div className="flex-1 overflow-y-auto px-5 py-4">
           {items.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '64px 18px', color: '#E6CBB2' }}>
-              <ShoppingBag size={40} color="#EAB94D" style={{ marginBottom: 12, opacity: 0.7 }} />
-              <div className="font-serif" style={{ fontSize: 25, color: '#FFF7EA', marginBottom: 6 }}>
-                Your cart is empty
+            <div className="py-16 text-center">
+              <ShoppingBag size={36} className="mx-auto mb-3 text-[#A3B18A]/60" />
+              <div className="font-[family-name:var(--font-serif)] text-2xl italic text-[#F4F1E8]">
+                Your bag is empty
               </div>
-              <p style={{ fontSize: 13.5, margin: '0 0 20px' }}>
-                Add Medina Ajwa or Safawi dates to begin your order.
+              <p className="mt-1 mb-6 text-sm text-[#A3B18A]">
+                Select Ajwa or Safawi dates from the Signature Editions.
               </p>
-              <button className="btn-gold" onClick={onClose}>
-                Explore Collection
+              <button
+                onClick={onClose}
+                className="bg-[#D9A84E] px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D110C] cursor-pointer"
+              >
+                Explore Dates
               </button>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className="space-y-3.5">
               {items.map((item) => {
                 const product = products.find((p) => p.id === item.productId);
                 if (!product) return null;
                 return (
                   <div
                     key={item.productId}
-                    style={{
-                      background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
-                      border: '1px solid rgba(234, 185, 77, 0.25)',
-                      borderRadius: 14,
-                      padding: 12,
-                      display: 'flex',
-                      gap: 12,
-                    }}
+                    className="flex gap-3.5 border border-[#A3B18A]/20 bg-[#171E15] p-3"
                   >
                     <img
                       src={product.image}
                       alt={product.name}
-                      style={{
-                        width: 72,
-                        height: 72,
-                        borderRadius: 10,
-                        objectFit: 'cover',
-                        flexShrink: 0,
-                      }}
+                      className="h-18 w-18 shrink-0 border border-[#A3B18A]/15 object-cover"
                     />
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          justifyContent: 'space-between',
-                          gap: 6,
-                        }}
-                      >
-                        <div style={{ fontWeight: 700, fontSize: 14.5, color: '#FFF7EA' }}>
-                          {product.name}
+                    <div className="flex min-w-0 flex-1 flex-col justify-between">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="text-sm font-bold text-[#F4F1E8]">{product.name}</div>
+                          <div className="font-mono text-[11px] text-[#A3B18A]">
+                            {product.weight} · ₹{product.price.toLocaleString('en-IN')}
+                          </div>
                         </div>
                         <button
                           onClick={() => onRemoveItem(item.productId)}
                           aria-label={`Remove ${product.name}`}
-                          style={{
-                            border: 'none',
-                            background: 'none',
-                            color: '#E6CBB2',
-                            cursor: 'pointer',
-                            padding: 2,
-                          }}
+                          className="text-[#A3B18A] hover:text-[#D9A84E] cursor-pointer"
                         >
                           <Trash2 size={14} />
                         </button>
                       </div>
-                      <div style={{ fontSize: 12, color: '#EAB94D', marginTop: 2 }}>
-                        {product.weight} · ₹{product.price.toLocaleString('en-IN')} each
-                      </div>
 
-                      <div
-                        style={{
-                          marginTop: 10,
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                        }}
-                      >
-                        <div
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            border: '1px solid rgba(234, 185, 77, 0.35)',
-                            borderRadius: 999,
-                            backgroundColor: '#240B13',
-                            padding: '2px 7px',
-                            gap: 10,
-                          }}
-                        >
+                      <div className="mt-2.5 flex items-center justify-between">
+                        <div className="inline-flex items-center gap-3 border border-[#A3B18A]/30 bg-[#0D110C] px-2.5 py-1 font-mono">
                           <button
                             onClick={() => onUpdateQty(item.productId, -1)}
-                            aria-label="Decrease quantity"
-                            style={{
-                              border: 'none',
-                              background: 'none',
-                              color: '#FFF7EA',
-                              cursor: 'pointer',
-                              display: 'flex',
-                            }}
+                            className="text-[#F4F1E8] hover:text-[#D9A84E] cursor-pointer"
                           >
-                            <Minus size={13} />
+                            <Minus size={12} />
                           </button>
-                          <span style={{ fontSize: 12.5, fontWeight: 700 }}>{item.quantity}</span>
+                          <span className="text-xs font-bold">{item.quantity}</span>
                           <button
                             onClick={() => onUpdateQty(item.productId, 1)}
-                            aria-label="Increase quantity"
-                            style={{
-                              border: 'none',
-                              background: 'none',
-                              color: '#FFF7EA',
-                              cursor: 'pointer',
-                              display: 'flex',
-                            }}
+                            className="text-[#F4F1E8] hover:text-[#D9A84E] cursor-pointer"
                           >
-                            <Plus size={13} />
+                            <Plus size={12} />
                           </button>
                         </div>
 
-                        <div style={{ fontWeight: 800, fontSize: 15.5, color: '#EAB94D' }}>
+                        <div className="font-mono text-sm font-bold tabular-nums text-[#D9A84E]">
                           ₹{(product.price * item.quantity).toLocaleString('en-IN')}
                         </div>
                       </div>
@@ -284,49 +166,36 @@ export function CartDrawer({
           )}
         </div>
 
-        {/* Footer Totals & Checkout */}
+        {/* Footer Totals */}
         {items.length > 0 && (
-          <div
-            style={{
-              padding: '16px 20px calc(20px + env(safe-area-inset-bottom))',
-              backgroundColor: '#1B070E',
-              borderTop: '1px solid rgba(234, 185, 77, 0.25)',
-            }}
-          >
-            <div style={{ display: 'grid', gap: 6, fontSize: 13.5, marginBottom: 14 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#E6CBB2' }}>
+          <div className="border-t border-[#A3B18A]/20 bg-[#171E15] px-5 pt-4 pb-[calc(18px+env(safe-area-inset-bottom))]">
+            <div className="mb-4 space-y-1.5 font-mono text-xs">
+              <div className="flex justify-between text-[#A3B18A]">
                 <span>Subtotal</span>
-                <span>₹{subtotal.toLocaleString('en-IN')}</span>
+                <span className="tabular-nums text-[#F4F1E8]">
+                  ₹{subtotal.toLocaleString('en-IN')}
+                </span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#E6CBB2' }}>
-                <span>Pan-India Shipping</span>
-                <span style={{ color: shipping === 0 ? '#6EE7B7' : '#E6CBB2', fontWeight: 600 }}>
+              <div className="flex justify-between text-[#A3B18A]">
+                <span>Shipping</span>
+                <span className="tabular-nums text-[#D9A84E]">
                   {shipping === 0 ? 'FREE' : `₹${shipping}`}
                 </span>
               </div>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  fontSize: 18,
-                  fontWeight: 800,
-                  color: '#FFF7EA',
-                  paddingTop: 8,
-                  borderTop: '1px solid rgba(234, 185, 77, 0.18)',
-                }}
-              >
+              <div className="flex justify-between border-t border-[#A3B18A]/15 pt-2 text-base font-bold text-[#F4F1E8]">
                 <span>Total</span>
-                <span style={{ color: '#EAB94D' }}>₹{total.toLocaleString('en-IN')}</span>
+                <span className="tabular-nums text-[#D9A84E]">
+                  ₹{total.toLocaleString('en-IN')}
+                </span>
               </div>
             </div>
 
-            <button
-              className="btn-gold"
+            <MagneticButton
               onClick={onCheckout}
-              style={{ width: '100%', padding: '13px 20px', fontSize: 14.5 }}
+              className="flex w-full items-center justify-center gap-2 bg-[#D9A84E] py-3.5 font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#0D110C] hover:bg-[#e8bb66] cursor-pointer"
             >
-              Proceed to Checkout <ArrowRight size={16} />
-            </button>
+              Proceed to Checkout <ArrowRight size={15} />
+            </MagneticButton>
           </div>
         )}
       </aside>

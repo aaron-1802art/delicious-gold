@@ -37,7 +37,7 @@ export function CheckoutModal({
       pincode.trim().length < 6 ||
       !address.trim()
     ) {
-      setError('Please enter your name, 10-digit mobile number, 6-digit PIN code, and delivery address.');
+      setError('Enter your name, 10-digit mobile, 6-digit PIN code, and delivery address.');
       return;
     }
     setError('');
@@ -68,190 +68,131 @@ export function CheckoutModal({
   return (
     <div
       onClick={handleCloseAll}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(18, 4, 9, 0.8)',
-        backdropFilter: 'blur(6px)',
-        zIndex: 80,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16,
-      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D110C]/85 p-4 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{
-          width: '100%',
-          maxWidth: 540,
-          maxHeight: '92vh',
-          overflowY: 'auto',
-          background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
-          color: '#FFF7EA',
-          borderRadius: 22,
-          border: '1px solid rgba(234, 185, 77, 0.42)',
-          padding: 26,
-          position: 'relative',
-          boxShadow: '0 28px 64px rgba(0, 0, 0, 0.65)',
-        }}
+        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto border border-[#A3B18A]/30 bg-[#171E15] p-6 text-[#F4F1E8] shadow-2xl"
       >
         <button
           onClick={handleCloseAll}
           aria-label="Close checkout"
-          style={{
-            position: 'absolute',
-            top: 16,
-            right: 16,
-            width: 34,
-            height: 34,
-            borderRadius: '50%',
-            border: '1px solid rgba(234, 185, 77, 0.35)',
-            backgroundColor: '#240B13',
-            color: '#FFF7EA',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center border border-[#A3B18A]/30 bg-[#0D110C] text-[#F4F1E8] hover:border-[#D9A84E] cursor-pointer"
         >
-          <X size={16} />
+          <X size={15} />
         </button>
 
         {confirmedOrder ? (
-          <div style={{ textAlign: 'center', padding: '18px 8px' }}>
-            <CheckCircle2 size={52} color="#6EE7B7" style={{ marginBottom: 12 }} />
-            <div
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: '0.16em',
-                color: '#EAB94D',
-              }}
-            >
+          <div className="py-4 text-center">
+            <CheckCircle2 size={48} className="mx-auto mb-3 text-[#5F733E]" />
+            <div className="font-mono text-[11px] tracking-[0.2em] text-[#D9A84E] uppercase">
               ORDER CONFIRMED
             </div>
-            <h2 className="font-serif" style={{ margin: '6px 0 8px', fontSize: 34 }}>
-              Thank You, {confirmedOrder.customerName}!
+            <h2 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold uppercase">
+              Thank You, {confirmedOrder.customerName}
             </h2>
-            <p style={{ margin: '0 0 20px', fontSize: 14, color: '#E6CBB2' }}>
-              Your Delicious Gold dates are queued for hygienic sealed dispatch.
+            <p className="mt-2 mb-5 text-sm text-[#A3B18A]">
+              Your harvest order is scheduled for hygienic cold-chain dispatch.
             </p>
 
-            <div
-              style={{
-                backgroundColor: '#240B13',
-                border: '1px solid rgba(234, 185, 77, 0.3)',
-                borderRadius: 14,
-                padding: 16,
-                textAlign: 'left',
-                display: 'grid',
-                gap: 8,
-                fontSize: 13.5,
-                marginBottom: 22,
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#E6CBB2' }}>Order ID</span>
-                <strong>{confirmedOrder.orderId}</strong>
+            <div className="mb-6 space-y-2 border border-[#A3B18A]/20 bg-[#0D110C] p-4 text-left font-mono text-xs">
+              <div className="flex justify-between">
+                <span className="text-[#A3B18A]">ORDER REF</span>
+                <strong className="text-[#F4F1E8]">{confirmedOrder.orderId}</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#E6CBB2' }}>Packs</span>
-                <strong>{confirmedOrder.itemsCount}</strong>
+              <div className="flex justify-between">
+                <span className="text-[#A3B18A]">PACKS</span>
+                <strong className="text-[#F4F1E8]">{confirmedOrder.itemsCount}</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#E6CBB2' }}>Payment</span>
-                <strong>{confirmedOrder.paymentMethod}</strong>
+              <div className="flex justify-between">
+                <span className="text-[#A3B18A]">PAYMENT</span>
+                <strong className="text-[#F4F1E8]">{confirmedOrder.paymentMethod}</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#E6CBB2' }}>Total Payable</span>
-                <strong style={{ color: '#EAB94D' }}>
+              <div className="flex justify-between border-t border-[#A3B18A]/15 pt-2">
+                <span className="text-[#A3B18A]">TOTAL</span>
+                <strong className="text-[#D9A84E]">
                   ₹{confirmedOrder.total.toLocaleString('en-IN')}
                 </strong>
               </div>
             </div>
 
-            <button className="btn-gold" onClick={handleCloseAll}>
-              Continue Shopping
+            <button
+              onClick={handleCloseAll}
+              className="bg-[#D9A84E] px-7 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D110C] cursor-pointer"
+            >
+              Return to Monograph
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
-              <div
-                style={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                  letterSpacing: '0.14em',
-                  color: '#EAB94D',
-                }}
-              >
-                PAN-INDIA EXPRESS CHECKOUT
+              <div className="font-mono text-[10.5px] tracking-[0.2em] text-[#D9A84E] uppercase">
+                PAN-INDIA CHECKOUT
               </div>
-              <h2 className="font-serif" style={{ margin: '4px 0 0', fontSize: 30 }}>
+              <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold uppercase">
                 Delivery &amp; Payment
               </h2>
             </div>
 
-            <div className="checkout-two-col">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <input
                 type="text"
                 placeholder="Full Name *"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                style={jewelInputStyle}
+                className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
               />
               <input
                 type="tel"
                 placeholder="10-Digit Mobile *"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                style={jewelInputStyle}
+                className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
               />
             </div>
 
-            <div className="checkout-two-col">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <input
                 type="email"
                 placeholder="Email (optional)"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                style={jewelInputStyle}
+                className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
               />
               <input
                 type="text"
                 placeholder="PIN Code (6 digits) *"
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value)}
-                style={jewelInputStyle}
+                className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
               />
             </div>
 
             <input
               type="text"
-              placeholder="City & State (e.g. Mumbai, Maharashtra)"
+              placeholder="City & State"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              style={jewelInputStyle}
+              className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
             />
 
             <textarea
-              placeholder="House / Flat No., Building, Street, Landmark *"
               rows={2}
+              placeholder="Full Street Address & Landmark *"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              style={{ ...jewelInputStyle, resize: 'vertical' }}
+              className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
             />
 
             <div>
-              <div style={{ fontSize: 11.5, fontWeight: 700, color: '#EAB94D', marginBottom: 8 }}>
-                PAYMENT METHOD
+              <div className="mb-2 font-mono text-[10.5px] tracking-[0.16em] text-[#A3B18A] uppercase">
+                Payment Mode
               </div>
-              <div className="checkout-pay-grid">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {[
                   { id: 'COD' as const, label: 'Cash on Delivery', icon: Truck },
                   { id: 'UPI' as const, label: 'UPI / GPay', icon: Smartphone },
-                  { id: 'CARD' as const, label: 'Debit / Credit', icon: CreditCard },
+                  { id: 'CARD' as const, label: 'Card', icon: CreditCard },
                 ].map((opt) => {
                   const Icon = opt.icon;
                   const active = paymentMethod === opt.id;
@@ -260,22 +201,13 @@ export function CheckoutModal({
                       type="button"
                       key={opt.id}
                       onClick={() => setPaymentMethod(opt.id)}
-                      style={{
-                        padding: '10px 8px',
-                        borderRadius: 12,
-                        border: `1.5px solid ${active ? '#EAB94D' : 'rgba(234, 185, 77, 0.25)'}`,
-                        backgroundColor: active ? 'rgba(234, 185, 77, 0.2)' : '#240B13',
-                        color: active ? '#FFF7EA' : '#E6CBB2',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: 5,
-                        fontSize: 12,
-                        fontWeight: active ? 700 : 500,
-                        cursor: 'pointer',
-                      }}
+                      className={`flex flex-col items-center gap-1.5 border px-3 py-2.5 font-mono text-[11px] uppercase cursor-pointer ${
+                        active
+                          ? 'border-[#D9A84E] bg-[#D9A84E]/15 text-[#D9A84E]'
+                          : 'border-[#A3B18A]/25 bg-[#0D110C] text-[#A3B18A]'
+                      }`}
                     >
-                      <Icon size={16} color={active ? '#EAB94D' : '#E6CBB2'} />
+                      <Icon size={15} />
                       {opt.label}
                     </button>
                   );
@@ -283,42 +215,25 @@ export function CheckoutModal({
               </div>
             </div>
 
-            {error && (
-              <div style={{ fontSize: 12.5, color: '#FCA5A5', fontWeight: 600 }}>{error}</div>
-            )}
+            {error && <div className="text-xs font-semibold text-red-400">{error}</div>}
 
-            <div
-              style={{
-                paddingTop: 12,
-                borderTop: '1px solid rgba(234, 185, 77, 0.2)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 12,
-              }}
-            >
+            <div className="flex items-center justify-between border-t border-[#A3B18A]/20 pt-4">
               <div>
-                <div style={{ fontSize: 11.5, color: '#E6CBB2' }}>Order Total</div>
-                <div style={{ fontSize: 22, fontWeight: 800, color: '#EAB94D' }}>
+                <div className="font-mono text-[10.5px] text-[#A3B18A] uppercase">Total</div>
+                <div className="font-mono text-xl font-bold tabular-nums text-[#D9A84E]">
                   ₹{totalAmount.toLocaleString('en-IN')}
                 </div>
               </div>
-              <button type="submit" className="btn-gold" style={{ padding: '13px 24px' }}>
+              <button
+                type="submit"
+                className="bg-[#D9A84E] px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D110C] hover:bg-[#e8bb66] cursor-pointer"
+              >
                 Place Order
               </button>
             </div>
 
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 6,
-                fontSize: 11.5,
-                color: '#E6CBB2',
-              }}
-            >
-              <ShieldCheck size={14} color="#1F7A5C" /> Hygienic Packaging · 24-Hr Dispatch
+            <div className="flex items-center justify-center gap-2 font-mono text-[11px] text-[#A3B18A]">
+              <ShieldCheck size={13} className="text-[#D9A84E]" /> FSSAI Hygiene · Sealed Dispatch
             </div>
           </form>
         )}
@@ -326,15 +241,3 @@ export function CheckoutModal({
     </div>
   );
 }
-
-const jewelInputStyle: React.CSSProperties = {
-  width: '100%',
-  padding: '10px 13px',
-  borderRadius: 10,
-  border: '1px solid rgba(234, 185, 77, 0.34)',
-  backgroundColor: '#240B13',
-  fontSize: 13.5,
-  color: '#FFF7EA',
-  outline: 'none',
-  fontFamily: 'inherit',
-};

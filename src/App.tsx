@@ -1,14 +1,20 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CheckCircle2 } from 'lucide-react';
+import { B2BChapter } from './components/B2BChapter';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
-import { ComparisonAndB2B } from './components/ComparisonAndB2B';
-import { Hero } from './components/Hero';
+import { CollectionChapter } from './components/CollectionChapter';
+import { CompareChapter } from './components/CompareChapter';
+import { HeroChapter } from './components/HeroChapter';
 import { InquiryModal } from './components/InquiryModal';
 import { Navbar } from './components/Navbar';
+import { OriginChapter } from './components/OriginChapter';
 import { PolicyModal } from './components/PolicyModal';
-import { ProductCard } from './components/ProductCard';
-import { ProductModal } from './components/ProductModal';
+import { ProductSheet } from './components/ProductSheet';
+import { StoriesFooterChapter } from './components/StoriesFooterChapter';
 import { SIGNATURE_PRODUCTS } from './data/products';
 import type {
   CartItem,
@@ -18,7 +24,9 @@ import type {
   Product,
 } from './types/store';
 
-const CART_KEY = 'delicious_gold_cart_v3';
+gsap.registerPlugin(ScrollTrigger);
+
+const CART_KEY = 'delicious_gold_cart_v4';
 
 function loadCart(): CartItem[] {
   try {
@@ -34,6 +42,7 @@ function loadCart(): CartItem[] {
 }
 
 export function App() {
+  const lenisRef = useRef<Lenis | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [comboInStock, setComboInStock] = useState(false);
   const [cart, setCart] = useState<CartItem[]>(loadCart);
@@ -46,13 +55,44 @@ export function App() {
   const [recentOrder, setRecentOrder] = useState<OrderRecord | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
+  // Initialize Lenis smooth inertia scroll synced with GSAP ScrollTrigger
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
   useEffect(() => {
     try {
       window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
     } catch {
-      // Ignore storage failures
+      // Ignore storage errors
     }
   }, [cart]);
+
+  const scrollTo = (selector: string) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(selector, { offset: -80, duration: 1.1 });
+    } else {
+      document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -74,7 +114,8 @@ export function App() {
       }
       return [...prev, { productId: product.id, quantity: qty }];
     });
-    showToast(`Added ${product.name} to your cart`);
+    showToast(`Added ${product.name} (${product.weight}) to your bag`);
+    setIsCartOpen(true);
   };
 
   const handleUpdateQty = (productId: string, delta: number) => {
@@ -95,7 +136,7 @@ export function App() {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return SIGNATURE_PRODUCTS;
     return SIGNATURE_PRODUCTS.filter((p) =>
-      `${p.name} ${p.subtitle} ${p.pillText} ${p.weight}`.toLowerCase().includes(q)
+      `${p.name} ${p.subtitle} ${p.origin} ${p.tag} ${p.weight}`.toLowerCase().includes(q)
     );
   }, [searchQuery]);
 
@@ -108,54 +149,33 @@ export function App() {
   const finalTotal = subtotal + shipping;
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="min-h-screen bg-[#0D110C] text-[#F4F1E8]">
       <Navbar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         cartCount={cartCount}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenInquiry={(mode) => setInquiryMode(mode)}
+        onScrollTo={scrollTo}
       />
 
-      <main style={{ flex: 1 }}>
-        <Hero
-          onShopCollection={() =>
-            document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' })
-          }
-          onOpenBulk={() => setInquiryMode('wholesale')}
+      <main>
+        <HeroChapter
+          onShopCollection={() => scrollTo('#collection')}
+          onOpenBulk={() => setInquiryMode('corporate')}
         />
 
         {recentOrder && (
-          <div className="container" style={{ marginTop: 22 }}>
-            <div
-              style={{
-                backgroundColor: 'rgba(31, 122, 92, 0.3)',
-                border: '1px solid rgba(110, 231, 183, 0.45)',
-                borderRadius: 14,
-                padding: '12px 18px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 12,
-                flexWrap: 'wrap',
-                fontSize: 13.5,
-                color: '#FFF7EA',
-              }}
-            >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                <CheckCircle2 size={16} color="#6EE7B7" /> Order{' '}
-                <strong>{recentOrder.orderId}</strong> confirmed for ₹
+          <div className="mx-auto max-w-6xl px-5 py-4 md:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 border border-[#5F733E] bg-[#171E15] px-4 py-3 font-mono text-xs text-[#F4F1E8]">
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 size={15} className="text-[#D9A84E]" />
+                Order <strong>{recentOrder.orderId}</strong> confirmed · ₹
                 {recentOrder.total.toLocaleString('en-IN')} ({recentOrder.paymentMethod})
               </span>
               <button
                 onClick={() => setRecentOrder(null)}
-                style={{
-                  border: 'none',
-                  background: 'none',
-                  color: '#EAB94D',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                }}
+                className="text-[#D9A84E] hover:underline cursor-pointer"
               >
                 Dismiss
               </button>
@@ -163,117 +183,34 @@ export function App() {
           </div>
         )}
 
-        {/* Signature 3-Card Showcase */}
-        <section
-          id="collection"
-          style={{
-            background: 'linear-gradient(180deg, #240B13 0%, #3B1420 100%)',
-            padding: '56px 0 64px',
-          }}
-        >
-          <div className="container">
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'flex-end',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: 14,
-                marginBottom: 30,
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 800,
-                    letterSpacing: '0.16em',
-                    color: '#EAB94D',
-                    marginBottom: 6,
-                  }}
-                >
-                  SIGNATURE HARVEST SHOWCASE
-                </div>
-                <h2
-                  className="font-serif"
-                  style={{
-                    margin: 0,
-                    fontSize: 'clamp(30px, 4vw, 42px)',
-                    lineHeight: 1.08,
-                    color: '#FFF7EA',
-                  }}
-                >
-                  Finest Arabian Dates
-                </h2>
-              </div>
+        <OriginChapter />
 
-              {searchQuery && (
-                <button
-                  className="btn-outline-gold"
-                  style={{ padding: '7px 14px', fontSize: 12.5 }}
-                  onClick={() => setSearchQuery('')}
-                >
-                  Clear Search: &ldquo;{searchQuery}&rdquo;
-                </button>
-              )}
-            </div>
-
-            {filteredProducts.length === 0 ? (
-              <div
-                style={{
-                  background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
-                  border: '1px solid rgba(234, 185, 77, 0.3)',
-                  borderRadius: 20,
-                  padding: '44px 20px',
-                  textAlign: 'center',
-                }}
-              >
-                <div className="font-serif" style={{ fontSize: 26, marginBottom: 10 }}>
-                  No dates matched &ldquo;{searchQuery}&rdquo;
-                </div>
-                <button className="btn-gold" onClick={() => setSearchQuery('')}>
-                  Show Signature Dates
-                </button>
-              </div>
-            ) : (
-              <div className="signature-grid">
-                {filteredProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    isInStock={isProductInStock(product)}
-                    onToggleStock={
-                      product.toggleableStock
-                        ? () => setComboInStock((prev) => !prev)
-                        : undefined
-                    }
-                    onQuickView={setQuickViewProduct}
-                    onAddToCart={(p) => handleAddToCart(p, 1)}
-                    onNotifyMe={(p) => {
-                      setNotifyProduct(p);
-                      setInquiryMode('notify');
-                    }}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
-        <ComparisonAndB2B
+        <CollectionChapter
+          products={filteredProducts}
+          searchQuery={searchQuery}
+          onClearSearch={() => setSearchQuery('')}
           isProductInStock={isProductInStock}
+          onToggleComboStock={() => setComboInStock((prev) => !prev)}
+          onQuickView={setQuickViewProduct}
           onAddToCart={(p) => handleAddToCart(p, 1)}
           onNotifyMe={(p) => {
             setNotifyProduct(p);
             setInquiryMode('notify');
           }}
+        />
+
+        <CompareChapter onAddToCart={(p) => handleAddToCart(p, 1)} />
+
+        <B2BChapter onOpenInquiry={(mode) => setInquiryMode(mode)} />
+
+        <StoriesFooterChapter
           onOpenInquiry={(mode) => setInquiryMode(mode)}
           onOpenPolicy={setActivePolicy}
         />
       </main>
 
-      {/* Modals & Cart Drawer */}
-      <ProductModal
+      {/* Slide-Over Quick View Sheet & Cart Drawer */}
+      <ProductSheet
         key={quickViewProduct?.id ?? 'closed'}
         product={quickViewProduct}
         isInStock={quickViewProduct ? isProductInStock(quickViewProduct) : true}
@@ -320,31 +257,9 @@ export function App() {
 
       <PolicyModal policy={activePolicy} onClose={() => setActivePolicy(null)} />
 
-      {/* Toast Notification */}
       {toast && (
-        <div
-          style={{
-            position: 'fixed',
-            bottom: 18,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: 'max-content',
-            maxWidth: 'calc(100vw - 28px)',
-            background: 'linear-gradient(135deg, #541D2D 0%, #240B13 100%)',
-            color: '#FFF7EA',
-            padding: '10px 18px',
-            borderRadius: 999,
-            border: '1px solid #EAB94D',
-            boxShadow: '0 14px 32px rgba(0, 0, 0, 0.55)',
-            fontSize: 13,
-            fontWeight: 600,
-            zIndex: 95,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-          }}
-        >
-          <CheckCircle2 size={15} color="#EAB94D" style={{ flexShrink: 0 }} />
+        <div className="fixed bottom-5 left-1/2 z-50 flex w-max max-w-[calc(100vw-28px)] -translate-x-1/2 items-center gap-2 border border-[#D9A84E] bg-[#171E15] px-4 py-2.5 font-mono text-xs text-[#F4F1E8] shadow-2xl">
+          <CheckCircle2 size={14} className="shrink-0 text-[#D9A84E]" />
           <span>{toast}</span>
         </div>
       )}

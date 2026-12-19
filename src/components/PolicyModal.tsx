@@ -10,33 +10,33 @@ const POLICY_CONTENT: Record<PolicyKey, { title: string; points: string[] }> = {
   privacy: {
     title: 'Privacy Policy',
     points: [
-      'Delicious Gold collects only the contact and shipping details needed to fulfill your retail or bulk order and send tracking updates.',
-      'We never sell or share customer phone numbers or email addresses with third-party marketers.',
-      'Cart preferences saved in your browser remain strictly local to your device.',
+      'Delicious Gold collects only the contact and delivery details needed to fulfill retail and bulk orders.',
+      'Customer numbers and emails are never sold or shared with third-party marketers.',
+      'Saved shopping bag items stay strictly local inside your browser.',
     ],
   },
   terms: {
     title: 'Terms & Conditions',
     points: [
-      'All prices listed on Delicious Gold are inclusive of applicable GST for domestic Indian orders.',
-      'Bulk carton rates apply to confirmed minimum order quantities dispatched across our Pan-India logistics network.',
-      'Pack weights are checked prior to airtight sealing.',
+      'All displayed prices include applicable GST for domestic Indian deliveries.',
+      'Wholesale carton rates apply to confirmed minimum order quantities across our supply network.',
+      'Net weights are calibrated before airtight sealing.',
     ],
   },
   refund: {
-    title: 'Freshness & Returns Policy',
+    title: 'Freshness Guarantee',
     points: [
-      'Every pack is covered by a 7-Day Freshness Replacement Guarantee from delivery.',
-      'If a seal arrives damaged in transit, share a photo within 48 hours on WhatsApp or care@deliciousgold.in for an immediate free replacement.',
-      'Opened food items without transit defects cannot be returned for FSSAI hygiene safety.',
+      'Every pack carries a 7-Day Freshness Replacement Guarantee upon delivery.',
+      'If a seal arrives compromised in transit, share a photo within 48 hours for an immediate free replacement.',
+      'Opened food packs without transit defects cannot be returned for FSSAI hygiene compliance.',
     ],
   },
   shipping: {
-    title: 'Pan-India Shipping Policy',
+    title: 'Pan-India Shipping',
     points: [
-      'Orders placed before 2:00 PM IST dispatch the same business day from our cold-storage fulfillment centers.',
-      'Free Pan-India express shipping applies automatically at ₹1,499 or above; orders below ₹1,499 carry a flat ₹79 delivery fee.',
-      'Cash on Delivery (COD), UPI, and Cards are supported across major Indian cities and towns.',
+      'Orders placed before 2:00 PM IST dispatch the same business day from cold-chain hubs.',
+      'Free express shipping applies automatically at ₹1,499 or above; orders below carry a flat ₹79 fee.',
+      'Cash on Delivery (COD), UPI, and Cards are supported across 18,000+ Indian PIN codes.',
     ],
   },
 };
@@ -48,84 +48,35 @@ export function PolicyModal({ policy, onClose }: PolicyModalProps) {
   return (
     <div
       onClick={onClose}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(18, 4, 9, 0.78)',
-        backdropFilter: 'blur(6px)',
-        zIndex: 90,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16,
-      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D110C]/85 p-4 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{
-          width: '100%',
-          maxWidth: 500,
-          background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
-          color: '#FFF7EA',
-          border: '1px solid rgba(234, 185, 77, 0.42)',
-          borderRadius: 20,
-          padding: 24,
-          position: 'relative',
-          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.65)',
-        }}
+        className="relative w-full max-w-md border border-[#A3B18A]/30 bg-[#171E15] p-6 text-[#F4F1E8] shadow-2xl"
       >
         <button
           onClick={onClose}
           aria-label="Close policy modal"
-          style={{
-            position: 'absolute',
-            top: 14,
-            right: 14,
-            width: 32,
-            height: 32,
-            borderRadius: '50%',
-            border: '1px solid rgba(234, 185, 77, 0.35)',
-            backgroundColor: '#240B13',
-            color: '#FFF7EA',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center border border-[#A3B18A]/30 bg-[#0D110C] text-[#F4F1E8] hover:border-[#D9A84E] cursor-pointer"
         >
           <X size={15} />
         </button>
 
-        <div
-          style={{
-            fontSize: 10.5,
-            fontWeight: 700,
-            letterSpacing: '0.14em',
-            color: '#EAB94D',
-            marginBottom: 4,
-          }}
-        >
-          DELICIOUS GOLD POLICIES
+        <div className="font-mono text-[10.5px] tracking-[0.2em] text-[#D9A84E] uppercase">
+          DELICIOUS GOLD
         </div>
-        <h3 className="font-serif" style={{ margin: '0 0 14px', fontSize: 28 }}>
+        <h3 className="mt-1 mb-4 font-[family-name:var(--font-display)] text-2xl font-bold uppercase">
           {info.title}
         </h3>
-        <ul
-          style={{
-            margin: '0 0 20px',
-            paddingLeft: 18,
-            display: 'grid',
-            gap: 10,
-            fontSize: 13.5,
-            lineHeight: 1.6,
-            color: '#E6CBB2',
-          }}
-        >
+        <ul className="mb-6 space-y-2.5 pl-4 text-sm leading-relaxed text-[#A3B18A]">
           {info.points.map((pt) => (
             <li key={pt}>{pt}</li>
           ))}
         </ul>
-        <button className="btn-gold" onClick={onClose}>
+        <button
+          onClick={onClose}
+          className="bg-[#D9A84E] px-6 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D110C] cursor-pointer"
+        >
           Close
         </button>
       </div>

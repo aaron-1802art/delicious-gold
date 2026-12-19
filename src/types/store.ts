@@ -1,23 +1,23 @@
-export type PillTone = 'emerald' | 'gold' | 'crimson';
-
 export interface Product {
   id: string;
   slug: string;
   name: string;
   weight: string;
-  pillText: string;
-  pillTone: PillTone;
+  origin: string;
+  coordinates: string;
+  tag: string;
   subtitle: string;
-  revealNote: string;
   price: number;
   compareAtPrice?: number;
-  origin: string;
   image: string;
   description: string;
   highlights: string[];
-  tasteProfile: string;
-  textureProfile: string;
-  bestFor: string;
+  tasteNote: string;
+  textureNote: string;
+  profileNote: string;
+  pairedWith: string;
+  sweetnessScore: number; // 1..10
+  chewScore: number; // 1..10
   nutritionPer100g: {
     energy: string;
     fiber: string;
@@ -25,6 +25,16 @@ export interface Product {
   };
   toggleableStock?: boolean;
   defaultInStock: boolean;
+}
+
+export interface OriginChapterItem {
+  index: string;
+  meta: string;
+  title: string;
+  italicTitle: string;
+  caption: string;
+  image: string;
+  speed: number;
 }
 
 export interface CartItem {
@@ -45,3 +55,4 @@ export interface OrderRecord {
 
 export type InquiryMode = 'corporate' | 'wholesale' | 'contact' | 'notify';
 export type PolicyKey = 'privacy' | 'terms' | 'refund' | 'shipping';
+export type ComparisonDimension = 'sweetness' | 'texture' | 'profile' | 'pairing';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, CheckCircle2, MessageCircle, X } from 'lucide-react';
+import { Bell, CheckCircle2, MessageCircle, Phone, X } from 'lucide-react';
 import type { InquiryMode, Product } from '../types/store';
 
 interface InquiryModalProps {
@@ -25,16 +25,16 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
         ? 'Wholesale & Bulk Supply'
         : isNotify
           ? `Restock Alert: ${notifyProduct?.name ?? 'Ajwa Combo (1kg)'}`
-          : 'Delicious Gold Concierge';
+          : 'Delicious Gold Desk';
 
   const subtitle =
     mode === 'corporate'
-      ? 'Share your pack quantity and gifting timeline—our concierge responds within 2 hours.'
+      ? 'Custom sleeves, personalized notes, and multi-city dispatch for your organization.'
       : mode === 'wholesale'
-        ? 'Direct carton pricing for gourmet stores, hotels, and bulk distributors across India.'
+        ? 'Direct carton rates (10kg to 500kg+) for retail stores, hotels, and distributors.'
         : isNotify
-          ? 'Enter your WhatsApp number or email to get priority access when the next batch arrives.'
-          : 'Questions about orders, PIN code delivery, or corporate packs? Message us directly.';
+          ? 'Receive priority alert the moment our next Medina 1kg Twin Pack batch arrives.'
+          : 'Reach our Mumbai & New Delhi cold-chain desk directly.';
 
   const whatsappText = encodeURIComponent(
     isNotify
@@ -57,116 +57,68 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
   return (
     <div
       onClick={handleClose}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(18, 4, 9, 0.78)',
-        backdropFilter: 'blur(6px)',
-        zIndex: 85,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16,
-      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D110C]/85 p-4 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{
-          width: '100%',
-          maxWidth: 480,
-          background: 'linear-gradient(160deg, #541D2D 0%, #2B1018 100%)',
-          border: '1px solid rgba(234, 185, 77, 0.45)',
-          borderRadius: 22,
-          padding: 26,
-          color: '#FFF7EA',
-          position: 'relative',
-          boxShadow: '0 28px 64px rgba(0, 0, 0, 0.65)',
-        }}
+        className="relative w-full max-w-md border border-[#A3B18A]/30 bg-[#171E15] p-6 text-[#F4F1E8] shadow-2xl"
       >
         <button
           onClick={handleClose}
-          aria-label="Close inquiry modal"
-          style={{
-            position: 'absolute',
-            top: 14,
-            right: 14,
-            width: 34,
-            height: 34,
-            borderRadius: '50%',
-            border: '1px solid rgba(234, 185, 77, 0.35)',
-            backgroundColor: '#240B13',
-            color: '#FFF7EA',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-          }}
+          aria-label="Close modal"
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center border border-[#A3B18A]/30 bg-[#0D110C] text-[#F4F1E8] hover:border-[#D9A84E] cursor-pointer"
         >
-          <X size={16} />
+          <X size={15} />
         </button>
 
         {submitted ? (
-          <div style={{ textAlign: 'center', padding: '16px 6px' }}>
-            <CheckCircle2 size={46} color="#6EE7B7" style={{ marginBottom: 10 }} />
-            <h3 className="font-serif" style={{ margin: '0 0 8px', fontSize: 30 }}>
-              {isNotify ? "You're on the Priority List" : 'Inquiry Received'}
+          <div className="py-5 text-center">
+            <CheckCircle2 size={44} className="mx-auto mb-3 text-[#5F733E]" />
+            <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold uppercase">
+              {isNotify ? 'Alert Registered' : 'Request Sent'}
             </h3>
-            <p style={{ margin: '0 0 20px', fontSize: 13.5, lineHeight: 1.6, color: '#E6CBB2' }}>
+            <p className="mt-2 mb-6 text-sm text-[#A3B18A]">
               {isNotify
-                ? `We'll notify ${contact} as soon as ${notifyProduct?.name ?? 'Ajwa Dates Combo (1kg)'} is back in stock.`
-                : `Thank you${name ? `, ${name}` : ''}. Our Delicious Gold desk will reach out on ${contact} shortly.`}
+                ? `We will contact ${contact} immediately upon restock.`
+                : `Thank you${name ? `, ${name}` : ''}. Our desk will reach out on ${contact} shortly.`}
             </p>
-            <button className="btn-gold" onClick={handleClose}>
+            <button
+              onClick={handleClose}
+              className="bg-[#D9A84E] px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D110C] cursor-pointer"
+            >
               Back to Store
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
-              <div
-                style={{
-                  fontSize: 10.5,
-                  fontWeight: 700,
-                  letterSpacing: '0.15em',
-                  color: '#EAB94D',
-                  marginBottom: 4,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                }}
-              >
+              <div className="inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.18em] text-[#D9A84E] uppercase">
                 {isNotify ? <Bell size={12} /> : <MessageCircle size={12} />}
-                {isNotify ? 'RESTOCK ALERT' : 'WHATSAPP & B2B DESK'}
+                {isNotify ? 'PRIORITY RESTOCK' : 'WHATSAPP & B2B DESK'}
               </div>
-              <h3 className="font-serif" style={{ margin: 0, fontSize: 30, lineHeight: 1.1 }}>
+              <h3 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold uppercase">
                 {title}
               </h3>
-              <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.55, color: '#E6CBB2' }}>
-                {subtitle}
-              </p>
+              <p className="mt-1 text-sm text-[#A3B18A]">{subtitle}</p>
             </div>
 
             {!isNotify && (
               <input
                 type="text"
-                placeholder="Your Name / Company"
+                placeholder="Name / Organization"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                style={jewelInputStyle}
+                className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
               />
             )}
 
             <input
               type="text"
               required
-              placeholder={
-                isNotify
-                  ? 'WhatsApp Number or Email Address *'
-                  : 'WhatsApp Number or Email *'
-              }
+              placeholder="WhatsApp Number or Email *"
               value={contact}
               onChange={(e) => setContact(e.target.value)}
-              style={jewelInputStyle}
+              className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
             />
 
             {!isNotify && (
@@ -174,54 +126,50 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
                 <select
                   value={volume}
                   onChange={(e) => setVolume(e.target.value)}
-                  style={jewelInputStyle}
+                  className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] focus:border-[#D9A84E] focus:outline-none"
                 >
-                  <option value="10 – 25 Packs">10 – 25 Packs (Family / Small Event)</option>
+                  <option value="10 – 25 Packs">10 – 25 Packs (Family / Event)</option>
                   <option value="25 – 100 Packs">25 – 100 Packs (Corporate / Wedding)</option>
                   <option value="100 – 500+ kg">100 – 500+ kg (Wholesale Cartons)</option>
                 </select>
                 <textarea
                   rows={2}
-                  placeholder="Preferred packs (Ajwa / Safawi / Combo) & city"
+                  placeholder="Preferred packs & delivery city"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  style={{ ...jewelInputStyle, resize: 'vertical' }}
+                  className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
                 />
               </>
             )}
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 9, marginTop: 4 }}>
-              <button type="submit" className="btn-gold" style={{ width: '100%' }}>
-                {isNotify ? 'Notify Me on Restock' : 'Submit Inquiry'}
-              </button>
+            <button
+              type="submit"
+              className="w-full bg-[#D9A84E] py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D110C] hover:bg-[#e8bb66] cursor-pointer"
+            >
+              {isNotify ? 'Notify Me on Restock' : 'Submit Inquiry'}
+            </button>
 
-              {!isNotify && (
+            {!isNotify && (
+              <div className="grid grid-cols-2 gap-2 pt-1">
                 <a
                   href={`https://wa.me/919820000000?text=${whatsappText}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-outline-gold"
-                  style={{ width: '100%', textDecoration: 'none' }}
+                  className="flex items-center justify-center gap-2 border border-[#A3B18A]/35 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F4F1E8] hover:border-[#D9A84E] hover:text-[#D9A84E]"
                 >
-                  <MessageCircle size={15} color="#EAB94D" /> Chat Directly on WhatsApp
+                  <MessageCircle size={13} /> WhatsApp
                 </a>
-              )}
-            </div>
+                <a
+                  href="tel:+919820000000"
+                  className="flex items-center justify-center gap-2 border border-[#A3B18A]/35 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F4F1E8] hover:border-[#D9A84E] hover:text-[#D9A84E]"
+                >
+                  <Phone size={13} /> Call Desk
+                </a>
+              </div>
+            )}
           </form>
         )}
       </div>
     </div>
   );
 }
-
-const jewelInputStyle: React.CSSProperties = {
-  width: '100%',
-  padding: '10px 13px',
-  borderRadius: 10,
-  border: '1px solid rgba(234, 185, 77, 0.34)',
-  backgroundColor: '#240B13',
-  color: '#FFF7EA',
-  fontSize: 13.5,
-  outline: 'none',
-  fontFamily: 'inherit',
-};

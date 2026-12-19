@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Bell, Check, Eye, RefreshCw, ShoppingBag, Sparkles } from 'lucide-react';
-import type { PillTone, Product } from '../types/store';
+import { Bell, Check, Eye, RefreshCw, ShoppingBag } from 'lucide-react';
+import type { Product } from '../types/store';
+import { MagneticButton } from './MagneticButton';
 
 interface ProductCardProps {
   product: Product;
@@ -11,12 +12,6 @@ interface ProductCardProps {
   onNotifyMe: (product: Product) => void;
 }
 
-const PILL_STYLES: Record<PillTone, { bg: string; color: string }> = {
-  emerald: { bg: '#1F7A5C', color: '#FFF7EA' },
-  gold: { bg: '#EAB94D', color: '#240B13' },
-  crimson: { bg: '#D62839', color: '#FFF7EA' },
-};
-
 export function ProductCard({
   product,
   isInStock,
@@ -26,7 +21,6 @@ export function ProductCard({
   onNotifyMe,
 }: ProductCardProps) {
   const [justAdded, setJustAdded] = useState(false);
-  const pillStyle = PILL_STYLES[product.pillTone];
 
   const handleAction = () => {
     if (!isInStock) {
@@ -39,300 +33,134 @@ export function ProductCard({
   };
 
   return (
-    <article className="jewel-card">
-      {/* Product Photo with Warm Radial Saffron/Amber Spotlight */}
+    <article className="monograph-card flex flex-col border border-[#A3B18A]/22 bg-[#171E15] transition-colors duration-300 hover:border-[#D9A84E]/60">
+      {/* Dark Frame with Warm Radial Spotlight */}
       <div
         onClick={() => onQuickView(product)}
-        style={{
-          position: 'relative',
-          aspectRatio: '4 / 3.35',
-          padding: 16,
-          background:
-            'radial-gradient(circle at 50% 48%, rgba(245, 158, 11, 0.38) 0%, rgba(234, 185, 77, 0.14) 38%, rgba(43, 16, 24, 0.96) 78%)',
-          cursor: 'pointer',
-          overflow: 'hidden',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
+        className="card-spotlight relative aspect-[4/3.4] cursor-pointer overflow-hidden p-4"
       >
-        {/* Framed Spotlight Image */}
-        <div
-          style={{
-            position: 'relative',
-            width: '100%',
-            height: '100%',
-            borderRadius: 14,
-            overflow: 'hidden',
-            border: '1px solid rgba(234, 185, 77, 0.28)',
-            boxShadow: '0 14px 32px rgba(15, 4, 8, 0.55)',
-          }}
-        >
+        <div className="relative h-full w-full overflow-hidden border border-[#A3B18A]/20 bg-[#0D110C]">
           <img
             src={product.image}
             alt={product.name}
-            className="jewel-card-img"
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              display: 'block',
-              filter: !isInStock ? 'saturate(0.76) brightness(0.86)' : 'none',
-            }}
+            className={`card-photo h-full w-full object-cover ${
+              !isInStock ? 'brightness-75 saturate-75' : ''
+            }`}
           />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.08) 0%, rgba(36, 11, 19, 0.55) 100%)',
-            }}
-          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D110C]/80 via-transparent to-transparent" />
         </div>
 
-        {/* Top-Left Accent Pill & Top-Right Weight Pill */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 24,
-            left: 24,
-            right: 24,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 8,
-            pointerEvents: 'none',
-          }}
-        >
+        {/* Top Tag & Weight Micro-Labels */}
+        <div className="pointer-events-none absolute top-6 left-6 right-6 flex items-center justify-between gap-2">
           <span
-            style={{
-              padding: '5px 12px',
-              borderRadius: 999,
-              backgroundColor: pillStyle.bg,
-              color: pillStyle.color,
-              fontSize: 11,
-              fontWeight: 800,
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
-              boxShadow: '0 6px 16px rgba(0, 0, 0, 0.35)',
-            }}
+            className={`px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${
+              product.tag.includes('Save')
+                ? 'bg-[#D9A84E] text-[#0D110C]'
+                : 'border border-[#D9A84E]/60 bg-[#0D110C]/90 text-[#D9A84E]'
+            }`}
           >
-            {product.pillText}
+            {product.tag}
           </span>
-
-          <span
-            style={{
-              padding: '5px 11px',
-              borderRadius: 999,
-              backgroundColor: 'rgba(36, 11, 19, 0.88)',
-              border: '1px solid rgba(234, 185, 77, 0.55)',
-              color: '#FFF7EA',
-              fontSize: 11.5,
-              fontWeight: 700,
-            }}
-          >
+          <span className="border border-[#A3B18A]/35 bg-[#0D110C]/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F4F1E8]">
             {product.weight}
           </span>
         </div>
 
-        {/* Inner-Date Reveal Overlay on Hover */}
-        <div
-          className="jewel-card-reveal"
-          style={{
-            position: 'absolute',
-            bottom: 24,
-            left: 24,
-            right: 24,
-            padding: '7px 12px',
-            borderRadius: 10,
-            backgroundColor: 'rgba(36, 11, 19, 0.9)',
-            border: '1px solid rgba(234, 185, 77, 0.38)',
-            color: '#FFF7EA',
-            fontSize: 11.5,
-            fontWeight: 600,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 6,
-            pointerEvents: 'none',
+        {/* Bottom Quick View Strip */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onQuickView(product);
           }}
+          className="absolute bottom-6 right-6 flex items-center gap-1.5 border border-[#F4F1E8]/25 bg-[#0D110C]/85 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#F4F1E8] hover:border-[#D9A84E] hover:text-[#D9A84E] transition-colors cursor-pointer"
         >
-          <Sparkles size={12} color="#EAB94D" style={{ flexShrink: 0 }} />
-          <span>{product.revealNote}</span>
-        </div>
+          <Eye size={12} className="text-[#D9A84E]" /> Quick View
+        </button>
+
+        {!isInStock && (
+          <div className="pointer-events-none absolute bottom-6 left-6 bg-[#0D110C]/90 border border-[#F4F1E8]/30 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F4F1E8]">
+            Sold Out
+          </div>
+        )}
       </div>
 
-      {/* Card Body */}
-      <div
-        style={{
-          padding: '6px 20px 20px',
-          display: 'flex',
-          flexDirection: 'column',
-          flex: 1,
-          gap: 10,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-          <span
-            style={{
-              fontSize: 10.5,
-              color: '#EAB94D',
-              letterSpacing: '0.12em',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-            }}
-          >
-            {product.origin}
-          </span>
-
-          <button
-            onClick={() => onQuickView(product)}
-            style={{
-              background: 'none',
-              border: 'none',
-              padding: 0,
-              color: '#E6CBB2',
-              fontSize: 12,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 4,
-              cursor: 'pointer',
-            }}
-          >
-            <Eye size={13} color="#EAB94D" /> Quick View
-          </button>
+      {/* Monograph Details */}
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.16em] text-[#A3B18A] uppercase">
+          <span>Origin · {product.origin}</span>
+          <span className="text-[#A3B18A]/70">{product.weight}</span>
         </div>
 
         <div>
           <h3
             onClick={() => onQuickView(product)}
-            className="font-serif"
-            style={{
-              margin: 0,
-              fontSize: 27,
-              lineHeight: 1.12,
-              fontWeight: 700,
-              color: '#FFF7EA',
-              cursor: 'pointer',
-            }}
+            className="m-0 cursor-pointer font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[#F4F1E8] hover:text-[#D9A84E] transition-colors"
           >
-            {product.name}
+            {product.name}{' '}
+            <span className="font-[family-name:var(--font-serif)] font-medium italic text-[#D9A84E]">
+              ({product.weight})
+            </span>
           </h3>
-          <p
-            style={{
-              margin: '5px 0 0',
-              fontSize: 13.5,
-              lineHeight: 1.45,
-              color: '#E6CBB2',
-            }}
-          >
-            {product.subtitle}
-          </p>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#A3B18A]">{product.subtitle}</p>
         </div>
 
-        {/* Toggleable Stock Pill for Combo Pack */}
+        {/* Toggleable Stock State for Combo Pack */}
         {product.toggleableStock && onToggleStock && (
           <button
             type="button"
             onClick={onToggleStock}
-            style={{
-              alignSelf: 'flex-start',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '5px 11px',
-              borderRadius: 999,
-              border: `1px solid ${isInStock ? 'rgba(31, 122, 92, 0.7)' : 'rgba(214, 40, 57, 0.7)'}`,
-              backgroundColor: isInStock
-                ? 'rgba(31, 122, 92, 0.28)'
-                : 'rgba(214, 40, 57, 0.25)',
-              color: '#FFF7EA',
-              fontSize: 11,
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
+            className="inline-flex w-fit items-center gap-1.5 border border-dashed border-[#A3B18A]/40 bg-[#0D110C]/60 px-2.5 py-1 font-mono text-[10.5px] tracking-[0.08em] text-[#A3B18A] hover:border-[#D9A84E] hover:text-[#D9A84E] cursor-pointer"
           >
             <RefreshCw size={11} />
-            {isInStock ? 'In Stock (Toggle)' : 'Sold Out (Toggle)'}
+            Status: {isInStock ? 'In Stock' : 'Sold Out'} (toggle)
           </button>
         )}
 
-        {/* Pricing + Gold CTA */}
-        <div
-          style={{
-            marginTop: 'auto',
-            paddingTop: 14,
-            borderTop: '1px solid rgba(234, 185, 77, 0.18)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 10,
-          }}
-        >
+        {/* Tabular Price & Magnetic CTA */}
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#A3B18A]/15 pt-4">
           <div>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-              <span style={{ fontSize: 23, fontWeight: 800, color: '#EAB94D' }}>
+            <div className="flex items-baseline gap-2.5 font-mono tabular-nums">
+              <span className="text-2xl font-bold text-[#F4F1E8]">
                 ₹{product.price.toLocaleString('en-IN')}
               </span>
               {product.compareAtPrice && (
-                <span
-                  style={{
-                    fontSize: 14,
-                    color: '#E6CBB2',
-                    opacity: 0.72,
-                    textDecoration: 'line-through',
-                  }}
-                >
+                <span className="text-sm text-[#A3B18A]/70 line-through">
                   ₹{product.compareAtPrice.toLocaleString('en-IN')}
                 </span>
               )}
             </div>
-            <div style={{ fontSize: 11, color: '#E6CBB2', opacity: 0.85 }}>
-              {isInStock ? 'In stock · Ships in 24h' : 'Restocking soon'}
+            <div className="font-mono text-[10px] tracking-[0.12em] text-[#A3B18A] uppercase mt-0.5">
+              {isInStock ? 'Ready to Dispatch' : 'Next Harvest Soon'}
             </div>
           </div>
 
           {isInStock ? (
-            <button
+            <MagneticButton
               onClick={handleAction}
-              className="btn-gold"
-              style={{
-                padding: '11px 18px',
-                background: justAdded
-                  ? 'linear-gradient(135deg, #1F7A5C 0%, #165943 100%)'
-                  : undefined,
-                color: justAdded ? '#FFF7EA' : undefined,
-              }}
+              className={`inline-flex items-center gap-2 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                justAdded
+                  ? 'bg-[#5F733E] text-[#F4F1E8]'
+                  : 'bg-[#D9A84E] text-[#0D110C] hover:bg-[#e8bb66]'
+              }`}
             >
               {justAdded ? (
                 <>
-                  <Check size={15} /> Added
+                  <Check size={14} /> Added
                 </>
               ) : (
                 <>
-                  <ShoppingBag size={15} /> Add to Cart
+                  <ShoppingBag size={14} /> Add to Cart
                 </>
               )}
-            </button>
+            </MagneticButton>
           ) : (
-            <button
+            <MagneticButton
               onClick={handleAction}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                padding: '10px 17px',
-                borderRadius: 999,
-                border: '1px solid rgba(214, 40, 57, 0.75)',
-                background: 'linear-gradient(135deg, #D62839 0%, #9E1B28 100%)',
-                color: '#FFF7EA',
-                fontSize: 13,
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
+              className="inline-flex items-center gap-2 border border-[#D9A84E] bg-transparent px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#D9A84E] hover:bg-[#D9A84E] hover:text-[#0D110C] transition-colors cursor-pointer"
             >
               <Bell size={14} /> Notify Me
-            </button>
+            </MagneticButton>
           )}
         </div>
       </div>
