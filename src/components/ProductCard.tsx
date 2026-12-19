@@ -21,6 +21,11 @@ export function ProductCard({
 }: ProductCardProps) {
   const [justAdded, setJustAdded] = useState(false);
 
+  const discountPct =
+    product.compareAtPrice && product.compareAtPrice > product.price
+      ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
+      : 0;
+
   const handleAdd = () => {
     if (!isInStock) {
       onNotifyMe(product);
@@ -104,18 +109,34 @@ export function ProductCard({
             {product.badge}
           </span>
 
-          <span
-            style={{
-              padding: '5px 11px',
-              borderRadius: 999,
-              backgroundColor: '#f7f3eb',
-              color: '#120e0b',
-              fontSize: 11.5,
-              fontWeight: 800,
-            }}
-          >
-            {product.weight}
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            {discountPct > 0 && (
+              <span
+                style={{
+                  padding: '5px 9px',
+                  borderRadius: 999,
+                  backgroundColor: '#2f5e42',
+                  color: '#ffffff',
+                  fontSize: 11,
+                  fontWeight: 700,
+                }}
+              >
+                {discountPct}% OFF
+              </span>
+            )}
+            <span
+              style={{
+                padding: '5px 11px',
+                borderRadius: 999,
+                backgroundColor: '#f7f3eb',
+                color: '#120e0b',
+                fontSize: 11.5,
+                fontWeight: 800,
+              }}
+            >
+              {product.weight}
+            </span>
+          </div>
         </div>
 
         {/* Sold Out Stamp when toggled out of stock */}

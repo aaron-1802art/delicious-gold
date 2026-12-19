@@ -1,70 +1,101 @@
 import { useState } from 'react';
-import { Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { Menu, Phone, Search, ShoppingBag, X } from 'lucide-react';
+import type { ProductCategory } from '../types/store';
 
 interface NavbarProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
+  onSelectCategory: (cat: ProductCategory) => void;
   cartCount: number;
   onOpenCart: () => void;
   onOpenInquiry: (mode: 'corporate' | 'wholesale' | 'contact') => void;
 }
 
-const NAV_ITEMS = [
+const NAV_ITEMS: Array<{ label: string; href: string; category?: ProductCategory }> = [
   { label: 'Home', href: '#top' },
-  { label: 'Shop Dates', href: '#collection' },
-  { label: 'Combos', href: '#collection' },
-  { label: 'Bulk Orders', href: '#b2b' },
+  { label: 'Products', href: '#catalog', category: 'All' },
+  { label: 'Combos', href: '#collection', category: 'Combos & Hampers' },
+  { label: 'Bulk Orders', href: '#bulk-pricing' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export function Navbar({
   searchQuery,
   onSearchChange,
+  onSelectCategory,
   cartCount,
   onOpenCart,
   onOpenInquiry,
 }: NavbarProps) {
-  const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleNavClick = (label: string, href: string) => {
+  const handleNavClick = (item: (typeof NAV_ITEMS)[number]) => {
     setMobileMenuOpen(false);
-    if (label === 'Contact') {
+    if (item.label === 'Contact') {
       onOpenInquiry('contact');
       return;
     }
-    const el = document.querySelector(href);
+    if (item.category) {
+      onSelectCategory(item.category);
+    }
+    const el = document.querySelector(item.href);
     el?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <header style={{ position: 'sticky', top: 0, zIndex: 45 }}>
-      {/* Thin Top Announcement Bar */}
+      {/* Top Announcement & Wholesale Helpline Strip */}
       <div
         style={{
           backgroundColor: '#0b0806',
           borderBottom: '1px solid rgba(200, 162, 90, 0.22)',
           color: '#e8dcc8',
           fontSize: 11.5,
-          letterSpacing: '0.07em',
-          textAlign: 'center',
+          letterSpacing: '0.04em',
           padding: '7px 14px',
-          fontWeight: 500,
         }}
       >
-        Authentic Arabian Dates &nbsp;•&nbsp; Pan-India Shipping &nbsp;•&nbsp;{' '}
-        <span style={{ color: '#c8a25a', fontWeight: 600 }}>
-          Bulk &amp; Corporate Gifting Available
-        </span>
+        <div
+          className="container"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 10,
+            flexWrap: 'wrap',
+          }}
+        >
+          <span>
+            Authentic Arabian Dates &bull; Pan-India Shipping &bull;{' '}
+            <strong style={{ color: '#c8a25a' }}>Bulk &amp; Corporate Gifting Available</strong>
+          </span>
+          <button
+            onClick={() => onOpenInquiry('wholesale')}
+            className="hide-mobile"
+            style={{
+              background: 'none',
+              border: 'none',
+              color: '#dfc07f',
+              fontSize: 11.5,
+              fontWeight: 600,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+              cursor: 'pointer',
+            }}
+          >
+            <Phone size={12} /> Bulk Desk: +91 98200 00000
+          </button>
+        </div>
       </div>
 
       {/* Sticky Glassmorphism Navbar */}
       <div
         style={{
-          backgroundColor: 'rgba(18, 14, 11, 0.82)',
+          backgroundColor: 'rgba(18, 14, 11, 0.88)',
           backdropFilter: 'blur(14px)',
           WebkitBackdropFilter: 'blur(14px)',
-          borderBottom: '1px solid rgba(200, 162, 90, 0.18)',
+          borderBottom: '1px solid rgba(200, 162, 90, 0.2)',
         }}
       >
         <div
@@ -74,7 +105,7 @@ export function Navbar({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 16,
+            gap: 14,
           }}
         >
           {/* Brand Wordmark */}
@@ -114,7 +145,7 @@ export function Navbar({
               <div
                 className="font-serif"
                 style={{
-                  fontSize: 'clamp(18px, 3vw, 23px)',
+                  fontSize: 'clamp(17px, 2.8vw, 22px)',
                   fontWeight: 700,
                   letterSpacing: '0.09em',
                   color: '#f7f3eb',
@@ -127,23 +158,23 @@ export function Navbar({
                 className="hide-mobile"
                 style={{
                   fontSize: 9.5,
-                  letterSpacing: '0.24em',
+                  letterSpacing: '0.22em',
                   color: '#c8a25a',
                   marginTop: 3,
                   fontWeight: 600,
                 }}
               >
-                ARABIAN DATES · INDIA
+                ARABIAN DATES &amp; DRY FRUITS
               </div>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: 26 }}>
+          <nav className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.label}
-                onClick={() => handleNavClick(item.label, item.href)}
+                onClick={() => handleNavClick(item)}
                 style={{
                   background: 'none',
                   border: 'none',
@@ -151,7 +182,6 @@ export function Navbar({
                   color: '#e5dac8',
                   fontSize: 13.5,
                   fontWeight: 500,
-                  letterSpacing: '0.02em',
                   cursor: 'pointer',
                   transition: 'color 150ms ease',
                 }}
@@ -167,26 +197,41 @@ export function Navbar({
             ))}
           </nav>
 
-          {/* Right Actions: Search + Cart + Mobile Hamburger */}
+          {/* Desktop Marketplace Search + Cart + Mobile Hamburger */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button
-              onClick={() => setSearchOpen((prev) => !prev)}
-              aria-label="Toggle product search"
-              style={{
-                width: 38,
-                height: 38,
-                borderRadius: '50%',
-                border: '1px solid rgba(200, 162, 90, 0.28)',
-                backgroundColor: searchOpen ? 'rgba(200, 162, 90, 0.16)' : 'rgba(255,255,255,0.03)',
-                color: '#f7f3eb',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-              }}
-            >
-              {searchOpen ? <X size={16} /> : <Search size={16} />}
-            </button>
+            <div className="hide-mobile" style={{ position: 'relative', width: 225 }}>
+              <Search
+                size={14}
+                style={{
+                  position: 'absolute',
+                  left: 12,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  color: '#c8a25a',
+                }}
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => {
+                  onSearchChange(e.target.value);
+                  if (e.target.value.trim()) {
+                    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                placeholder="Search Ajwa, Medjool, Anjeer..."
+                style={{
+                  width: '100%',
+                  padding: '8px 12px 8px 34px',
+                  borderRadius: 999,
+                  border: '1px solid rgba(200, 162, 90, 0.34)',
+                  backgroundColor: '#1a1410',
+                  color: '#f7f3eb',
+                  fontSize: 12.5,
+                  outline: 'none',
+                }}
+              />
+            </div>
 
             <button
               onClick={onOpenCart}
@@ -247,71 +292,66 @@ export function Navbar({
           </div>
         </div>
 
-        {/* Expandable Search Bar */}
-        {searchOpen && (
-          <div
-            className="container"
-            style={{
-              paddingBottom: 14,
-              borderTop: '1px solid rgba(200, 162, 90, 0.12)',
-              paddingTop: 10,
-            }}
-          >
-            <div style={{ position: 'relative', maxWidth: 460, margin: '0 auto' }}>
-              <Search
-                size={15}
-                style={{
-                  position: 'absolute',
-                  left: 14,
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  color: '#c8a25a',
-                }}
-              />
-              <input
-                type="search"
-                autoFocus
-                value={searchQuery}
-                onChange={(e) => {
-                  onSearchChange(e.target.value);
-                  document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                placeholder="Search Ajwa, Safawi, or 1kg Combo..."
-                style={{
-                  width: '100%',
-                  padding: '10px 14px 10px 38px',
-                  borderRadius: 999,
-                  border: '1px solid rgba(200, 162, 90, 0.35)',
-                  backgroundColor: '#1a1410',
-                  color: '#f7f3eb',
-                  fontSize: 13.5,
-                  outline: 'none',
-                }}
-              />
-            </div>
+        {/* Always-Accessible Mobile Search Row */}
+        <div
+          className="mobile-only container"
+          style={{ width: '100%', paddingBottom: 10 }}
+        >
+          <div style={{ position: 'relative', width: '100%' }}>
+            <Search
+              size={14}
+              style={{
+                position: 'absolute',
+                left: 13,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: '#c8a25a',
+              }}
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => {
+                onSearchChange(e.target.value);
+                if (e.target.value.trim()) {
+                  document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+              placeholder="Search Ajwa, Safawi, Medjool, Anjeer..."
+              style={{
+                width: '100%',
+                padding: '9px 14px 9px 36px',
+                borderRadius: 999,
+                border: '1px solid rgba(200, 162, 90, 0.34)',
+                backgroundColor: '#1a1410',
+                color: '#f7f3eb',
+                fontSize: 13,
+                outline: 'none',
+              }}
+            />
           </div>
-        )}
+        </div>
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
           <div
             className="container"
             style={{
-              paddingTop: 8,
-              paddingBottom: 16,
+              paddingTop: 6,
+              paddingBottom: 14,
               borderTop: '1px solid rgba(200, 162, 90, 0.14)',
               display: 'flex',
               flexDirection: 'column',
-              gap: 4,
+              gap: 2,
             }}
           >
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.label}
-                onClick={() => handleNavClick(item.label, item.href)}
+                onClick={() => handleNavClick(item)}
                 style={{
                   textAlign: 'left',
-                  padding: '10px 8px',
+                  padding: '10px 6px',
                   background: 'none',
                   border: 'none',
                   borderBottom: '1px solid rgba(255,255,255,0.06)',

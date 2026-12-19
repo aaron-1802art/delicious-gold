@@ -1,11 +1,15 @@
-export type ProductCategory = 'Dates' | 'Combos';
+export type ProductCategory =
+  | 'All'
+  | 'Arabian Dates'
+  | 'Dry Fruits & Anjeer'
+  | 'Combos & Hampers';
 
 export interface Product {
   id: string;
   slug: string;
   name: string;
   weight: string;
-  category: ProductCategory;
+  category: Exclude<ProductCategory, 'All'>;
   badge: string;
   subtitle: string;
   price: number;
@@ -19,6 +23,7 @@ export interface Product {
     fiber: string;
     potassium: string;
   };
+  isSignature?: boolean;
   toggleableStock?: boolean;
   defaultInStock: boolean;
 }
@@ -27,6 +32,14 @@ export interface ComparisonRow {
   attribute: string;
   ajwa: string;
   safawi: string;
+}
+
+export interface BulkTier {
+  variety: string;
+  origin: string;
+  pack10kg: string;
+  pack25kg: string;
+  pack100kg: string;
 }
 
 export interface CartItem {
@@ -46,3 +59,4 @@ export interface OrderRecord {
 }
 
 export type InquiryMode = 'corporate' | 'wholesale' | 'contact' | 'notify';
+export type PolicyKey = 'privacy' | 'terms' | 'refund' | 'shipping';

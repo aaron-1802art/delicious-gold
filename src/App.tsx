@@ -6,12 +6,26 @@ import { ComparisonAndB2B } from './components/ComparisonAndB2B';
 import { Hero } from './components/Hero';
 import { InquiryModal } from './components/InquiryModal';
 import { Navbar } from './components/Navbar';
+import { PolicyModal } from './components/PolicyModal';
 import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
-import { SIGNATURE_PRODUCTS } from './data/products';
-import type { CartItem, InquiryMode, OrderRecord, Product } from './types/store';
+import { PRODUCTS } from './data/products';
+import type {
+  CartItem,
+  InquiryMode,
+  OrderRecord,
+  PolicyKey,
+  Product,
+  ProductCategory,
+} from './types/store';
 
 const CART_KEY = 'delicious_gold_cart_v2';
+const CATEGORIES: ProductCategory[] = [
+  'All',
+  'Arabian Dates',
+  'Dry Fruits & Anjeer',
+  'Combos & Hampers',
+];
 
 function loadCart(): CartItem[] {
   try {
@@ -19,7 +33,7 @@ function loadCart(): CartItem[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw) as CartItem[];
     return Array.isArray(parsed)
-      ? parsed.filter((i) => SIGNATURE_PRODUCTS.some((p) => p.id === i.productId))
+      ? parsed.filter((i) => PRODUCTS.some((p) => p.id === i.productId))
       : [];
   } catch {
     return [];
@@ -28,13 +42,15 @@ function loadCart(): CartItem[] {
 
 export function App() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [comboInStock, setComboInStock] = useState(false); // Toggleable stock state for Ajwa Combo (1kg)
+  const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
+  const [comboInStock, setComboInStock] = useState(false);
   const [cart, setCart] = useState<CartItem[]>(loadCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [inquiryMode, setInquiryMode] = useState<InquiryMode | null>(null);
   const [notifyProduct, setNotifyProduct] = useState<Product | null>(null);
+  const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
   const [recentOrder, setRecentOrder] = useState<OrderRecord | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -70,7 +86,7 @@ export function App() {
   };
 
   const handleAddById = (productId: string) => {
-    const product = SIGNATURE_PRODUCTS.find((p) => p.id === productId);
+    const product = PRODUCTS.find((p) => p.id === productId);
     if (product) handleAddToCart(product, 1);
   };
 
@@ -88,19 +104,26 @@ export function App() {
     setCart((prev) => prev.filter((item) => item.productId !== productId));
   };
 
-  const filteredProducts = useMemo(() => {
+  const signatureProducts = useMemo(
+    () => PRODUCTS.filter((p) => p.isSignature),
+    []
+  );
+
+  const catalogProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return SIGNATURE_PRODUCTS;
-    return SIGNATURE_PRODUCTS.filter((p) =>
-      `${p.name} ${p.subtitle} ${p.badge} ${p.weight} ${p.category}`
-        .toLowerCase()
-        .includes(q)
-    );
-  }, [searchQuery]);
+    return PRODUCTS.filter((p) => {
+      if (activeCategory !== 'All' && p.category !== activeCategory) return false;
+      if (q) {
+        const hay = `${p.name} ${p.subtitle} ${p.badge} ${p.origin} ${p.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [activeCategory, searchQuery]);
 
   const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
   const subtotal = cart.reduce((sum, item) => {
-    const prod = SIGNATURE_PRODUCTS.find((p) => p.id === item.productId);
+    const prod = PRODUCTS.find((p) => p.id === item.productId);
     return sum + (prod ? prod.price * item.quantity : 0);
   }, 0);
   const shipping = subtotal === 0 || subtotal >= 1499 ? 0 : 79;
@@ -111,6 +134,7 @@ export function App() {
       <Navbar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        onSelectCategory={setActiveCategory}
         cartCount={cartCount}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenInquiry={(mode) => setInquiryMode(mode)}
@@ -121,7 +145,8 @@ export function App() {
           onShopCollection={() =>
             document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' })
           }
-          onOpenBulk={() => setInquiryMode('corporate')}
+          onSelectCategory={setActiveCategory}
+          onOpenBulk={() => setInquiryMode('wholesale')}
         />
 
         {recentOrder && (
@@ -162,12 +187,65 @@ export function App() {
           </div>
         )}
 
-        {/* Signature 3-Product Showcase */}
+        {/* Section 1: Signature 3-Product Spotlight */}
         <section
           id="collection"
           style={{
             backgroundColor: '#15100c',
-            padding: '58px 0 66px',
+            padding: '54px 0 42px',
+          }}
+        >
+          <div className="container">
+            <div style={{ marginBottom: 28 }}>
+              <div
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: '0.16em',
+                  color: '#c8a25a',
+                  marginBottom: 6,
+                }}
+              >
+                DELICIOUS GOLD SIGNATURE
+              </div>
+              <h2
+                className="font-serif"
+                style={{ margin: 0, fontSize: 'clamp(30px, 4vw, 42px)', lineHeight: 1.08 }}
+              >
+                Flagship Medina Harvest
+              </h2>
+            </div>
+
+            <div className="signature-grid">
+              {signatureProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  isInStock={isProductInStock(product)}
+                  onToggleStock={
+                    product.toggleableStock
+                      ? () => setComboInStock((prev) => !prev)
+                      : undefined
+                  }
+                  onQuickView={setQuickViewProduct}
+                  onAddToCart={(p) => handleAddToCart(p, 1)}
+                  onNotifyMe={(p) => {
+                    setNotifyProduct(p);
+                    setInquiryMode('notify');
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 2: Exotic Crate–Inspired Full Varieties & Dry Fruits Marketplace Catalog */}
+        <section
+          id="catalog"
+          style={{
+            backgroundColor: '#120e0b',
+            padding: '32px 0 64px',
+            borderTop: '1px solid rgba(200, 162, 90, 0.14)',
           }}
         >
           <div className="container">
@@ -178,7 +256,7 @@ export function App() {
                 justifyContent: 'space-between',
                 flexWrap: 'wrap',
                 gap: 14,
-                marginBottom: 30,
+                marginBottom: 22,
               }}
             >
               <div>
@@ -191,48 +269,70 @@ export function App() {
                     marginBottom: 6,
                   }}
                 >
-                  SIGNATURE COLLECTION
+                  COMPLETE MARKETPLACE CATALOG
                 </div>
                 <h2
                   className="font-serif"
-                  style={{ margin: 0, fontSize: 'clamp(30px, 4vw, 42px)', lineHeight: 1.08 }}
+                  style={{ margin: 0, fontSize: 'clamp(28px, 3.8vw, 38px)', lineHeight: 1.1 }}
                 >
-                  Handpicked Arabian Dates
+                  All Dates, Figs &amp; Dry Fruits
                 </h2>
               </div>
-              {searchQuery && (
-                <button
-                  className="btn-outline-gold"
-                  style={{ padding: '7px 14px', fontSize: 12.5 }}
-                  onClick={() => setSearchQuery('')}
-                >
-                  Clear Filter: &ldquo;{searchQuery}&rdquo;
-                </button>
-              )}
+
+              {/* Category Tabs */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {CATEGORIES.map((cat) => {
+                  const active = activeCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      onClick={() => setActiveCategory(cat)}
+                      style={{
+                        padding: '8px 16px',
+                        borderRadius: 999,
+                        border: `1px solid ${active ? '#c8a25a' : 'rgba(200, 162, 90, 0.28)'}`,
+                        backgroundColor: active ? '#c8a25a' : '#1a1410',
+                        color: active ? '#120e0b' : '#e5dac8',
+                        fontSize: 12.5,
+                        fontWeight: active ? 700 : 500,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {filteredProducts.length === 0 ? (
+            {catalogProducts.length === 0 ? (
               <div
                 style={{
                   backgroundColor: '#1a1410',
-                  border: '1px solid rgba(200, 162, 90, 0.25)',
+                  border: '1px solid rgba(200, 162, 90, 0.24)',
                   borderRadius: 18,
                   padding: '44px 20px',
                   textAlign: 'center',
                 }}
               >
                 <div className="font-serif" style={{ fontSize: 26, marginBottom: 8 }}>
-                  No dates matched &ldquo;{searchQuery}&rdquo;
+                  No items matched &ldquo;{searchQuery}&rdquo;
                 </div>
-                <button className="btn-gold" onClick={() => setSearchQuery('')}>
-                  Show Signature Collection
+                <button
+                  className="btn-gold"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setActiveCategory('All');
+                  }}
+                >
+                  Reset Filters
                 </button>
               </div>
             ) : (
               <div className="signature-grid">
-                {filteredProducts.map((product) => (
+                {catalogProducts.map((product) => (
                   <ProductCard
-                    key={product.id}
+                    key={`cat-${product.id}`}
                     product={product}
                     isInStock={isProductInStock(product)}
                     onToggleStock={
@@ -256,6 +356,8 @@ export function App() {
         <ComparisonAndB2B
           onAddById={handleAddById}
           onOpenInquiry={(mode) => setInquiryMode(mode)}
+          onSelectCategory={setActiveCategory}
+          onOpenPolicy={setActivePolicy}
         />
       </main>
 
@@ -276,7 +378,7 @@ export function App() {
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         items={cart}
-        products={SIGNATURE_PRODUCTS}
+        products={PRODUCTS}
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onCheckout={() => {
@@ -304,6 +406,8 @@ export function App() {
           setNotifyProduct(null);
         }}
       />
+
+      <PolicyModal policy={activePolicy} onClose={() => setActivePolicy(null)} />
 
       {/* Toast Notification */}
       {toast && (
