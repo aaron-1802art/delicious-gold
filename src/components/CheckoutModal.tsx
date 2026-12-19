@@ -31,7 +31,12 @@ export function CheckoutModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || phone.replace(/\D/g, '').length < 10 || pincode.trim().length < 6 || !address.trim()) {
+    if (
+      !name.trim() ||
+      phone.replace(/\D/g, '').length < 10 ||
+      pincode.trim().length < 6 ||
+      !address.trim()
+    ) {
       setError('Please enter your name, 10-digit mobile number, 6-digit PIN code, and delivery address.');
       return;
     }
@@ -66,7 +71,7 @@ export function CheckoutModal({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(20, 13, 9, 0.68)',
+        backgroundColor: 'rgba(10, 7, 5, 0.78)',
         backdropFilter: 'blur(6px)',
         zIndex: 80,
         display: 'flex',
@@ -79,19 +84,21 @@ export function CheckoutModal({
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%',
-          maxWidth: 560,
+          maxWidth: 540,
           maxHeight: '92vh',
           overflowY: 'auto',
-          backgroundColor: '#faf7f2',
+          backgroundColor: '#1a1410',
+          color: '#f7f3eb',
           borderRadius: 20,
-          border: '1px solid var(--border-warm)',
+          border: '1px solid rgba(200, 162, 90, 0.38)',
           padding: 26,
           position: 'relative',
-          boxShadow: '0 28px 64px rgba(20, 12, 8, 0.35)',
+          boxShadow: '0 28px 64px rgba(0, 0, 0, 0.65)',
         }}
       >
         <button
           onClick={handleCloseAll}
+          aria-label="Close checkout"
           style={{
             position: 'absolute',
             top: 16,
@@ -99,8 +106,9 @@ export function CheckoutModal({
             width: 34,
             height: 34,
             borderRadius: '50%',
-            border: '1px solid var(--border-warm)',
-            backgroundColor: '#ffffff',
+            border: '1px solid rgba(200, 162, 90, 0.3)',
+            backgroundColor: '#120e0b',
+            color: '#f7f3eb',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
@@ -112,28 +120,28 @@ export function CheckoutModal({
 
         {confirmedOrder ? (
           <div style={{ textAlign: 'center', padding: '18px 8px' }}>
-            <CheckCircle2 size={54} color="#27533b" style={{ marginBottom: 12 }} />
+            <CheckCircle2 size={52} color="#4ade80" style={{ marginBottom: 12 }} />
             <div
               style={{
                 fontSize: 11,
                 fontWeight: 700,
-                letterSpacing: '0.14em',
-                color: '#9f701f',
+                letterSpacing: '0.16em',
+                color: '#c8a25a',
               }}
             >
               ORDER CONFIRMED
             </div>
             <h2 className="font-serif" style={{ margin: '6px 0 8px', fontSize: 34 }}>
-              Shukran, {confirmedOrder.customerName}!
+              Thank You, {confirmedOrder.customerName}!
             </h2>
-            <p style={{ margin: '0 0 20px', fontSize: 14, color: '#5a4c42' }}>
-              Your Delicious Gold harvest box is queued for vacuum-sealed dispatch.
+            <p style={{ margin: '0 0 20px', fontSize: 14, color: '#c4b7a7' }}>
+              Your Delicious Gold order is confirmed for hygienic sealed dispatch.
             </p>
 
             <div
               style={{
-                backgroundColor: '#ffffff',
-                border: '1px solid var(--border-warm)',
+                backgroundColor: '#120e0b',
+                border: '1px solid rgba(200, 162, 90, 0.28)',
                 borderRadius: 14,
                 padding: 16,
                 textAlign: 'left',
@@ -144,20 +152,20 @@ export function CheckoutModal({
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#736255' }}>Order Reference</span>
+                <span style={{ color: '#9c8e7f' }}>Order ID</span>
                 <strong>{confirmedOrder.orderId}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#736255' }}>Items</span>
-                <strong>{confirmedOrder.itemsCount} jar(s) / pack(s)</strong>
+                <span style={{ color: '#9c8e7f' }}>Packs</span>
+                <strong>{confirmedOrder.itemsCount}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#736255' }}>Payment Mode</span>
+                <span style={{ color: '#9c8e7f' }}>Payment</span>
                 <strong>{confirmedOrder.paymentMethod}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#736255' }}>Total Payable</span>
-                <strong style={{ color: '#9f701f' }}>
+                <span style={{ color: '#9c8e7f' }}>Total Payable</span>
+                <strong style={{ color: '#c8a25a' }}>
                   ₹{confirmedOrder.total.toLocaleString('en-IN')}
                 </strong>
               </div>
@@ -168,17 +176,17 @@ export function CheckoutModal({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
             <div>
               <div
                 style={{
                   fontSize: 11,
                   fontWeight: 700,
                   letterSpacing: '0.14em',
-                  color: '#9f701f',
+                  color: '#c8a25a',
                 }}
               >
-                EXPRESS PAN-INDIA CHECKOUT
+                PAN-INDIA EXPRESS CHECKOUT
               </div>
               <h2 className="font-serif" style={{ margin: '4px 0 0', fontSize: 30 }}>
                 Delivery &amp; Payment
@@ -191,31 +199,31 @@ export function CheckoutModal({
                 placeholder="Full Name *"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                style={inputStyle}
+                style={darkInputStyle}
               />
               <input
                 type="tel"
                 placeholder="10-Digit Mobile *"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                style={inputStyle}
+                style={darkInputStyle}
               />
             </div>
 
             <div className="checkout-two-col">
               <input
                 type="email"
-                placeholder="Email (for tracking)"
+                placeholder="Email (optional)"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                style={inputStyle}
+                style={darkInputStyle}
               />
               <input
                 type="text"
                 placeholder="PIN Code (6 digits) *"
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value)}
-                style={inputStyle}
+                style={darkInputStyle}
               />
             </div>
 
@@ -224,7 +232,7 @@ export function CheckoutModal({
               placeholder="City & State (e.g. Mumbai, Maharashtra)"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              style={inputStyle}
+              style={darkInputStyle}
             />
 
             <textarea
@@ -232,12 +240,12 @@ export function CheckoutModal({
               rows={2}
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              style={{ ...inputStyle, resize: 'vertical' }}
+              style={{ ...darkInputStyle, resize: 'vertical' }}
             />
 
             <div>
-              <div style={{ fontSize: 12, fontWeight: 700, color: '#5a4c42', marginBottom: 8 }}>
-                SELECT PAYMENT METHOD
+              <div style={{ fontSize: 11.5, fontWeight: 700, color: '#c8a25a', marginBottom: 8 }}>
+                PAYMENT METHOD
               </div>
               <div className="checkout-pay-grid">
                 {[
@@ -255,9 +263,9 @@ export function CheckoutModal({
                       style={{
                         padding: '10px 8px',
                         borderRadius: 12,
-                        border: `1.5px solid ${active ? '#b8862d' : 'var(--border-warm)'}`,
-                        backgroundColor: active ? '#f5ebd6' : '#ffffff',
-                        color: active ? '#7c5514' : '#1f1510',
+                        border: `1.5px solid ${active ? '#c8a25a' : 'rgba(200, 162, 90, 0.24)'}`,
+                        backgroundColor: active ? 'rgba(200, 162, 90, 0.16)' : '#120e0b',
+                        color: active ? '#dfc07f' : '#d4c8b8',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
@@ -276,13 +284,13 @@ export function CheckoutModal({
             </div>
 
             {error && (
-              <div style={{ fontSize: 12.5, color: '#9e2a2b', fontWeight: 600 }}>{error}</div>
+              <div style={{ fontSize: 12.5, color: '#f87171', fontWeight: 600 }}>{error}</div>
             )}
 
             <div
               style={{
                 paddingTop: 12,
-                borderTop: '1px solid var(--border-warm)',
+                borderTop: '1px solid rgba(200, 162, 90, 0.18)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -290,8 +298,8 @@ export function CheckoutModal({
               }}
             >
               <div>
-                <div style={{ fontSize: 11.5, color: '#736255' }}>Order Total</div>
-                <div style={{ fontSize: 22, fontWeight: 800, color: '#1f1510' }}>
+                <div style={{ fontSize: 11.5, color: '#9c8e7f' }}>Order Total</div>
+                <div style={{ fontSize: 22, fontWeight: 800, color: '#c8a25a' }}>
                   ₹{totalAmount.toLocaleString('en-IN')}
                 </div>
               </div>
@@ -307,10 +315,10 @@ export function CheckoutModal({
                 justifyContent: 'center',
                 gap: 6,
                 fontSize: 11.5,
-                color: '#27533b',
+                color: '#b6a898',
               }}
             >
-              <ShieldCheck size={14} /> FSSAI Certified Hygiene • Vacuum-Sealed Transit Protection
+              <ShieldCheck size={14} color="#c8a25a" /> Hygienic Packaging · 24-Hr Dispatch
             </div>
           </form>
         )}
@@ -319,14 +327,14 @@ export function CheckoutModal({
   );
 }
 
-const inputStyle: React.CSSProperties = {
+const darkInputStyle: React.CSSProperties = {
   width: '100%',
   padding: '10px 13px',
   borderRadius: 10,
-  border: '1px solid var(--border-warm)',
-  backgroundColor: '#ffffff',
+  border: '1px solid rgba(200, 162, 90, 0.28)',
+  backgroundColor: '#120e0b',
   fontSize: 13.5,
-  color: '#1f1510',
+  color: '#f7f3eb',
   outline: 'none',
   fontFamily: 'inherit',
 };

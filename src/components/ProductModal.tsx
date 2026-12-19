@@ -1,31 +1,25 @@
 import { useState } from 'react';
-import { Check, Heart, Minus, Plus, ShieldCheck, Star, X } from 'lucide-react';
+import { Bell, Check, Minus, Plus, ShieldCheck, X } from 'lucide-react';
 import type { Product } from '../types/store';
 
 interface ProductModalProps {
   product: Product | null;
-  isWishlisted: boolean;
+  isInStock: boolean;
   onClose: () => void;
-  onToggleWishlist: (productId: string) => void;
-  onAddToCart: (product: Product, variantIndex: number, qty: number) => void;
+  onAddToCart: (product: Product, qty: number) => void;
+  onNotifyMe: (product: Product) => void;
 }
 
 export function ProductModal({
   product,
-  isWishlisted,
+  isInStock,
   onClose,
-  onToggleWishlist,
   onAddToCart,
+  onNotifyMe,
 }: ProductModalProps) {
-  const [selectedIdx, setSelectedIdx] = useState(
-    product && product.variants.length >= 2 ? 1 : 0
-  );
   const [quantity, setQuantity] = useState(1);
 
   if (!product) return null;
-
-  const safeIdx = Math.min(selectedIdx, product.variants.length - 1);
-  const variant = product.variants[safeIdx];
 
   return (
     <div
@@ -33,13 +27,13 @@ export function ProductModal({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(20, 13, 9, 0.65)',
+        backgroundColor: 'rgba(10, 7, 5, 0.76)',
         backdropFilter: 'blur(6px)',
-        zIndex: 60,
+        zIndex: 65,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: 18,
+        padding: 16,
       }}
     >
       <div
@@ -47,19 +41,20 @@ export function ProductModal({
         className="product-modal-grid"
         style={{
           width: '100%',
-          maxWidth: 880,
+          maxWidth: 840,
           maxHeight: '90vh',
           overflowY: 'auto',
-          backgroundColor: '#faf7f2',
+          backgroundColor: '#1a1410',
+          color: '#f7f3eb',
           borderRadius: 20,
-          border: '1px solid var(--border-warm)',
-          boxShadow: '0 32px 72px rgba(20, 12, 8, 0.35)',
+          border: '1px solid rgba(200, 162, 90, 0.35)',
+          boxShadow: '0 32px 72px rgba(0, 0, 0, 0.65)',
           position: 'relative',
         }}
       >
         <button
           onClick={onClose}
-          aria-label="Close product modal"
+          aria-label="Close quick view"
           style={{
             position: 'absolute',
             top: 14,
@@ -68,25 +63,22 @@ export function ProductModal({
             width: 36,
             height: 36,
             borderRadius: '50%',
-            border: '1px solid var(--border-warm)',
-            backgroundColor: '#ffffff',
-            color: '#1f1510',
+            border: '1px solid rgba(200, 162, 90, 0.35)',
+            backgroundColor: '#120e0b',
+            color: '#f7f3eb',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
           }}
         >
-          <X size={18} />
+          <X size={17} />
         </button>
 
         {/* Image Column */}
         <div
           className="product-modal-img-col"
-          style={{
-            background: product.accentGradient,
-            position: 'relative',
-          }}
+          style={{ backgroundColor: '#120e0b', position: 'relative' }}
         >
           <img
             src={product.image}
@@ -96,61 +88,55 @@ export function ProductModal({
           <div
             style={{
               position: 'absolute',
-              bottom: 16,
-              left: 16,
-              padding: '6px 12px',
+              bottom: 14,
+              left: 14,
+              padding: '5px 12px',
               borderRadius: 999,
-              backgroundColor: 'rgba(31, 21, 16, 0.84)',
-              color: '#f5ebd6',
-              fontSize: 12,
+              backgroundColor: 'rgba(18, 14, 11, 0.88)',
+              border: '1px solid rgba(200, 162, 90, 0.45)',
+              color: '#dfc07f',
+              fontSize: 11.5,
               fontWeight: 600,
             }}
           >
-            Harvest Origin: {product.origin}
+            {product.origin} · {product.weight}
           </div>
         </div>
 
         {/* Details Column */}
-        <div style={{ padding: '22px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ padding: '24px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span
               style={{
-                fontSize: 11,
+                padding: '4px 10px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(200, 162, 90, 0.14)',
+                border: '1px solid rgba(200, 162, 90, 0.4)',
+                color: '#dfc07f',
+                fontSize: 10.5,
                 fontWeight: 700,
-                letterSpacing: '0.12em',
-                color: '#9f701f',
+                letterSpacing: '0.08em',
                 textTransform: 'uppercase',
               }}
             >
-              {product.category}
+              {product.badge}
             </span>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 4,
-                fontSize: 12.5,
-                fontWeight: 700,
-              }}
-            >
-              <Star size={14} fill="#d4a64a" color="#d4a64a" /> {product.rating.toFixed(1)} (
-              {product.reviewCount} reviews)
-            </span>
+            {!isInStock && (
+              <span style={{ fontSize: 11.5, color: '#f87171', fontWeight: 700 }}>
+                Currently Sold Out
+              </span>
+            )}
           </div>
 
           <div>
-            <h2
-              className="font-serif"
-              style={{ margin: 0, fontSize: 32, lineHeight: 1.1, color: '#1f1510' }}
-            >
+            <h2 className="font-serif" style={{ margin: 0, fontSize: 32, lineHeight: 1.1 }}>
               {product.name}
             </h2>
-            <p style={{ margin: '8px 0 0', fontSize: 14, lineHeight: 1.6, color: '#5a4c42' }}>
+            <p style={{ margin: '8px 0 0', fontSize: 13.5, lineHeight: 1.6, color: '#c4b7a7' }}>
               {product.description}
             </p>
           </div>
 
-          {/* Highlights */}
           <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 6 }}>
             {product.highlights.map((h) => (
               <li
@@ -160,19 +146,19 @@ export function ProductModal({
                   alignItems: 'center',
                   gap: 8,
                   fontSize: 13,
-                  color: '#3e322a',
+                  color: '#e5dac8',
                 }}
               >
-                <Check size={15} color="#27533b" /> {h}
+                <Check size={14} color="#c8a25a" /> {h}
               </li>
             ))}
           </ul>
 
-          {/* Nutrition Box */}
+          {/* Nutrition Strip */}
           <div
             style={{
-              backgroundColor: '#ffffff',
-              border: '1px solid var(--border-warm)',
+              backgroundColor: '#120e0b',
+              border: '1px solid rgba(200, 162, 90, 0.2)',
               borderRadius: 12,
               padding: '10px 14px',
               display: 'grid',
@@ -182,55 +168,25 @@ export function ProductModal({
             }}
           >
             <div>
-              <div style={{ color: '#8a7a6e', fontSize: 10.5 }}>ENERGY / 100G</div>
+              <div style={{ color: '#9c8e7f', fontSize: 10 }}>ENERGY / 100G</div>
               <div style={{ fontWeight: 700 }}>{product.nutritionPer100g.energy}</div>
             </div>
             <div>
-              <div style={{ color: '#8a7a6e', fontSize: 10.5 }}>DIETARY FIBER</div>
+              <div style={{ color: '#9c8e7f', fontSize: 10 }}>FIBER</div>
               <div style={{ fontWeight: 700 }}>{product.nutritionPer100g.fiber}</div>
             </div>
             <div>
-              <div style={{ color: '#8a7a6e', fontSize: 10.5 }}>POTASSIUM</div>
+              <div style={{ color: '#9c8e7f', fontSize: 10 }}>POTASSIUM</div>
               <div style={{ fontWeight: 700 }}>{product.nutritionPer100g.potassium}</div>
             </div>
           </div>
 
-          {/* Variant Picker */}
-          <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: '#5a4c42', marginBottom: 8 }}>
-              SELECT PACK SIZE
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {product.variants.map((v, idx) => {
-                const active = idx === safeIdx;
-                return (
-                  <button
-                    key={v.label}
-                    onClick={() => setSelectedIdx(idx)}
-                    style={{
-                      padding: '8px 14px',
-                      borderRadius: 10,
-                      border: `1.5px solid ${active ? '#b8862d' : 'var(--border-warm)'}`,
-                      backgroundColor: active ? '#f5ebd6' : '#ffffff',
-                      color: active ? '#7c5514' : '#1f1510',
-                      fontSize: 13,
-                      fontWeight: active ? 700 : 500,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {v.label} — ₹{v.price.toLocaleString('en-IN')}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Quantity + Add Action */}
+          {/* Price + Quantity + CTA */}
           <div
             style={{
               marginTop: 'auto',
-              paddingTop: 12,
-              borderTop: '1px solid var(--border-warm)',
+              paddingTop: 14,
+              borderTop: '1px solid rgba(200, 162, 90, 0.16)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -238,87 +194,99 @@ export function ProductModal({
               flexWrap: 'wrap',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  border: '1px solid var(--border-warm)',
-                  borderRadius: 999,
-                  backgroundColor: '#ffffff',
-                  padding: '4px 6px',
-                  gap: 10,
-                }}
-              >
-                <button
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  style={{
-                    width: 28,
-                    height: 28,
-                    borderRadius: '50%',
-                    border: 'none',
-                    backgroundColor: '#f2ebe0',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <Minus size={14} />
-                </button>
-                <span style={{ fontWeight: 700, minWidth: 18, textAlign: 'center' }}>
-                  {quantity}
+            <div>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+                <span style={{ fontSize: 24, fontWeight: 800, color: '#f7f3eb' }}>
+                  ₹{(product.price * quantity).toLocaleString('en-IN')}
                 </span>
-                <button
-                  onClick={() => setQuantity((q) => q + 1)}
+                {product.compareAtPrice && (
+                  <span
+                    style={{
+                      fontSize: 14,
+                      color: '#9c8e7f',
+                      textDecoration: 'line-through',
+                    }}
+                  >
+                    ₹{(product.compareAtPrice * quantity).toLocaleString('en-IN')}
+                  </span>
+                )}
+              </div>
+              <div style={{ fontSize: 11.5, color: '#9c8e7f' }}>{product.weight} Sealed Pack</div>
+            </div>
+
+            {isInStock ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div
                   style={{
-                    width: 28,
-                    height: 28,
-                    borderRadius: '50%',
-                    border: 'none',
-                    backgroundColor: '#f2ebe0',
-                    cursor: 'pointer',
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
+                    border: '1px solid rgba(200, 162, 90, 0.35)',
+                    borderRadius: 999,
+                    backgroundColor: '#120e0b',
+                    padding: '4px 6px',
+                    gap: 10,
                   }}
                 >
-                  <Plus size={14} />
+                  <button
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    style={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: '50%',
+                      border: 'none',
+                      backgroundColor: '#221a14',
+                      color: '#f7f3eb',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Minus size={13} />
+                  </button>
+                  <span style={{ fontWeight: 700, minWidth: 16, textAlign: 'center' }}>
+                    {quantity}
+                  </span>
+                  <button
+                    onClick={() => setQuantity((q) => q + 1)}
+                    style={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: '50%',
+                      border: 'none',
+                      backgroundColor: '#221a14',
+                      color: '#f7f3eb',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Plus size={13} />
+                  </button>
+                </div>
+
+                <button
+                  className="btn-gold"
+                  onClick={() => {
+                    onAddToCart(product, quantity);
+                    onClose();
+                  }}
+                >
+                  Add to Cart
                 </button>
               </div>
-
-              <div>
-                <div style={{ fontSize: 22, fontWeight: 800, color: '#1f1510' }}>
-                  ₹{(variant.price * quantity).toLocaleString('en-IN')}
-                </div>
-                <div style={{ fontSize: 11.5, color: '#8a7a6e', textDecoration: 'line-through' }}>
-                  MRP ₹{(variant.mrp * quantity).toLocaleString('en-IN')}
-                </div>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            ) : (
               <button
-                onClick={() => onToggleWishlist(product.id)}
-                className="btn-outline"
-                style={{ padding: '11px 14px' }}
-              >
-                <Heart
-                  size={16}
-                  color={isWishlisted ? '#9e2a2b' : '#1f1510'}
-                  fill={isWishlisted ? '#9e2a2b' : 'none'}
-                />
-              </button>
-              <button
-                className="btn-gold"
+                className="btn-outline-gold"
                 onClick={() => {
-                  onAddToCart(product, safeIdx, quantity);
                   onClose();
+                  onNotifyMe(product);
                 }}
               >
-                Add to Bag
+                <Bell size={15} color="#c8a25a" /> Notify Me
               </button>
-            </div>
+            )}
           </div>
 
           <div
@@ -327,11 +295,10 @@ export function ProductModal({
               alignItems: 'center',
               gap: 6,
               fontSize: 12,
-              color: '#27533b',
-              fontWeight: 600,
+              color: '#c8a25a',
             }}
           >
-            <ShieldCheck size={15} /> Cash on Delivery &amp; 7-Day Freshness Replacement Guarantee
+            <ShieldCheck size={14} /> Hygienically Packed · Pan-India Cash on Delivery
           </div>
         </div>
       </div>

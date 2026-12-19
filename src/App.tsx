@@ -1,56 +1,40 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowDownUp, CheckCircle2, SlidersHorizontal } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
-import { HeritageAndFooter } from './components/HeritageAndFooter';
+import { ComparisonAndB2B } from './components/ComparisonAndB2B';
 import { Hero } from './components/Hero';
+import { InquiryModal } from './components/InquiryModal';
 import { Navbar } from './components/Navbar';
 import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
-import { PRODUCTS } from './data/products';
-import type {
-  CartItem,
-  OrderRecord,
-  Product,
-  ProductCategory,
-  SortOption,
-} from './types/store';
+import { SIGNATURE_PRODUCTS } from './data/products';
+import type { CartItem, InquiryMode, OrderRecord, Product } from './types/store';
 
-const CATEGORIES: ProductCategory[] = [
-  'All',
-  'Royal Dates',
-  'Dry Fruits',
-  'Saffron & Honey',
-  'Gift Hampers',
-];
+const CART_KEY = 'delicious_gold_cart_v2';
 
-const CART_KEY = 'delicious_gold_cart_v1';
-const WISHLIST_KEY = 'delicious_gold_wishlist_v1';
-
-function loadStorage<T>(key: string, fallback: T): T {
+function loadCart(): CartItem[] {
   try {
-    const raw = window.localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
+    const raw = window.localStorage.getItem(CART_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as CartItem[];
+    return Array.isArray(parsed)
+      ? parsed.filter((i) => SIGNATURE_PRODUCTS.some((p) => p.id === i.productId))
+      : [];
   } catch {
-    return fallback;
+    return [];
   }
 }
 
 export function App() {
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<SortOption>('featured');
-  const [onlyBestsellers, setOnlyBestsellers] = useState(false);
-  const [onlyWishlist, setOnlyWishlist] = useState(false);
-
-  const [cart, setCart] = useState<CartItem[]>(() => loadStorage<CartItem[]>(CART_KEY, []));
-  const [wishlist, setWishlist] = useState<string[]>(() =>
-    loadStorage<string[]>(WISHLIST_KEY, [])
-  );
-  const [promoCode, setPromoCode] = useState('');
+  const [comboInStock, setComboInStock] = useState(false); // Toggleable stock state for Ajwa Combo (1kg)
+  const [cart, setCart] = useState<CartItem[]>(loadCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [inquiryMode, setInquiryMode] = useState<InquiryMode | null>(null);
+  const [notifyProduct, setNotifyProduct] = useState<Product | null>(null);
   const [recentOrder, setRecentOrder] = useState<OrderRecord | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -58,17 +42,9 @@ export function App() {
     try {
       window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
     } catch {
-      // Ignore storage errors
+      // Ignore storage failures
     }
   }, [cart]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
-    } catch {
-      // Ignore storage errors
-    }
-  }, [wishlist]);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -77,133 +53,83 @@ export function App() {
     }, 2400);
   };
 
-  const handleAddToCart = (product: Product, variantIndex: number, qty = 1) => {
-    const variant = product.variants[variantIndex] ?? product.variants[0];
+  const isProductInStock = (product: Product) =>
+    product.toggleableStock ? comboInStock : product.defaultInStock;
+
+  const handleAddToCart = (product: Product, qty = 1) => {
     setCart((prev) => {
-      const idx = prev.findIndex(
-        (item) => item.productId === product.id && item.variantLabel === variant.label
-      );
+      const idx = prev.findIndex((item) => item.productId === product.id);
       if (idx >= 0) {
         return prev.map((item, i) =>
           i === idx ? { ...item, quantity: item.quantity + qty } : item
         );
       }
-      return [
-        ...prev,
-        {
-          productId: product.id,
-          variantLabel: variant.label,
-          unitPrice: variant.price,
-          unitMrp: variant.mrp,
-          quantity: qty,
-        },
-      ];
+      return [...prev, { productId: product.id, quantity: qty }];
     });
-    showToast(`Added ${product.name} (${variant.label}) to your Royal Bag`);
+    showToast(`Added ${product.name} to your cart`);
   };
 
-  const handleUpdateQty = (productId: string, variantLabel: string, delta: number) => {
+  const handleAddById = (productId: string) => {
+    const product = SIGNATURE_PRODUCTS.find((p) => p.id === productId);
+    if (product) handleAddToCart(product, 1);
+  };
+
+  const handleUpdateQty = (productId: string, delta: number) => {
     setCart((prev) =>
       prev
         .map((item) =>
-          item.productId === productId && item.variantLabel === variantLabel
-            ? { ...item, quantity: item.quantity + delta }
-            : item
+          item.productId === productId ? { ...item, quantity: item.quantity + delta } : item
         )
         .filter((item) => item.quantity > 0)
     );
   };
 
-  const handleRemoveItem = (productId: string, variantLabel: string) => {
-    setCart((prev) =>
-      prev.filter(
-        (item) => !(item.productId === productId && item.variantLabel === variantLabel)
-      )
-    );
-  };
-
-  const handleToggleWishlist = (productId: string) => {
-    setWishlist((prev) =>
-      prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
-    );
+  const handleRemoveItem = (productId: string) => {
+    setCart((prev) => prev.filter((item) => item.productId !== productId));
   };
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const list = PRODUCTS.filter((p) => {
-      if (onlyWishlist && !wishlist.includes(p.id)) return false;
-      if (!onlyWishlist && activeCategory !== 'All' && p.category !== activeCategory) {
-        return false;
-      }
-      if (onlyBestsellers && !p.bestseller) return false;
-      if (q) {
-        const hay = `${p.name} ${p.subtitle} ${p.origin} ${p.category}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    const getSortPrice = (p: Product) => (p.variants[1] ?? p.variants[0]).price;
-    if (sortBy === 'price-asc') {
-      return [...list].sort((a, b) => getSortPrice(a) - getSortPrice(b));
-    }
-    if (sortBy === 'price-desc') {
-      return [...list].sort((a, b) => getSortPrice(b) - getSortPrice(a));
-    }
-    if (sortBy === 'rating') {
-      return [...list].sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
-    }
-    return list;
-  }, [activeCategory, onlyBestsellers, onlyWishlist, searchQuery, sortBy, wishlist]);
+    if (!q) return SIGNATURE_PRODUCTS;
+    return SIGNATURE_PRODUCTS.filter((p) =>
+      `${p.name} ${p.subtitle} ${p.badge} ${p.weight} ${p.category}`
+        .toLowerCase()
+        .includes(q)
+    );
+  }, [searchQuery]);
 
   const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
-  const subtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
-  const normalizedPromo = promoCode.trim().toUpperCase();
-  const promoDiscount =
-    normalizedPromo === 'GOLD10'
-      ? Math.round(subtotal * 0.1)
-      : normalizedPromo === 'WELCOME150' && subtotal >= 999
-        ? 150
-        : 0;
-  const afterDiscount = Math.max(0, subtotal - promoDiscount);
-  const shipping = afterDiscount === 0 || afterDiscount >= 1499 ? 0 : 79;
-  const finalTotal = afterDiscount + shipping;
+  const subtotal = cart.reduce((sum, item) => {
+    const prod = SIGNATURE_PRODUCTS.find((p) => p.id === item.productId);
+    return sum + (prod ? prod.price * item.quantity : 0);
+  }, 0);
+  const shipping = subtotal === 0 || subtotal >= 1499 ? 0 : 79;
+  const finalTotal = subtotal + shipping;
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Navbar
         searchQuery={searchQuery}
-        onSearchChange={(q) => {
-          setSearchQuery(q);
-          if (q && onlyWishlist) setOnlyWishlist(false);
-        }}
-        activeCategory={activeCategory}
-        onSelectCategory={(cat) => {
-          setActiveCategory(cat);
-          setOnlyWishlist(false);
-        }}
+        onSearchChange={setSearchQuery}
         cartCount={cartCount}
-        wishlistCount={wishlist.length}
-        onlyWishlist={onlyWishlist}
-        onToggleWishlistFilter={() => setOnlyWishlist((prev) => !prev)}
         onOpenCart={() => setIsCartOpen(true)}
+        onOpenInquiry={(mode) => setInquiryMode(mode)}
       />
 
       <main style={{ flex: 1 }}>
         <Hero
-          onExploreCategory={(cat) => {
-            setActiveCategory(cat);
-            setOnlyWishlist(false);
-          }}
+          onShopCollection={() =>
+            document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' })
+          }
+          onOpenBulk={() => setInquiryMode('corporate')}
         />
 
-        {/* Recent Order Confirmation Banner if user just placed an order */}
         {recentOrder && (
           <div className="container" style={{ marginTop: 22 }}>
             <div
               style={{
-                backgroundColor: '#eef6f0',
-                border: '1px solid #b7d7c0',
+                backgroundColor: 'rgba(47, 94, 66, 0.25)',
+                border: '1px solid rgba(74, 222, 128, 0.45)',
                 borderRadius: 14,
                 padding: '12px 18px',
                 display: 'flex',
@@ -212,19 +138,20 @@ export function App() {
                 gap: 12,
                 flexWrap: 'wrap',
                 fontSize: 13.5,
-                color: '#1f4530',
+                color: '#dcfce7',
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                <CheckCircle2 size={17} /> Last order <strong>{recentOrder.orderId}</strong>{' '}
-                confirmed for ₹{recentOrder.total.toLocaleString('en-IN')} ({recentOrder.paymentMethod})
+                <CheckCircle2 size={16} color="#4ade80" /> Order{' '}
+                <strong>{recentOrder.orderId}</strong> confirmed for ₹
+                {recentOrder.total.toLocaleString('en-IN')} ({recentOrder.paymentMethod})
               </span>
               <button
                 onClick={() => setRecentOrder(null)}
                 style={{
                   border: 'none',
                   background: 'none',
-                  color: '#1f4530',
+                  color: '#86efac',
                   fontWeight: 700,
                   cursor: 'pointer',
                 }}
@@ -235,190 +162,121 @@ export function App() {
           </div>
         )}
 
-        {/* Interactive Product Catalog */}
-        <section id="catalog" className="container" style={{ paddingTop: 48 }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'flex-end',
-              justifyContent: 'space-between',
-              gap: 16,
-              flexWrap: 'wrap',
-              marginBottom: 22,
-            }}
-          >
-            <div>
-              <div
-                style={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                  letterSpacing: '0.14em',
-                  color: '#9f701f',
-                  marginBottom: 4,
-                }}
-              >
-                {onlyWishlist ? 'SAVED WISHLIST' : 'CURATED HARVEST CATALOGUE'}
-              </div>
-              <h2
-                className="font-serif"
-                style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 38px)', lineHeight: 1.1 }}
-              >
-                {onlyWishlist
-                  ? 'Your Saved Favorites'
-                  : activeCategory === 'All'
-                    ? 'Signature Dates, Saffron & Dry Fruits'
-                    : activeCategory}
-              </h2>
-            </div>
-
-            {/* Sort & Bestseller Controls */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <button
-                onClick={() => setOnlyBestsellers((prev) => !prev)}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  padding: '8px 14px',
-                  borderRadius: 999,
-                  border: `1px solid ${onlyBestsellers ? '#b8862d' : 'var(--border-warm)'}`,
-                  backgroundColor: onlyBestsellers ? '#f5ebd6' : '#ffffff',
-                  color: onlyBestsellers ? '#7c5514' : '#5a4c42',
-                  fontSize: 12.5,
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >
-                <SlidersHorizontal size={14} /> Bestsellers Only
-              </button>
-
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  padding: '6px 12px',
-                  borderRadius: 999,
-                  border: '1px solid var(--border-warm)',
-                  backgroundColor: '#ffffff',
-                }}
-              >
-                <ArrowDownUp size={14} color="#8a7a6e" />
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  style={{
-                    border: 'none',
-                    background: 'transparent',
-                    fontSize: 12.5,
-                    fontWeight: 600,
-                    color: '#1f1510',
-                    outline: 'none',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <option value="featured">Sort: Featured</option>
-                  <option value="rating">Sort: Top Rated</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          {/* Category Filter Pills (scrollable strip on mobile) */}
-          <div className="category-pills-row" style={{ marginBottom: 24 }}>
-            {CATEGORIES.map((cat) => {
-              const active = !onlyWishlist && activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => {
-                    setActiveCategory(cat);
-                    setOnlyWishlist(false);
-                  }}
-                  style={{
-                    padding: '9px 18px',
-                    borderRadius: 999,
-                    border: `1px solid ${active ? '#1f1510' : 'var(--border-warm)'}`,
-                    backgroundColor: active ? '#1f1510' : '#ffffff',
-                    color: active ? '#faf7f2' : '#5a4c42',
-                    fontSize: 13,
-                    fontWeight: active ? 700 : 500,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Product Grid */}
-          {filteredProducts.length === 0 ? (
+        {/* Signature 3-Product Showcase */}
+        <section
+          id="collection"
+          style={{
+            backgroundColor: '#15100c',
+            padding: '58px 0 66px',
+          }}
+        >
+          <div className="container">
             <div
               style={{
-                backgroundColor: '#ffffff',
-                border: '1px solid var(--border-warm)',
-                borderRadius: 18,
-                padding: '48px 20px',
-                textAlign: 'center',
+                display: 'flex',
+                alignItems: 'flex-end',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: 14,
+                marginBottom: 30,
               }}
             >
-              <div className="font-serif" style={{ fontSize: 26, marginBottom: 8 }}>
-                No matching harvests found
+              <div>
+                <div
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 700,
+                    letterSpacing: '0.16em',
+                    color: '#c8a25a',
+                    marginBottom: 6,
+                  }}
+                >
+                  SIGNATURE COLLECTION
+                </div>
+                <h2
+                  className="font-serif"
+                  style={{ margin: 0, fontSize: 'clamp(30px, 4vw, 42px)', lineHeight: 1.08 }}
+                >
+                  Handpicked Arabian Dates
+                </h2>
               </div>
-              <p style={{ fontSize: 14, color: '#64554a', margin: '0 0 18px' }}>
-                Try clearing your search or switching back to All Categories.
-              </p>
-              <button
-                className="btn-gold"
-                onClick={() => {
-                  setActiveCategory('All');
-                  setSearchQuery('');
-                  setOnlyBestsellers(false);
-                  setOnlyWishlist(false);
+              {searchQuery && (
+                <button
+                  className="btn-outline-gold"
+                  style={{ padding: '7px 14px', fontSize: 12.5 }}
+                  onClick={() => setSearchQuery('')}
+                >
+                  Clear Filter: &ldquo;{searchQuery}&rdquo;
+                </button>
+              )}
+            </div>
+
+            {filteredProducts.length === 0 ? (
+              <div
+                style={{
+                  backgroundColor: '#1a1410',
+                  border: '1px solid rgba(200, 162, 90, 0.25)',
+                  borderRadius: 18,
+                  padding: '44px 20px',
+                  textAlign: 'center',
                 }}
               >
-                Show All Products
-              </button>
-            </div>
-          ) : (
-            <div className="catalog-grid">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  isWishlisted={wishlist.includes(product.id)}
-                  onToggleWishlist={handleToggleWishlist}
-                  onQuickView={setQuickViewProduct}
-                  onAddToCart={(prod, varIdx) => handleAddToCart(prod, varIdx, 1)}
-                />
-              ))}
-            </div>
-          )}
+                <div className="font-serif" style={{ fontSize: 26, marginBottom: 8 }}>
+                  No dates matched &ldquo;{searchQuery}&rdquo;
+                </div>
+                <button className="btn-gold" onClick={() => setSearchQuery('')}>
+                  Show Signature Collection
+                </button>
+              </div>
+            ) : (
+              <div className="signature-grid">
+                {filteredProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    isInStock={isProductInStock(product)}
+                    onToggleStock={
+                      product.toggleableStock
+                        ? () => setComboInStock((prev) => !prev)
+                        : undefined
+                    }
+                    onQuickView={setQuickViewProduct}
+                    onAddToCart={(p) => handleAddToCart(p, 1)}
+                    onNotifyMe={(p) => {
+                      setNotifyProduct(p);
+                      setInquiryMode('notify');
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
         </section>
 
-        <HeritageAndFooter />
+        <ComparisonAndB2B
+          onAddById={handleAddById}
+          onOpenInquiry={(mode) => setInquiryMode(mode)}
+        />
       </main>
 
-      {/* Modals & Cart Drawer */}
+      {/* Modals & Slide-Out Cart Drawer */}
       <ProductModal
         key={quickViewProduct?.id ?? 'closed'}
         product={quickViewProduct}
-        isWishlisted={quickViewProduct ? wishlist.includes(quickViewProduct.id) : false}
+        isInStock={quickViewProduct ? isProductInStock(quickViewProduct) : true}
         onClose={() => setQuickViewProduct(null)}
-        onToggleWishlist={handleToggleWishlist}
         onAddToCart={handleAddToCart}
+        onNotifyMe={(p) => {
+          setNotifyProduct(p);
+          setInquiryMode('notify');
+        }}
       />
 
       <CartDrawer
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         items={cart}
-        products={PRODUCTS}
-        promoCode={promoCode}
-        onApplyPromo={setPromoCode}
+        products={SIGNATURE_PRODUCTS}
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onCheckout={() => {
@@ -435,7 +293,15 @@ export function App() {
         onOrderConfirmed={(order) => {
           setRecentOrder(order);
           setCart([]);
-          setPromoCode('');
+        }}
+      />
+
+      <InquiryModal
+        mode={inquiryMode}
+        notifyProduct={notifyProduct}
+        onClose={() => {
+          setInquiryMode(null);
+          setNotifyProduct(null);
         }}
       />
 
@@ -449,22 +315,21 @@ export function App() {
             transform: 'translateX(-50%)',
             width: 'max-content',
             maxWidth: 'calc(100vw - 28px)',
-            backgroundColor: '#1f1510',
-            color: '#faf7f2',
-            padding: '10px 16px',
+            backgroundColor: '#120e0b',
+            color: '#f7f3eb',
+            padding: '10px 18px',
             borderRadius: 999,
-            border: '1px solid #b8862d',
-            boxShadow: '0 14px 32px rgba(20, 12, 8, 0.3)',
-            fontSize: 12.5,
+            border: '1px solid #c8a25a',
+            boxShadow: '0 14px 32px rgba(0, 0, 0, 0.5)',
+            fontSize: 13,
             fontWeight: 600,
-            zIndex: 90,
+            zIndex: 95,
             display: 'flex',
             alignItems: 'center',
             gap: 8,
-            textAlign: 'center',
           }}
         >
-          <CheckCircle2 size={15} color="#e5bd67" style={{ flexShrink: 0 }} />
+          <CheckCircle2 size={15} color="#c8a25a" style={{ flexShrink: 0 }} />
           <span>{toast}</span>
         </div>
       )}

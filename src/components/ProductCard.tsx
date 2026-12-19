@@ -1,237 +1,203 @@
 import { useState } from 'react';
-import { Check, Eye, Heart, ShoppingBag, Star } from 'lucide-react';
+import { Bell, Check, Eye, RefreshCw, ShoppingBag } from 'lucide-react';
 import type { Product } from '../types/store';
 
 interface ProductCardProps {
   product: Product;
-  isWishlisted: boolean;
-  onToggleWishlist: (productId: string) => void;
+  isInStock: boolean;
+  onToggleStock?: () => void;
   onQuickView: (product: Product) => void;
-  onAddToCart: (product: Product, variantIndex: number) => void;
+  onAddToCart: (product: Product) => void;
+  onNotifyMe: (product: Product) => void;
 }
 
 export function ProductCard({
   product,
-  isWishlisted,
-  onToggleWishlist,
+  isInStock,
+  onToggleStock,
   onQuickView,
   onAddToCart,
+  onNotifyMe,
 }: ProductCardProps) {
-  // Default to middle variant (usually 500g) when 3 options exist
-  const defaultIdx = product.variants.length >= 2 ? 1 : 0;
-  const [selectedIdx, setSelectedIdx] = useState(defaultIdx);
   const [justAdded, setJustAdded] = useState(false);
 
-  const activeVariant = product.variants[selectedIdx] ?? product.variants[0];
-  const discountPct = Math.round(
-    ((activeVariant.mrp - activeVariant.price) / activeVariant.mrp) * 100
-  );
-
   const handleAdd = () => {
-    onAddToCart(product, selectedIdx);
+    if (!isInStock) {
+      onNotifyMe(product);
+      return;
+    }
+    onAddToCart(product);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1100);
   };
 
   return (
     <article
+      className="product-card"
       style={{
-        backgroundColor: '#ffffff',
-        border: '1px solid var(--border-warm)',
-        borderRadius: 18,
+        backgroundColor: '#1a1410',
+        border: '1px solid rgba(200, 162, 90, 0.24)',
+        borderRadius: 20,
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        transition: 'transform 180ms ease, box-shadow 180ms ease',
-        boxShadow: '0 8px 24px rgba(31, 21, 16, 0.04)',
       }}
     >
-      {/* Visual Area */}
+      {/* Large Tactile Product Image with Hover Zoom */}
       <div
+        onClick={() => onQuickView(product)}
         style={{
           position: 'relative',
-          aspectRatio: '4 / 3.1',
-          background: product.accentGradient,
+          aspectRatio: '4 / 3.25',
           overflow: 'hidden',
+          backgroundColor: '#120e0b',
           cursor: 'pointer',
         }}
-        onClick={() => onQuickView(product)}
       >
         <img
           src={product.image}
           alt={product.name}
+          className="product-card-img"
           style={{
             width: '100%',
             height: '100%',
             objectFit: 'cover',
             display: 'block',
-            transition: 'transform 350ms ease',
+            filter: !isInStock ? 'saturate(0.75) brightness(0.88)' : 'none',
           }}
         />
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(22,14,10,0.45) 100%)',
+            background:
+              'linear-gradient(180deg, rgba(18,14,11,0.08) 45%, rgba(18,14,11,0.72) 100%)',
           }}
         />
 
-        {/* Badges */}
+        {/* Top-Left Badge & Top-Right Weight Pill */}
         <div
           style={{
             position: 'absolute',
-            top: 12,
-            left: 12,
+            top: 14,
+            left: 14,
+            right: 14,
             display: 'flex',
-            gap: 6,
-            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 8,
           }}
         >
-          {product.badge && (
-            <span
-              style={{
-                padding: '4px 10px',
-                borderRadius: 999,
-                backgroundColor: '#1f1510',
-                color: '#e5bd67',
-                fontSize: 10.5,
-                fontWeight: 700,
-                letterSpacing: '0.06em',
-              }}
-            >
-              {product.badge.toUpperCase()}
-            </span>
-          )}
-          {discountPct > 0 && (
-            <span
-              style={{
-                padding: '4px 9px',
-                borderRadius: 999,
-                backgroundColor: '#27533b',
-                color: '#ffffff',
-                fontSize: 10.5,
-                fontWeight: 700,
-              }}
-            >
-              {discountPct}% OFF
-            </span>
-          )}
-        </div>
-
-        {/* Wishlist & Quick View Buttons */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 12,
-            right: 12,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 6,
-          }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button
-            onClick={() => onToggleWishlist(product.id)}
-            title={isWishlisted ? 'Remove from Wishlist' : 'Save to Wishlist'}
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: '50%',
-              border: 'none',
-              backgroundColor: 'rgba(255, 255, 255, 0.92)',
-              color: isWishlisted ? '#9e2a2b' : '#1f1510',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              boxShadow: '0 4px 10px rgba(0,0,0,0.12)',
-            }}
-          >
-            <Heart size={16} fill={isWishlisted ? '#9e2a2b' : 'none'} />
-          </button>
-          <button
-            onClick={() => onQuickView(product)}
-            title="Quick View Details"
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: '50%',
-              border: 'none',
-              backgroundColor: 'rgba(255, 255, 255, 0.92)',
-              color: '#1f1510',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              boxShadow: '0 4px 10px rgba(0,0,0,0.12)',
-            }}
-          >
-            <Eye size={16} />
-          </button>
-        </div>
-
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 10,
-            left: 12,
-            fontSize: 11,
-            color: '#f5ebd6',
-            fontWeight: 600,
-          }}
-        >
-          Origin: {product.origin}
-        </div>
-      </div>
-
-      {/* Product Body */}
-      <div
-        style={{
-          padding: '16px 18px 18px',
-          display: 'flex',
-          flexDirection: 'column',
-          flex: 1,
-          gap: 10,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
           <span
             style={{
-              fontSize: 10.5,
-              letterSpacing: '0.1em',
+              padding: '5px 12px',
+              borderRadius: 999,
+              backgroundColor: 'rgba(18, 14, 11, 0.88)',
+              border: '1px solid rgba(200, 162, 90, 0.5)',
+              color: '#dfc07f',
+              fontSize: 11,
               fontWeight: 700,
-              color: '#9f701f',
+              letterSpacing: '0.06em',
               textTransform: 'uppercase',
             }}
           >
-            {product.category}
+            {product.badge}
           </span>
+
           <span
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 4,
-              fontSize: 12,
-              fontWeight: 700,
-              color: '#1f1510',
+              padding: '5px 11px',
+              borderRadius: 999,
+              backgroundColor: '#f7f3eb',
+              color: '#120e0b',
+              fontSize: 11.5,
+              fontWeight: 800,
             }}
           >
-            <Star size={13} fill="#d4a64a" color="#d4a64a" />
-            {product.rating.toFixed(1)}
-            <span style={{ color: '#8a7a6e', fontWeight: 500 }}>({product.reviewCount})</span>
+            {product.weight}
           </span>
         </div>
 
+        {/* Sold Out Stamp when toggled out of stock */}
+        {!isInStock && (
+          <div
+            style={{
+              position: 'absolute',
+              bottom: 14,
+              left: 14,
+              padding: '4px 11px',
+              borderRadius: 999,
+              backgroundColor: 'rgba(140, 40, 36, 0.92)',
+              color: '#fdf2f2',
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+            }}
+          >
+            SOLD OUT · NEXT BATCH SOON
+          </div>
+        )}
+
+        {/* Quick View Pill */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onQuickView(product);
+          }}
+          aria-label={`Quick view ${product.name}`}
+          style={{
+            position: 'absolute',
+            bottom: 12,
+            right: 12,
+            padding: '6px 11px',
+            borderRadius: 999,
+            border: '1px solid rgba(247, 243, 235, 0.35)',
+            backgroundColor: 'rgba(18, 14, 11, 0.8)',
+            color: '#f7f3eb',
+            fontSize: 11.5,
+            fontWeight: 600,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 5,
+            cursor: 'pointer',
+          }}
+        >
+          <Eye size={13} color="#c8a25a" /> Quick View
+        </button>
+      </div>
+
+      {/* Card Body */}
+      <div
+        style={{
+          padding: '20px 20px 22px',
+          display: 'flex',
+          flexDirection: 'column',
+          flex: 1,
+          gap: 12,
+        }}
+      >
         <div>
+          <div
+            style={{
+              fontSize: 11,
+              color: '#c8a25a',
+              letterSpacing: '0.12em',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              marginBottom: 4,
+            }}
+          >
+            {product.origin}
+          </div>
           <h3
             onClick={() => onQuickView(product)}
             className="font-serif"
             style={{
               margin: 0,
-              fontSize: 23,
+              fontSize: 27,
+              lineHeight: 1.12,
               fontWeight: 700,
-              lineHeight: 1.15,
-              color: '#1f1510',
+              color: '#f7f3eb',
               cursor: 'pointer',
             }}
           >
@@ -239,83 +205,104 @@ export function ProductCard({
           </h3>
           <p
             style={{
-              margin: '5px 0 0',
-              fontSize: 12.5,
-              lineHeight: 1.45,
-              color: '#64554a',
+              margin: '6px 0 0',
+              fontSize: 13.5,
+              lineHeight: 1.5,
+              color: '#b6a898',
             }}
           >
             {product.subtitle}
           </p>
         </div>
 
-        {/* Weight / Pack Size Selector */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 2 }}>
-          {product.variants.map((v, idx) => {
-            const active = idx === selectedIdx;
-            return (
-              <button
-                key={v.label}
-                onClick={() => setSelectedIdx(idx)}
-                style={{
-                  padding: '5px 10px',
-                  borderRadius: 999,
-                  fontSize: 11.5,
-                  fontWeight: active ? 700 : 500,
-                  border: `1px solid ${active ? '#b8862d' : 'var(--border-warm)'}`,
-                  backgroundColor: active ? '#f5ebd6' : '#faf7f2',
-                  color: active ? '#7c5514' : '#5a4c42',
-                  cursor: 'pointer',
-                }}
-              >
-                {v.label}
-              </button>
-            );
-          })}
-        </div>
+        {/* Optional Stock-State Toggle for Combo Showcase */}
+        {product.toggleableStock && onToggleStock && (
+          <button
+            type="button"
+            onClick={onToggleStock}
+            style={{
+              alignSelf: 'flex-start',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '5px 10px',
+              borderRadius: 999,
+              border: '1px dashed rgba(200, 162, 90, 0.45)',
+              backgroundColor: 'rgba(200, 162, 90, 0.08)',
+              color: '#dfc07f',
+              fontSize: 11,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            <RefreshCw size={11} />
+            State: {isInStock ? 'In Stock' : 'Sold Out'} (click to toggle)
+          </button>
+        )}
 
-        {/* Price + Add to Cart */}
+        {/* Pricing + Action CTA */}
         <div
           style={{
             marginTop: 'auto',
-            paddingTop: 12,
-            borderTop: '1px solid #f0e8da',
+            paddingTop: 14,
+            borderTop: '1px solid rgba(200, 162, 90, 0.16)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 10,
+            gap: 12,
           }}
         >
           <div>
-            <div style={{ fontSize: 20, fontWeight: 800, color: '#1f1510', lineHeight: 1.1 }}>
-              ₹{activeVariant.price.toLocaleString('en-IN')}
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+              <span style={{ fontSize: 23, fontWeight: 800, color: '#f7f3eb' }}>
+                ₹{product.price.toLocaleString('en-IN')}
+              </span>
+              {product.compareAtPrice && (
+                <span
+                  style={{
+                    fontSize: 14,
+                    color: '#9c8e7f',
+                    textDecoration: 'line-through',
+                  }}
+                >
+                  ₹{product.compareAtPrice.toLocaleString('en-IN')}
+                </span>
+              )}
             </div>
-            <div style={{ fontSize: 11.5, color: '#8a7a6e', textDecoration: 'line-through' }}>
-              MRP ₹{activeVariant.mrp.toLocaleString('en-IN')}
-            </div>
+            <div style={{ fontSize: 11, color: '#9c8e7f' }}>Incl. taxes · Sealed pack</div>
           </div>
 
-          <button
-            onClick={handleAdd}
-            className="btn-gold"
-            style={{
-              padding: '10px 16px',
-              fontSize: 13,
-              background: justAdded
-                ? 'linear-gradient(135deg, #27533b 0%, #1d402d 100%)'
-                : undefined,
-            }}
-          >
-            {justAdded ? (
-              <>
-                <Check size={15} /> Added
-              </>
-            ) : (
-              <>
-                <ShoppingBag size={15} /> Add to Bag
-              </>
-            )}
-          </button>
+          {isInStock ? (
+            <button
+              onClick={handleAdd}
+              className="btn-gold"
+              style={{
+                padding: '11px 18px',
+                background: justAdded
+                  ? 'linear-gradient(135deg, #3c7854 0%, #27533b 100%)'
+                  : undefined,
+                color: justAdded ? '#ffffff' : undefined,
+              }}
+            >
+              {justAdded ? (
+                <>
+                  <Check size={15} /> Added
+                </>
+              ) : (
+                <>
+                  <ShoppingBag size={15} /> Add to Cart
+                </>
+              )}
+            </button>
+          ) : (
+            <button
+              onClick={handleAdd}
+              className="btn-outline-gold"
+              style={{ padding: '10px 18px' }}
+            >
+              <Bell size={15} color="#c8a25a" /> Notify Me
+            </button>
+          )}
         </div>
       </div>
     </article>

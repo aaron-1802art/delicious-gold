@@ -1,18 +1,18 @@
-import { ArrowRight, Award, Leaf, ShieldCheck, Truck } from 'lucide-react';
-import type { ProductCategory } from '../types/store';
+import { ArrowDownRight, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 
 interface HeroProps {
-  onExploreCategory: (cat: ProductCategory) => void;
+  onShopCollection: () => void;
+  onOpenBulk: () => void;
 }
 
-export function Hero({ onExploreCategory }: HeroProps) {
+export function Hero({ onShopCollection, onOpenBulk }: HeroProps) {
   return (
     <section
       id="top"
       style={{
         background:
-          'radial-gradient(circle at 82% 28%, rgba(212, 166, 74, 0.22) 0%, rgba(250, 247, 242, 0) 52%), linear-gradient(180deg, #f5eee1 0%, #faf7f2 100%)',
-        borderBottom: '1px solid var(--border-warm)',
+          'radial-gradient(circle at 76% 32%, rgba(200, 162, 90, 0.16) 0%, rgba(18, 14, 11, 0) 54%), linear-gradient(180deg, #120e0b 0%, #17120e 100%)',
+        borderBottom: '1px solid rgba(200, 162, 90, 0.18)',
       }}
     >
       <div className="container hero-grid">
@@ -23,116 +23,96 @@ export function Hero({ onExploreCategory }: HeroProps) {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
-              padding: '6px 13px',
+              padding: '6px 14px',
               borderRadius: 999,
-              backgroundColor: '#efe2c7',
-              color: '#7c5514',
+              border: '1px solid rgba(200, 162, 90, 0.36)',
+              backgroundColor: 'rgba(200, 162, 90, 0.08)',
+              color: '#dfc07f',
               fontSize: 11,
               fontWeight: 700,
-              letterSpacing: '0.09em',
-              marginBottom: 14,
+              letterSpacing: '0.14em',
+              marginBottom: 16,
             }}
           >
-            NEW SEASON HARVEST • AL-MADINAH &amp; KASHMIR
+            <Sparkles size={12} /> AL-MADINAH HARVEST · CURATED FOR INDIA
           </div>
 
           <h1
             className="font-serif"
             style={{
               margin: 0,
-              fontSize: 'clamp(34px, 5.2vw, 64px)',
-              lineHeight: 1.05,
+              fontSize: 'clamp(38px, 5vw, 62px)',
+              lineHeight: 1.04,
               fontWeight: 700,
-              color: '#1f1510',
+              color: '#f7f3eb',
               letterSpacing: '-0.01em',
             }}
           >
-            Pure Arabian Dates &amp;{' '}
-            <span style={{ color: '#a8741e', fontStyle: 'italic' }}>Golden</span> Harvests.
+            The Gold Standard of{' '}
+            <span style={{ color: '#c8a25a', fontStyle: 'italic' }}>Arabian Dates</span>.
           </h1>
 
           <p
             style={{
               marginTop: 14,
               marginBottom: 24,
-              fontSize: 'clamp(14.5px, 2vw, 16px)',
-              lineHeight: 1.6,
-              color: '#5a4c42',
-              maxWidth: 530,
+              fontSize: 'clamp(14.5px, 1.8vw, 16px)',
+              lineHeight: 1.65,
+              color: '#c2b5a6',
+              maxWidth: 510,
             }}
           >
-            Hand-sorted Ajwa &amp; Medjool dates, GI-certified Kashmiri Mongra saffron, and
-            heirloom Mamra almonds—sealed in keepsake glass jars with zero added sugar and
-            delivered across India.
+            Hand-graded Medina Ajwa &amp; Safawi Khajoor—naturally sweet, zero added sugar, and
+            hygienically sealed for fresh Pan-India delivery.
           </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <button
-              className="btn-gold"
-              onClick={() => {
-                onExploreCategory('Royal Dates');
-                document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Shop Royal Dates <ArrowRight size={16} />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <button className="btn-gold" onClick={onShopCollection}>
+              Shop Collection <ArrowDownRight size={16} />
             </button>
-            <button
-              className="btn-outline"
-              onClick={() => {
-                onExploreCategory('Gift Hampers');
-                document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Explore Gift Hampers
+            <button className="btn-outline-gold" onClick={onOpenBulk}>
+              Corporate &amp; Bulk Orders
             </button>
           </div>
 
-          {/* Trust Bar */}
+          {/* Compact Trust Indicators */}
           <div
-            className="hero-trust-grid"
             style={{
               marginTop: 28,
               paddingTop: 18,
-              borderTop: '1px solid var(--border-warm)',
+              borderTop: '1px solid rgba(200, 162, 90, 0.16)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '12px 26px',
+              fontSize: 12.5,
+              color: '#d4c8b8',
             }}
           >
-            {[
-              { icon: Leaf, title: '100% Natural', sub: 'Zero glucose glaze' },
-              { icon: Award, title: 'Farm-Direct', sub: 'Al-Madinah & Pampore' },
-              { icon: Truck, title: 'Pan-India COD', sub: 'Dispatched in 24 hrs' },
-              { icon: ShieldCheck, title: 'Sealed Glass Jars', sub: 'Moisture-locked fresh' },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-                  <Icon size={16} color="#a8741e" style={{ marginTop: 2, flexShrink: 0 }} />
-                  <div>
-                    <div style={{ fontSize: 12.5, fontWeight: 700, color: '#1f1510' }}>
-                      {item.title}
-                    </div>
-                    <div style={{ fontSize: 11.5, color: '#736255' }}>{item.sub}</div>
-                  </div>
-                </div>
-              );
-            })}
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <ShieldCheck size={15} color="#c8a25a" /> 100% Pure &amp; Unprocessed
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <Truck size={15} color="#c8a25a" /> Cash on Delivery Pan-India
+            </span>
           </div>
         </div>
 
-        {/* Right Luxury Showcase Frame */}
+        {/* Right Compact Luxury Image Showcase */}
         <div style={{ position: 'relative' }}>
           <div
             style={{
               position: 'relative',
               borderRadius: 20,
               overflow: 'hidden',
-              background: 'linear-gradient(145deg, #2b1d14 0%, #4d321d 100%)',
-              boxShadow: '0 24px 52px rgba(31, 21, 16, 0.16)',
-              aspectRatio: '4 / 3.2',
+              border: '1px solid rgba(200, 162, 90, 0.34)',
+              boxShadow: '0 28px 60px rgba(0, 0, 0, 0.55)',
+              aspectRatio: '4 / 3.1',
+              backgroundColor: '#1a1410',
             }}
           >
             <img
               src="/images/hero-dates.jpg"
-              alt="Delicious Gold Royal Ajwa Dates and Kashmiri Saffron"
+              alt="Delicious Gold Arabian Ajwa and Safawi Dates"
               style={{
                 width: '100%',
                 height: '100%',
@@ -145,60 +125,53 @@ export function Hero({ onExploreCategory }: HeroProps) {
                 position: 'absolute',
                 inset: 0,
                 background:
-                  'linear-gradient(180deg, rgba(20,12,8,0.05) 45%, rgba(20,12,8,0.82) 100%)',
+                  'linear-gradient(180deg, rgba(18,14,11,0.06) 40%, rgba(18,14,11,0.86) 100%)',
               }}
             />
 
-            {/* Floating Signature Harvest Callout */}
             <div
               style={{
                 position: 'absolute',
-                bottom: 14,
-                left: 14,
-                right: 14,
+                bottom: 16,
+                left: 18,
+                right: 18,
                 display: 'flex',
                 alignItems: 'flex-end',
                 justifyContent: 'space-between',
-                gap: 10,
-                color: '#faf7f2',
+                gap: 12,
               }}
             >
-              <div style={{ minWidth: 0 }}>
+              <div>
                 <div
                   style={{
                     fontSize: 10,
-                    letterSpacing: '0.15em',
-                    color: '#e5bd67',
+                    letterSpacing: '0.18em',
+                    color: '#c8a25a',
                     fontWeight: 700,
                   }}
                 >
-                  SIGNATURE SELECTION
+                  SINGLE-ORIGIN · AL-MADINAH
                 </div>
                 <div
                   className="font-serif"
-                  style={{
-                    fontSize: 'clamp(19px, 3.6vw, 26px)',
-                    fontWeight: 700,
-                    lineHeight: 1.12,
-                  }}
+                  style={{ fontSize: 'clamp(20px, 3vw, 25px)', fontWeight: 700, color: '#f7f3eb' }}
                 >
-                  Medina Royal Ajwa — 500g Jar
+                  Ajwa &amp; Safawi Reserve
                 </div>
               </div>
               <div
                 style={{
-                  backgroundColor: 'rgba(250, 247, 242, 0.96)',
-                  color: '#1f1510',
-                  padding: '7px 12px',
-                  borderRadius: 12,
-                  textAlign: 'right',
+                  padding: '6px 12px',
+                  borderRadius: 999,
+                  backgroundColor: 'rgba(18, 14, 11, 0.86)',
+                  border: '1px solid rgba(200, 162, 90, 0.45)',
+                  color: '#dfc07f',
+                  fontSize: 12.5,
+                  fontWeight: 700,
                   flexShrink: 0,
                 }}
               >
-                <div style={{ fontSize: 10, color: '#736255', textDecoration: 'line-through' }}>
-                  ₹1,299
-                </div>
-                <div style={{ fontSize: 16, fontWeight: 800, color: '#9f701f' }}>₹1,050</div>
+                From ₹1,050
               </div>
             </div>
           </div>
