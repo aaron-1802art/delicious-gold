@@ -20,21 +20,21 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
   const isNotify = mode === 'notify';
   const title =
     mode === 'corporate'
-      ? 'Festive & Corporate Gifting'
+      ? 'Corporate & Festive Gifting'
       : mode === 'wholesale'
         ? 'Wholesale & Bulk Supply'
         : isNotify
           ? `Restock Alert: ${notifyProduct?.name ?? 'Ajwa Combo (1kg)'}`
-          : 'Delicious Gold Desk';
+          : 'Delicious Gold Concierge';
 
   const subtitle =
     mode === 'corporate'
-      ? 'Custom sleeves, personalized notes, and multi-city dispatch for your organization.'
+      ? 'Share your pack count & festive timeline—our gifting team replies within 2 hours.'
       : mode === 'wholesale'
-        ? 'Direct carton rates (10kg to 500kg+) for retail stores, hotels, and distributors.'
+        ? 'Direct carton rates (10kg to 500kg+) for retailers, hotels, and distributors.'
         : isNotify
-          ? 'Receive priority alert the moment our next Medina 1kg Twin Pack batch arrives.'
-          : 'Reach our Mumbai & New Delhi cold-chain desk directly.';
+          ? 'Enter your WhatsApp number or email for priority notification on restock.'
+          : 'Need help with an order or bulk pricing? Reach our team directly.';
 
   const whatsappText = encodeURIComponent(
     isNotify
@@ -57,34 +57,34 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
   return (
     <div
       onClick={handleClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D110C]/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1915]/60 p-4 backdrop-blur-xs"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md border border-[#A3B18A]/30 bg-[#171E15] p-6 text-[#F4F1E8] shadow-2xl"
+        className="relative w-full max-w-md rounded-2xl border border-[#E6DDD0] bg-[#FBF8F2] p-6 text-[#1E1915] shadow-2xl"
       >
         <button
           onClick={handleClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center border border-[#A3B18A]/30 bg-[#0D110C] text-[#F4F1E8] hover:border-[#D9A84E] cursor-pointer"
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#E6DDD0] bg-white text-[#1E1915] hover:border-[#C69335] cursor-pointer"
         >
-          <X size={15} />
+          <X size={16} />
         </button>
 
         {submitted ? (
           <div className="py-5 text-center">
-            <CheckCircle2 size={44} className="mx-auto mb-3 text-[#5F733E]" />
-            <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold uppercase">
-              {isNotify ? 'Alert Registered' : 'Request Sent'}
+            <CheckCircle2 size={46} className="mx-auto mb-3 text-[#0E3B2E]" />
+            <h3 className="font-[family-name:var(--font-serif)] text-2xl font-bold">
+              {isNotify ? 'Alert Registered' : 'Inquiry Received'}
             </h3>
-            <p className="mt-2 mb-6 text-sm text-[#A3B18A]">
+            <p className="mt-2 mb-6 text-sm text-[#5C5146]">
               {isNotify
-                ? `We will contact ${contact} immediately upon restock.`
+                ? `We will contact ${contact} as soon as the 1kg Combo restocks.`
                 : `Thank you${name ? `, ${name}` : ''}. Our desk will reach out on ${contact} shortly.`}
             </p>
             <button
               onClick={handleClose}
-              className="bg-[#D9A84E] px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D110C] cursor-pointer"
+              className="rounded-full bg-[#0E3B2E] px-6 py-2.5 text-sm font-bold text-[#FBF8F2] cursor-pointer"
             >
               Back to Store
             </button>
@@ -92,23 +92,23 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.18em] text-[#D9A84E] uppercase">
-                {isNotify ? <Bell size={12} /> : <MessageCircle size={12} />}
-                {isNotify ? 'PRIORITY RESTOCK' : 'WHATSAPP & B2B DESK'}
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] text-[#C69335] uppercase">
+                {isNotify ? <Bell size={13} /> : <MessageCircle size={13} />}
+                {isNotify ? 'Priority Restock' : 'WhatsApp & B2B Desk'}
               </div>
-              <h3 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold uppercase">
+              <h3 className="mt-1 font-[family-name:var(--font-serif)] text-2xl font-bold">
                 {title}
               </h3>
-              <p className="mt-1 text-sm text-[#A3B18A]">{subtitle}</p>
+              <p className="mt-1 text-sm text-[#5C5146]">{subtitle}</p>
             </div>
 
             {!isNotify && (
               <input
                 type="text"
-                placeholder="Name / Organization"
+                placeholder="Your Name / Company"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
+                className="w-full rounded-xl border border-[#D8CCB9] bg-white px-3.5 py-2.5 text-sm text-[#1E1915] focus:border-[#0E3B2E] focus:outline-none"
               />
             )}
 
@@ -118,7 +118,7 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
               placeholder="WhatsApp Number or Email *"
               value={contact}
               onChange={(e) => setContact(e.target.value)}
-              className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
+              className="w-full rounded-xl border border-[#D8CCB9] bg-white px-3.5 py-2.5 text-sm text-[#1E1915] focus:border-[#0E3B2E] focus:outline-none"
             />
 
             {!isNotify && (
@@ -126,7 +126,7 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
                 <select
                   value={volume}
                   onChange={(e) => setVolume(e.target.value)}
-                  className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] focus:border-[#D9A84E] focus:outline-none"
+                  className="w-full rounded-xl border border-[#D8CCB9] bg-white px-3.5 py-2.5 text-sm text-[#1E1915] focus:border-[#0E3B2E] focus:outline-none"
                 >
                   <option value="10 – 25 Packs">10 – 25 Packs (Family / Event)</option>
                   <option value="25 – 100 Packs">25 – 100 Packs (Corporate / Wedding)</option>
@@ -137,16 +137,16 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
                   placeholder="Preferred packs & delivery city"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
+                  className="w-full rounded-xl border border-[#D8CCB9] bg-white px-3.5 py-2.5 text-sm text-[#1E1915] focus:border-[#0E3B2E] focus:outline-none"
                 />
               </>
             )}
 
             <button
               type="submit"
-              className="w-full bg-[#D9A84E] py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D110C] hover:bg-[#e8bb66] cursor-pointer"
+              className="w-full rounded-full bg-[#0E3B2E] py-3 text-sm font-bold text-[#FBF8F2] hover:bg-[#14503e] cursor-pointer"
             >
-              {isNotify ? 'Notify Me on Restock' : 'Submit Inquiry'}
+              {isNotify ? 'Notify Me on Restock' : 'Submit Request'}
             </button>
 
             {!isNotify && (
@@ -155,15 +155,15 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
                   href={`https://wa.me/919820000000?text=${whatsappText}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-2 border border-[#A3B18A]/35 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F4F1E8] hover:border-[#D9A84E] hover:text-[#D9A84E]"
+                  className="flex items-center justify-center gap-1.5 rounded-full border border-[#0E3B2E] bg-white py-2 text-xs font-bold text-[#0E3B2E] hover:bg-[#0E3B2E]/5"
                 >
                   <MessageCircle size={13} /> WhatsApp
                 </a>
                 <a
                   href="tel:+919820000000"
-                  className="flex items-center justify-center gap-2 border border-[#A3B18A]/35 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F4F1E8] hover:border-[#D9A84E] hover:text-[#D9A84E]"
+                  className="flex items-center justify-center gap-1.5 rounded-full border border-[#E6DDD0] bg-white py-2 text-xs font-bold text-[#1E1915]"
                 >
-                  <Phone size={13} /> Call Desk
+                  <Phone size={13} /> Call +91
                 </a>
               </div>
             )}

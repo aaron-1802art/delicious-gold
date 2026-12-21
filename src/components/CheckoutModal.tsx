@@ -37,7 +37,7 @@ export function CheckoutModal({
       pincode.trim().length < 6 ||
       !address.trim()
     ) {
-      setError('Enter your name, 10-digit mobile, 6-digit PIN code, and delivery address.');
+      setError('Enter your name, 10-digit mobile number, 6-digit PIN code, and delivery address.');
       return;
     }
     setError('');
@@ -68,49 +68,49 @@ export function CheckoutModal({
   return (
     <div
       onClick={handleCloseAll}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D110C]/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1915]/60 p-4 backdrop-blur-xs"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto border border-[#A3B18A]/30 bg-[#171E15] p-6 text-[#F4F1E8] shadow-2xl"
+        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E6DDD0] bg-[#FBF8F2] p-6 text-[#1E1915] shadow-2xl"
       >
         <button
           onClick={handleCloseAll}
           aria-label="Close checkout"
-          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center border border-[#A3B18A]/30 bg-[#0D110C] text-[#F4F1E8] hover:border-[#D9A84E] cursor-pointer"
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#E6DDD0] bg-white text-[#1E1915] hover:border-[#C69335] cursor-pointer"
         >
-          <X size={15} />
+          <X size={16} />
         </button>
 
         {confirmedOrder ? (
           <div className="py-4 text-center">
-            <CheckCircle2 size={48} className="mx-auto mb-3 text-[#5F733E]" />
-            <div className="font-mono text-[11px] tracking-[0.2em] text-[#D9A84E] uppercase">
+            <CheckCircle2 size={50} className="mx-auto mb-3 text-[#0E3B2E]" />
+            <div className="text-xs font-bold tracking-[0.14em] text-[#C69335] uppercase">
               ORDER CONFIRMED
             </div>
-            <h2 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold uppercase">
-              Thank You, {confirmedOrder.customerName}
+            <h2 className="mt-1 font-[family-name:var(--font-serif)] text-3xl font-bold">
+              Thank You, {confirmedOrder.customerName}!
             </h2>
-            <p className="mt-2 mb-5 text-sm text-[#A3B18A]">
-              Your harvest order is scheduled for hygienic cold-chain dispatch.
+            <p className="mt-2 mb-5 text-sm text-[#5C5146]">
+              Your Delicious Gold order is queued for hygienic sealed dispatch.
             </p>
 
-            <div className="mb-6 space-y-2 border border-[#A3B18A]/20 bg-[#0D110C] p-4 text-left font-mono text-xs">
+            <div className="mb-6 space-y-2 rounded-xl border border-[#E6DDD0] bg-white p-4 text-left text-sm">
               <div className="flex justify-between">
-                <span className="text-[#A3B18A]">ORDER REF</span>
-                <strong className="text-[#F4F1E8]">{confirmedOrder.orderId}</strong>
+                <span className="text-[#5C5146]">Order Reference</span>
+                <strong>{confirmedOrder.orderId}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#A3B18A]">PACKS</span>
-                <strong className="text-[#F4F1E8]">{confirmedOrder.itemsCount}</strong>
+                <span className="text-[#5C5146]">Packs</span>
+                <strong>{confirmedOrder.itemsCount}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#A3B18A]">PAYMENT</span>
-                <strong className="text-[#F4F1E8]">{confirmedOrder.paymentMethod}</strong>
+                <span className="text-[#5C5146]">Payment</span>
+                <strong>{confirmedOrder.paymentMethod}</strong>
               </div>
-              <div className="flex justify-between border-t border-[#A3B18A]/15 pt-2">
-                <span className="text-[#A3B18A]">TOTAL</span>
-                <strong className="text-[#D9A84E]">
+              <div className="flex justify-between border-t border-[#F0E8DA] pt-2">
+                <span className="text-[#5C5146]">Total Payable</span>
+                <strong className="text-[#0E3B2E] tabular-price">
                   ₹{confirmedOrder.total.toLocaleString('en-IN')}
                 </strong>
               </div>
@@ -118,18 +118,18 @@ export function CheckoutModal({
 
             <button
               onClick={handleCloseAll}
-              className="bg-[#D9A84E] px-7 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D110C] cursor-pointer"
+              className="rounded-full bg-[#0E3B2E] px-7 py-3 text-sm font-bold text-[#FBF8F2] cursor-pointer"
             >
-              Return to Monograph
+              Continue Shopping
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
-              <div className="font-mono text-[10.5px] tracking-[0.2em] text-[#D9A84E] uppercase">
-                PAN-INDIA CHECKOUT
+              <div className="text-xs font-bold tracking-[0.14em] text-[#C69335] uppercase">
+                PAN-INDIA EXPRESS CHECKOUT
               </div>
-              <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold uppercase">
+              <h2 className="mt-1 font-[family-name:var(--font-serif)] text-3xl font-bold">
                 Delivery &amp; Payment
               </h2>
             </div>
@@ -140,14 +140,14 @@ export function CheckoutModal({
                 placeholder="Full Name *"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
+                className="w-full rounded-xl border border-[#D8CCB9] bg-white px-3.5 py-2.5 text-sm text-[#1E1915] focus:border-[#0E3B2E] focus:outline-none"
               />
               <input
                 type="tel"
                 placeholder="10-Digit Mobile *"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
+                className="w-full rounded-xl border border-[#D8CCB9] bg-white px-3.5 py-2.5 text-sm text-[#1E1915] focus:border-[#0E3B2E] focus:outline-none"
               />
             </div>
 
@@ -157,14 +157,14 @@ export function CheckoutModal({
                 placeholder="Email (optional)"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
+                className="w-full rounded-xl border border-[#D8CCB9] bg-white px-3.5 py-2.5 text-sm text-[#1E1915] focus:border-[#0E3B2E] focus:outline-none"
               />
               <input
                 type="text"
                 placeholder="PIN Code (6 digits) *"
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value)}
-                className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
+                className="w-full rounded-xl border border-[#D8CCB9] bg-white px-3.5 py-2.5 text-sm text-[#1E1915] focus:border-[#0E3B2E] focus:outline-none"
               />
             </div>
 
@@ -173,7 +173,7 @@ export function CheckoutModal({
               placeholder="City & State"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
+              className="w-full rounded-xl border border-[#D8CCB9] bg-white px-3.5 py-2.5 text-sm text-[#1E1915] focus:border-[#0E3B2E] focus:outline-none"
             />
 
             <textarea
@@ -181,18 +181,18 @@ export function CheckoutModal({
               placeholder="Full Street Address & Landmark *"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="w-full border border-[#A3B18A]/30 bg-[#0D110C] px-3.5 py-2.5 text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:border-[#D9A84E] focus:outline-none"
+              className="w-full rounded-xl border border-[#D8CCB9] bg-white px-3.5 py-2.5 text-sm text-[#1E1915] focus:border-[#0E3B2E] focus:outline-none"
             />
 
             <div>
-              <div className="mb-2 font-mono text-[10.5px] tracking-[0.16em] text-[#A3B18A] uppercase">
+              <div className="mb-2 text-xs font-bold tracking-wider text-[#5C5146] uppercase">
                 Payment Mode
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {[
                   { id: 'COD' as const, label: 'Cash on Delivery', icon: Truck },
                   { id: 'UPI' as const, label: 'UPI / GPay', icon: Smartphone },
-                  { id: 'CARD' as const, label: 'Card', icon: CreditCard },
+                  { id: 'CARD' as const, label: 'Debit / Credit', icon: CreditCard },
                 ].map((opt) => {
                   const Icon = opt.icon;
                   const active = paymentMethod === opt.id;
@@ -201,10 +201,10 @@ export function CheckoutModal({
                       type="button"
                       key={opt.id}
                       onClick={() => setPaymentMethod(opt.id)}
-                      className={`flex flex-col items-center gap-1.5 border px-3 py-2.5 font-mono text-[11px] uppercase cursor-pointer ${
+                      className={`flex flex-col items-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold cursor-pointer ${
                         active
-                          ? 'border-[#D9A84E] bg-[#D9A84E]/15 text-[#D9A84E]'
-                          : 'border-[#A3B18A]/25 bg-[#0D110C] text-[#A3B18A]'
+                          ? 'border-[#0E3B2E] bg-[#0E3B2E] text-[#FBF8F2]'
+                          : 'border-[#E6DDD0] bg-white text-[#1E1915]'
                       }`}
                     >
                       <Icon size={15} />
@@ -215,25 +215,25 @@ export function CheckoutModal({
               </div>
             </div>
 
-            {error && <div className="text-xs font-semibold text-red-400">{error}</div>}
+            {error && <div className="text-xs font-semibold text-[#A83232]">{error}</div>}
 
-            <div className="flex items-center justify-between border-t border-[#A3B18A]/20 pt-4">
+            <div className="flex items-center justify-between border-t border-[#E6DDD0] pt-4">
               <div>
-                <div className="font-mono text-[10.5px] text-[#A3B18A] uppercase">Total</div>
-                <div className="font-mono text-xl font-bold tabular-nums text-[#D9A84E]">
+                <div className="text-xs text-[#5C5146]">Total Payable</div>
+                <div className="text-xl font-extrabold text-[#0E3B2E] tabular-price">
                   ₹{totalAmount.toLocaleString('en-IN')}
                 </div>
               </div>
               <button
                 type="submit"
-                className="bg-[#D9A84E] px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0D110C] hover:bg-[#e8bb66] cursor-pointer"
+                className="rounded-full bg-[#0E3B2E] px-6 py-3 text-sm font-bold text-[#FBF8F2] hover:bg-[#14503e] cursor-pointer"
               >
                 Place Order
               </button>
             </div>
 
-            <div className="flex items-center justify-center gap-2 font-mono text-[11px] text-[#A3B18A]">
-              <ShieldCheck size={13} className="text-[#D9A84E]" /> FSSAI Hygiene · Sealed Dispatch
+            <div className="flex items-center justify-center gap-1.5 text-xs text-[#0E3B2E]">
+              <ShieldCheck size={14} /> FSSAI Hygiene · 24-Hr Dispatch
             </div>
           </form>
         )}

@@ -1,20 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { B2BChapter } from './components/B2BChapter';
+import { B2BAndTrustSection } from './components/B2BAndTrustSection';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
-import { CollectionChapter } from './components/CollectionChapter';
-import { CompareChapter } from './components/CompareChapter';
-import { HeroChapter } from './components/HeroChapter';
+import { ComparisonSection } from './components/ComparisonSection';
+import { Footer } from './components/Footer';
+import { HeroBanner } from './components/HeroBanner';
 import { InquiryModal } from './components/InquiryModal';
 import { Navbar } from './components/Navbar';
-import { OriginChapter } from './components/OriginChapter';
 import { PolicyModal } from './components/PolicyModal';
+import { ProductCard } from './components/ProductCard';
 import { ProductSheet } from './components/ProductSheet';
-import { StoriesFooterChapter } from './components/StoriesFooterChapter';
 import { SIGNATURE_PRODUCTS } from './data/products';
 import type {
   CartItem,
@@ -22,11 +18,10 @@ import type {
   OrderRecord,
   PolicyKey,
   Product,
+  ProductCategory,
 } from './types/store';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const CART_KEY = 'delicious_gold_cart_v4';
+const CART_KEY = 'delicious_gold_cart_v5';
 
 function loadCart(): CartItem[] {
   try {
@@ -42,8 +37,8 @@ function loadCart(): CartItem[] {
 }
 
 export function App() {
-  const lenisRef = useRef<Lenis | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState<ProductCategory>('all');
   const [comboInStock, setComboInStock] = useState(false);
   const [cart, setCart] = useState<CartItem[]>(loadCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -55,44 +50,13 @@ export function App() {
   const [recentOrder, setRecentOrder] = useState<OrderRecord | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Initialize Lenis smooth inertia scroll synced with GSAP ScrollTrigger
-  useEffect(() => {
-    const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-    });
-    lenisRef.current = lenis;
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
   useEffect(() => {
     try {
       window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
     } catch {
-      // Ignore storage errors
+      // Ignore storage failures
     }
   }, [cart]);
-
-  const scrollTo = (selector: string) => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(selector, { offset: -80, duration: 1.1 });
-    } else {
-      document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -114,8 +78,7 @@ export function App() {
       }
       return [...prev, { productId: product.id, quantity: qty }];
     });
-    showToast(`Added ${product.name} (${product.weight}) to your bag`);
-    setIsCartOpen(true);
+    showToast(`Added ${product.name} to your cart`);
   };
 
   const handleUpdateQty = (productId: string, delta: number) => {
@@ -134,11 +97,15 @@ export function App() {
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return SIGNATURE_PRODUCTS;
-    return SIGNATURE_PRODUCTS.filter((p) =>
-      `${p.name} ${p.subtitle} ${p.origin} ${p.tag} ${p.weight}`.toLowerCase().includes(q)
-    );
-  }, [searchQuery]);
+    return SIGNATURE_PRODUCTS.filter((p) => {
+      if (activeCategory !== 'all' && p.categoryKey !== activeCategory) return false;
+      if (q) {
+        const hay = `${p.name} ${p.subtitle} ${p.origin} ${p.tag}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [activeCategory, searchQuery]);
 
   const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
   const subtotal = cart.reduce((sum, item) => {
@@ -149,33 +116,41 @@ export function App() {
   const finalTotal = subtotal + shipping;
 
   return (
-    <div className="min-h-screen bg-[#0D110C] text-[#F4F1E8]">
+    <div className="min-h-screen bg-[#FBF8F2] text-[#1E1915]">
       <Navbar
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={(q) => {
+          setSearchQuery(q);
+          if (q && activeCategory !== 'all') setActiveCategory('all');
+        }}
+        onSelectCategory={setActiveCategory}
         cartCount={cartCount}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenInquiry={(mode) => setInquiryMode(mode)}
-        onScrollTo={scrollTo}
       />
 
       <main>
-        <HeroChapter
-          onShopCollection={() => scrollTo('#collection')}
+        <HeroBanner
+          onShopCollection={() => {
+            setActiveCategory('all');
+            document
+              .getElementById('signature-collection')
+              ?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          onSelectCategory={setActiveCategory}
           onOpenBulk={() => setInquiryMode('corporate')}
         />
 
         {recentOrder && (
-          <div className="mx-auto max-w-6xl px-5 py-4 md:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 border border-[#5F733E] bg-[#171E15] px-4 py-3 font-mono text-xs text-[#F4F1E8]">
+          <div className="mx-auto mt-6 max-w-6xl px-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0E3B2E]/25 bg-[#0E3B2E]/8 px-5 py-3 text-sm text-[#0E3B2E]">
               <span className="inline-flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-[#D9A84E]" />
-                Order <strong>{recentOrder.orderId}</strong> confirmed · ₹
-                {recentOrder.total.toLocaleString('en-IN')} ({recentOrder.paymentMethod})
+                <CheckCircle2 size={16} /> Order <strong>{recentOrder.orderId}</strong> confirmed
+                for ₹{recentOrder.total.toLocaleString('en-IN')} ({recentOrder.paymentMethod})
               </span>
               <button
                 onClick={() => setRecentOrder(null)}
-                className="text-[#D9A84E] hover:underline cursor-pointer"
+                className="font-bold hover:underline cursor-pointer"
               >
                 Dismiss
               </button>
@@ -183,33 +158,93 @@ export function App() {
           </div>
         )}
 
-        <OriginChapter />
+        {/* The Signature Collection — Clean 3-Card Product Grid */}
+        <section id="signature-collection" className="py-14 md:py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div className="text-xs font-bold tracking-[0.16em] text-[#C69335] uppercase">
+                  ROYAL MEDINA HARVEST
+                </div>
+                <h2 className="mt-1 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-bold text-[#1E1915]">
+                  The Signature Collection
+                </h2>
+              </div>
 
-        <CollectionChapter
-          products={filteredProducts}
-          searchQuery={searchQuery}
-          onClearSearch={() => setSearchQuery('')}
-          isProductInStock={isProductInStock}
-          onToggleComboStock={() => setComboInStock((prev) => !prev)}
-          onQuickView={setQuickViewProduct}
-          onAddToCart={(p) => handleAddToCart(p, 1)}
-          onNotifyMe={(p) => {
-            setNotifyProduct(p);
-            setInquiryMode('notify');
-          }}
-        />
+              <div className="flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    ['all', 'All Editions'],
+                    ['ajwa', 'Ajwa'],
+                    ['safawi', 'Safawi'],
+                    ['combos', '1kg Combos'],
+                  ] as Array<[ProductCategory, string]>
+                ).map(([key, label]) => {
+                  const active = activeCategory === key;
+                  return (
+                    <button
+                      key={key}
+                      onClick={() => setActiveCategory(key)}
+                      className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#0E3B2E] text-[#FBF8F2]'
+                          : 'border border-[#E6DDD0] bg-white text-[#5C5146] hover:border-[#C69335]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-        <CompareChapter onAddToCart={(p) => handleAddToCart(p, 1)} />
+            {filteredProducts.length === 0 ? (
+              <div className="rounded-2xl border border-[#E6DDD0] bg-white p-12 text-center">
+                <p className="font-[family-name:var(--font-serif)] text-2xl font-bold text-[#1E1915]">
+                  No dates matched &ldquo;{searchQuery}&rdquo;
+                </p>
+                <button
+                  onClick={() => {
+                    setSearchQuery('');
+                    setActiveCategory('all');
+                  }}
+                  className="mt-4 rounded-full bg-[#0E3B2E] px-6 py-2.5 text-sm font-bold text-[#FBF8F2] cursor-pointer"
+                >
+                  Show All Signature Dates
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {filteredProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    isInStock={isProductInStock(product)}
+                    onToggleStock={
+                      product.toggleableStock
+                        ? () => setComboInStock((prev) => !prev)
+                        : undefined
+                    }
+                    onQuickView={setQuickViewProduct}
+                    onAddToCart={(p) => handleAddToCart(p, 1)}
+                    onNotifyMe={(p) => {
+                      setNotifyProduct(p);
+                      setInquiryMode('notify');
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
 
-        <B2BChapter onOpenInquiry={(mode) => setInquiryMode(mode)} />
+        <ComparisonSection onAddToCart={(p) => handleAddToCart(p, 1)} />
 
-        <StoriesFooterChapter
-          onOpenInquiry={(mode) => setInquiryMode(mode)}
-          onOpenPolicy={setActivePolicy}
-        />
+        <B2BAndTrustSection onOpenInquiry={(mode) => setInquiryMode(mode)} />
       </main>
 
-      {/* Slide-Over Quick View Sheet & Cart Drawer */}
+      <Footer onOpenInquiry={(mode) => setInquiryMode(mode)} onOpenPolicy={setActivePolicy} />
+
       <ProductSheet
         key={quickViewProduct?.id ?? 'closed'}
         product={quickViewProduct}
@@ -258,8 +293,8 @@ export function App() {
       <PolicyModal policy={activePolicy} onClose={() => setActivePolicy(null)} />
 
       {toast && (
-        <div className="fixed bottom-5 left-1/2 z-50 flex w-max max-w-[calc(100vw-28px)] -translate-x-1/2 items-center gap-2 border border-[#D9A84E] bg-[#171E15] px-4 py-2.5 font-mono text-xs text-[#F4F1E8] shadow-2xl">
-          <CheckCircle2 size={14} className="shrink-0 text-[#D9A84E]" />
+        <div className="fixed bottom-5 left-1/2 z-50 flex w-max max-w-[calc(100vw-28px)] -translate-x-1/2 items-center gap-2 rounded-full bg-[#0E3B2E] px-5 py-2.5 text-xs font-semibold text-[#FBF8F2] shadow-xl">
+          <CheckCircle2 size={15} className="shrink-0 text-[#E09F3E]" />
           <span>{toast}</span>
         </div>
       )}

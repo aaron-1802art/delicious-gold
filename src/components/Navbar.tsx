@@ -1,172 +1,187 @@
-import { useEffect, useState } from 'react';
-import { Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { useState } from 'react';
+import { Menu, MessageCircle, Phone, Search, ShoppingBag, X } from 'lucide-react';
+import type { ProductCategory } from '../types/store';
 
 interface NavbarProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
+  onSelectCategory: (cat: ProductCategory) => void;
   cartCount: number;
   onOpenCart: () => void;
   onOpenInquiry: (mode: 'corporate' | 'wholesale' | 'contact') => void;
-  onScrollTo: (selector: string) => void;
 }
 
-const NAV_ITEMS = [
-  { label: 'Origin', href: '#origin' },
-  { label: 'Collection', href: '#collection' },
-  { label: 'Compare', href: '#compare' },
-  { label: 'Bulk', href: '#b2b' },
+const NAV_LINKS: Array<{ label: string; href: string; category?: ProductCategory }> = [
+  { label: 'Home', href: '#top' },
+  { label: 'Shop', href: '#signature-collection', category: 'all' },
+  { label: 'Combos', href: '#signature-collection', category: 'combos' },
+  { label: 'Bulk Orders', href: '#b2b-banners' },
+  { label: 'About', href: '#comparison' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export function Navbar({
   searchQuery,
   onSearchChange,
+  onSelectCategory,
   cartCount,
   onOpenCart,
   onOpenInquiry,
-  onScrollTo,
 }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const handleNav = (label: string, href: string) => {
-    setMobileOpen(false);
-    if (label === 'Contact') {
+  const handleLinkClick = (item: (typeof NAV_LINKS)[number]) => {
+    setMobileMenuOpen(false);
+    if (item.label === 'Contact') {
       onOpenInquiry('contact');
       return;
     }
-    onScrollTo(href);
+    if (item.category) {
+      onSelectCategory(item.category);
+    }
+    document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0D110C]/90 backdrop-blur-md border-b border-[#A3B18A]/20'
-          : 'bg-transparent border-b border-transparent'
-      }`}
-    >
-      {/* Ultra-minimal monograph utility line */}
-      <div className="border-b border-[#A3B18A]/12 bg-[#0D110C]/75 px-4 py-1.5 text-center text-[11px] font-mono tracking-[0.16em] text-[#A3B18A] uppercase">
-        Authentic Arabian Dates &nbsp;·&nbsp; Pan-India Cold Dispatch &nbsp;·&nbsp;{' '}
-        <span className="text-[#D9A84E]">Bulk &amp; Corporate Gifting</span>
-      </div>
-
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
-        {/* Delicious GOLD Badge Logo */}
-        <a
-          href="#top"
-          onClick={(e) => {
-            e.preventDefault();
-            onScrollTo('#top');
-          }}
-          className="flex items-center gap-3 shrink-0 group"
-        >
-          <span className="relative flex h-9 w-9 items-center justify-center border border-[#D9A84E]/70 bg-[#171E15] text-[#D9A84E] transition-colors group-hover:bg-[#D9A84E] group-hover:text-[#0D110C]">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <polygon points="12 2 20 7 20 17 12 22 4 17 4 7" />
-              <path d="M9 12c1.5-2.5 4.5-2.5 6 0-1.5 2.5-4.5 2.5-6 0Z" fill="currentColor" />
-            </svg>
+    <header className="sticky top-0 z-40">
+      {/* Top Trust Bar — Deep Royal Emerald (#0E3B2E) */}
+      <div className="bg-[#0E3B2E] text-[#FBF8F2] text-xs px-4 py-2">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+          <span className="font-medium tracking-wide">
+            Pan-India Delivery &nbsp;·&nbsp; 100% Authentic Arabian Dates &nbsp;·&nbsp;{' '}
+            <span className="text-[#E09F3E] font-semibold">Bulk &amp; Wholesale Inquiries</span>
           </span>
-          <div className="leading-none">
-            <div className="font-[family-name:var(--font-display)] text-base md:text-lg font-extrabold tracking-[0.14em] text-[#F4F1E8]">
-              DELICIOUS <span className="text-[#D9A84E]">GOLD</span>
-            </div>
-            <div className="hidden sm:block font-mono text-[9px] tracking-[0.26em] text-[#A3B18A] mt-1">
-              MADINAH · 24.46° N
-            </div>
-          </div>
-        </a>
 
-        {/* Minimalist Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-7">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.label}
-              onClick={() => handleNav(item.label, item.href)}
-              className="font-mono text-[11.5px] tracking-[0.15em] uppercase text-[#A3B18A] hover:text-[#D9A84E] transition-colors cursor-pointer"
+          <div className="hidden sm:flex items-center gap-4">
+            <a
+              href="tel:+919820000000"
+              className="inline-flex items-center gap-1.5 text-[#FBF8F2]/90 hover:text-[#E09F3E] transition-colors"
             >
-              {item.label}
+              <Phone size={12} /> +91 98200 00000
+            </a>
+            <button
+              onClick={() => onOpenInquiry('wholesale')}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#C69335] px-3 py-0.5 text-[11px] font-bold text-[#1E1915] hover:bg-[#E09F3E] transition-colors cursor-pointer"
+            >
+              <MessageCircle size={11} /> WhatsApp Desk
             </button>
-          ))}
-        </nav>
-
-        {/* Search + Bag Trigger */}
-        <div className="flex items-center gap-2.5">
-          <button
-            onClick={() => setSearchOpen((prev) => !prev)}
-            aria-label="Toggle Search"
-            className="flex h-9 w-9 items-center justify-center border border-[#A3B18A]/25 bg-[#171E15]/80 text-[#F4F1E8] hover:border-[#D9A84E] hover:text-[#D9A84E] transition-colors cursor-pointer"
-          >
-            {searchOpen ? <X size={15} /> : <Search size={15} />}
-          </button>
-
-          <button
-            onClick={onOpenCart}
-            aria-label="Open Cart Drawer"
-            className="flex items-center gap-2.5 border border-[#D9A84E]/60 bg-[#171E15] px-3.5 py-2 text-xs font-mono uppercase tracking-[0.12em] text-[#F4F1E8] hover:bg-[#D9A84E] hover:text-[#0D110C] transition-colors cursor-pointer"
-          >
-            <ShoppingBag size={14} className="text-[#D9A84E] group-hover:text-current" />
-            <span className="hidden sm:inline">Bag</span>
-            <span className="inline-flex h-5 min-w-5 items-center justify-center bg-[#D9A84E] px-1 text-[11px] font-bold text-[#0D110C]">
-              {cartCount}
-            </span>
-          </button>
-
-          <button
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Open Navigation Menu"
-            className="flex md:hidden h-9 w-9 items-center justify-center border border-[#A3B18A]/25 bg-[#171E15]/80 text-[#F4F1E8] cursor-pointer"
-          >
-            {mobileOpen ? <X size={16} /> : <Menu size={16} />}
-          </button>
+          </div>
         </div>
       </div>
 
-      {/* Expandable Editorial Search Bar */}
-      {searchOpen && (
-        <div className="border-t border-[#A3B18A]/15 bg-[#0D110C]/95 px-5 py-3 backdrop-blur-md">
-          <div className="mx-auto flex max-w-md items-center gap-3 border-b border-[#D9A84E]/50 pb-1.5">
-            <Search size={14} className="text-[#D9A84E]" />
-            <input
-              type="search"
-              autoFocus
-              value={searchQuery}
-              onChange={(e) => {
-                onSearchChange(e.target.value);
-                onScrollTo('#collection');
-              }}
-              placeholder="Search Ajwa, Safawi, or 1kg Twin Pack..."
-              className="w-full bg-transparent text-sm text-[#F4F1E8] placeholder:text-[#A3B18A]/60 focus:outline-none"
+      {/* Clean Sticky Header — Crisp White/Cream with Hairline Border */}
+      <div className="border-b border-[#E6DDD0] bg-[#FFFFFF]/95 backdrop-blur-md">
+        <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          {/* Delicious GOLD Badge Logo */}
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectCategory('all');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex items-center gap-3 shrink-0"
+          >
+            <img
+              src="/logo.png"
+              alt="Delicious Gold Logo"
+              className="h-10 w-10 rounded-full border border-[#C69335]/50 object-cover shadow-xs"
             />
-          </div>
-        </div>
-      )}
+            <div className="leading-none">
+              <div className="font-[family-name:var(--font-serif)] text-xl sm:text-2xl font-bold tracking-wide text-[#1E1915]">
+                Delicious <span className="text-[#C69335]">GOLD</span>
+              </div>
+              <div className="hidden sm:block text-[10px] font-semibold tracking-[0.2em] text-[#0E3B2E] uppercase mt-0.5">
+                Royal Arabian Dates
+              </div>
+            </div>
+          </a>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-[#A3B18A]/15 bg-[#0D110C]/95 px-5 py-4 backdrop-blur-md">
-          <div className="flex flex-col divide-y divide-[#A3B18A]/15">
-            {NAV_ITEMS.map((item) => (
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-7">
+            {NAV_LINKS.map((item) => (
               <button
                 key={item.label}
-                onClick={() => handleNav(item.label, item.href)}
-                className="py-3 text-left font-mono text-xs tracking-[0.18em] uppercase text-[#F4F1E8] hover:text-[#D9A84E]"
+                onClick={() => handleLinkClick(item)}
+                className="text-sm font-semibold text-[#1E1915]/80 hover:text-[#0E3B2E] transition-colors cursor-pointer"
               >
                 {item.label}
               </button>
             ))}
+          </nav>
+
+          {/* Search & Cart Drawer Trigger */}
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-label="Toggle Search"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6DDD0] bg-[#FBF8F2] text-[#1E1915] hover:border-[#C69335] transition-colors cursor-pointer"
+            >
+              {searchOpen ? <X size={16} /> : <Search size={16} />}
+            </button>
+
+            <button
+              onClick={onOpenCart}
+              aria-label="Open Cart Drawer"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#0E3B2E] px-4 py-2 text-sm font-semibold text-[#FBF8F2] shadow-sm hover:bg-[#134c3b] transition-colors cursor-pointer"
+            >
+              <ShoppingBag size={16} className="text-[#E09F3E]" />
+              <span className="hidden sm:inline">Cart</span>
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C69335] px-1.5 text-xs font-bold text-[#1E1915] tabular-price">
+                {cartCount}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Open Navigation Menu"
+              className="flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-[#E6DDD0] bg-[#FBF8F2] text-[#1E1915] cursor-pointer"
+            >
+              {mobileMenuOpen ? <X size={17} /> : <Menu size={17} />}
+            </button>
           </div>
         </div>
-      )}
+
+        {/* Expandable Search Input */}
+        {searchOpen && (
+          <div className="border-t border-[#E6DDD0] bg-[#FBF8F2] px-4 py-3">
+            <div className="mx-auto flex max-w-md items-center gap-2.5 rounded-full border border-[#D8CCB9] bg-white px-4 py-2 shadow-xs">
+              <Search size={15} className="text-[#C69335]" />
+              <input
+                type="search"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => {
+                  onSearchChange(e.target.value);
+                  document
+                    .getElementById('signature-collection')
+                    ?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                placeholder="Search Ajwa, Safawi, or 1kg Combo..."
+                className="w-full bg-transparent text-sm text-[#1E1915] placeholder:text-[#7A6F64] focus:outline-none"
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Mobile Nav Menu */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-[#E6DDD0] bg-white px-4 py-3">
+            <div className="flex flex-col divide-y divide-[#F0E8DA]">
+              {NAV_LINKS.map((item) => (
+                <button
+                  key={item.label}
+                  onClick={() => handleLinkClick(item)}
+                  className="py-3 text-left text-sm font-semibold text-[#1E1915] hover:text-[#0E3B2E]"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </header>
   );
 }

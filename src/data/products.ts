@@ -1,30 +1,25 @@
-import type { OriginChapterItem, Product } from '../types/store';
+import type { ComparisonRow, Product } from '../types/store';
 
 export const SIGNATURE_PRODUCTS: Product[] = [
   {
     id: 'ajwa-500g',
     slug: 'ajwa-dates-500g',
-    name: 'Ajwa Dates',
+    name: 'Ajwa Dates (500g)',
     weight: '500g',
-    origin: 'Madinah',
-    coordinates: '24.4672° N · 39.6112° E',
+    categoryKey: 'ajwa',
     tag: 'Bestseller',
-    subtitle: 'Naturally sweet, soft-fleshed heritage harvest',
+    tagTone: 'emerald',
+    subtitle: 'Madinah Origin · Soft & Sweet',
     price: 1050,
+    origin: 'Al-Madinah, Saudi Arabia',
     image: '/images/ajwa-jar.jpg',
     description:
-      'Cultivated in family-tended palm oases surrounding Al-Madinah and hand-graded for velvet dark skin, rounded sweetness, and tender pulp. Zero glucose glaze or added sugar.',
+      'Cultivated in heritage Al-Madinah palm groves and hand-graded for plumpness, soft matte-dark skin, and delicate caramel-plum sweetness. Zero added sugar or glucose glaze.',
     highlights: [
-      'Single-origin Al-Madinah Grade-A palm harvest',
-      'Soft, melt-in-mouth pulp rich in potassium & fiber',
-      'Sealed in UV-safe airtight pack within 48h of sorting',
+      '100% single-origin Al-Madinah Grade-A harvest',
+      'Naturally soft, tender pulp rich in fiber & potassium',
+      'Hygienically sealed in an airtight golden-lidded jar',
     ],
-    tasteNote: 'Gentle dark honey, plum & subtle cocoa warmth',
-    textureNote: 'Supple, velvety-soft bite that melts effortlessly',
-    profileNote: 'Balanced low-acid sweetness, never cloying',
-    pairedWith: 'Morning black coffee, soaked Kashmiri almonds, or quiet mindful fasting',
-    sweetnessScore: 7,
-    chewScore: 4,
     nutritionPer100g: {
       energy: '282 kcal',
       fiber: '7.1 g',
@@ -35,27 +30,22 @@ export const SIGNATURE_PRODUCTS: Product[] = [
   {
     id: 'safawi-500g',
     slug: 'safawi-dates-500g',
-    name: 'Safawi Dates',
+    name: 'Safawi Dates (500g)',
     weight: '500g',
-    origin: 'Al-Ula / Madinah',
-    coordinates: '26.6086° N · 37.9232° E',
+    categoryKey: 'safawi',
     tag: 'Rich & Chewy',
-    subtitle: 'Glossy ebony fruit with deep caramelized finish',
+    tagTone: 'gold',
+    subtitle: 'Fresh Arabian Khajur',
     price: 1050,
+    origin: 'Al-Madinah, Saudi Arabia',
     image: '/images/hero-dates.jpg',
     description:
-      'Sun-ripened across mineral-rich Medina & Al-Ula soil, Safawi dates offer an intensely dark sheen and luscious caramelized chew built for sustained daily energy.',
+      'Prized for its glossy ebony sheen and luscious chewy bite, Safawi Khajur delivers deep caramelized brown-sugar and roasted-fig notes for sustained daily energy.',
     highlights: [
-      'Deep, roasted fig & dark brown-sugar finish',
-      'Naturally rich in iron, magnesium & trace minerals',
-      'Clean, non-sticky skin ideal for travel & office jars',
+      'Moisture-locked within 48 hours of harvest sorting',
+      'Rich in natural iron, magnesium & trace minerals',
+      'Clean, non-sticky skin for daily wellness & gifting',
     ],
-    tasteNote: 'Rich caramelized brown sugar, roasted fig & molasses',
-    textureNote: 'Semi-soft, dense & deeply satisfying chew',
-    profileNote: 'Bold, expressive sweetness with lingering depth',
-    pairedWith: 'Cardamom kahwa, walnut halves, or pre-workout fuel',
-    sweetnessScore: 8.5,
-    chewScore: 8,
     nutritionPer100g: {
       energy: '277 kcal',
       fiber: '6.8 g',
@@ -66,28 +56,23 @@ export const SIGNATURE_PRODUCTS: Product[] = [
   {
     id: 'ajwa-combo-1kg',
     slug: 'ajwa-dates-combo-1kg',
-    name: 'Ajwa Dates Combo',
+    name: 'Ajwa Dates Combo (1kg)',
     weight: '1kg',
-    origin: 'Twin Pack',
-    coordinates: '2 × 500G · RESERVE BOX',
+    categoryKey: 'combos',
     tag: 'Save ₹100',
-    subtitle: 'Dual 500g reserve jars curated for families & gifting',
+    tagTone: 'terracotta',
+    subtitle: 'Twin Pack Value',
     price: 2000,
     compareAtPrice: 2100,
+    origin: 'Al-Madinah, Saudi Arabia',
     image: '/images/gift-hamper.jpg',
     description:
-      'Two full 500g packs of our signature Medina Ajwa Dates presented in a cushioned Delicious Gold twin sleeve—saving ₹100 for festive tables and family households.',
+      'Two 500g signature packs of Medina Ajwa Dates packed together for households, festive hosting, and thoughtful gifting—delivering instant ₹100 savings.',
     highlights: [
-      'Two airtight 500g packs (1 kg total net weight)',
+      'Two 500g sealed packs (1 kg total net weight)',
       'Instant ₹100 twin-pack savings off individual MRP',
-      'Protected in cushioned Pan-India transit wrap',
+      'Cushioned Pan-India transit wrap included',
     ],
-    tasteNote: 'Identical Grade-A Medina honey-plum richness across both jars',
-    textureNote: 'Moisture-locked tenderness sealed at harvest peak',
-    profileNote: 'Generous dual-jar reserve for daily ritual & sharing',
-    pairedWith: 'Festive hosting, family gifting, or monthly household pantry',
-    sweetnessScore: 7,
-    chewScore: 4,
     nutritionPer100g: {
       energy: '282 kcal',
       fiber: '7.1 g',
@@ -98,48 +83,59 @@ export const SIGNATURE_PRODUCTS: Product[] = [
   },
 ];
 
-export const ORIGIN_SPREAD: OriginChapterItem[] = [
+export const FEATURED_CATEGORIES = [
   {
-    index: '01',
-    meta: 'ORIGIN · 24.46° N · AL-MADINAH',
-    title: 'Madinah',
-    italicTitle: 'Orchards',
-    caption:
-      'Ripened beneath desert sun and watered by ancient volcanic aquifers, every palm cluster is picked at peak natural sugar maturity.',
-    image: '/images/hero-dates.jpg',
-    speed: 38,
-  },
-  {
-    index: '02',
-    meta: 'CRAFT · 48H COLD SELECTION',
-    title: 'Hand-Sorted',
-    italicTitle: 'Freshness',
-    caption:
-      'Zero glucose bath, zero oil polish. Only plump, unbroken fruits with natural matte-velvet sheen make the Delicious Gold cut.',
+    id: 'ajwa' as const,
+    title: 'Ajwa Collection',
+    caption: 'Madinah Soft Harvest',
     image: '/images/ajwa-jar.jpg',
-    speed: -34,
   },
   {
-    index: '03',
-    meta: 'TRANSIT · 18,000+ PIN CODES',
-    title: 'Sealed for',
-    italicTitle: 'India',
-    caption:
-      'Vacuum-protected and dispatched within 24 hours from cold-chain hubs so every bite tastes newly harvested.',
+    id: 'safawi' as const,
+    title: 'Safawi Dates',
+    caption: 'Deep Caramelized Chew',
+    image: '/images/hero-dates.jpg',
+  },
+  {
+    id: 'combos' as const,
+    title: '1kg Value Combos',
+    caption: 'Twin Packs · Save ₹100',
     image: '/images/gift-hamper.jpg',
-    speed: 28,
+  },
+];
+
+export const DATE_COMPARISON: ComparisonRow[] = [
+  {
+    attribute: 'Sweetness',
+    ajwa: 'Gentle, rounded honey-plum sweetness',
+    safawi: 'Deeper, rich caramelized fig sweetness',
+  },
+  {
+    attribute: 'Texture',
+    ajwa: 'Soft, velvety & tender melt-in-mouth',
+    safawi: 'Semi-soft with a lush, satisfying chew',
+  },
+  {
+    attribute: 'Color',
+    ajwa: 'Deep matte-ebony with fine natural creases',
+    safawi: 'Dark mahogany-black with glossy skin',
+  },
+  {
+    attribute: 'Best For',
+    ajwa: 'Morning wellness, gifting & gentle palates',
+    safawi: 'Active energy, chai pairing & bold flavor',
   },
 ];
 
 export const SUPPLY_CITIES = [
-  'MUMBAI',
-  'NEW DELHI',
-  'BENGALURU',
-  'HYDERABAD',
-  'AHMEDABAD',
-  'CHENNAI',
-  'PUNE',
-  'KOLKATA',
+  'Mumbai',
+  'New Delhi',
+  'Bengaluru',
+  'Hyderabad',
+  'Ahmedabad',
+  'Chennai',
+  'Pune',
+  'Kolkata',
 ];
 
 export const TESTIMONIALS = [
@@ -147,24 +143,24 @@ export const TESTIMONIALS = [
     id: 'rev-1',
     name: 'Imran Qureshi',
     city: 'Mumbai',
-    edition: 'Ajwa Dates · 500g',
+    product: 'Ajwa Dates (500g)',
     quote:
-      'Soft, matte-velvet Medina Ajwa with zero artificial syrup shine. Easily the closest thing to buying straight from Al-Madinah.',
+      'Genuinely soft Medina Ajwa with zero artificial sugar glaze. The jar arrived sealed tight and tasted freshly harvested.',
   },
   {
     id: 'rev-2',
     name: 'Meera Krishnan',
     city: 'Bengaluru',
-    edition: 'Safawi Dates · 500g',
+    product: 'Safawi Dates (500g)',
     quote:
-      'Rich caramelized chew without feeling overly sugary. Switched our household evening dessert ritual to Safawi with black tea.',
+      'Safawi has such a deep caramel chew. My family switched from processed sweets to two dates with evening tea.',
   },
   {
     id: 'rev-3',
     name: 'Tariq Hospitality',
     city: 'New Delhi',
-    edition: 'Corporate Order · 150 Packs',
+    product: 'Corporate Order · 150 Packs',
     quote:
-      'Consistent grading across every single pack in our Diwali corporate dispatch. Punctual logistics and immaculate presentation.',
+      'Ordered festive corporate packs through Delicious Gold. Every box had uniform grading and prompt Pan-India delivery.',
   },
 ];

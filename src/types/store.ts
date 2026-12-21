@@ -1,23 +1,20 @@
+export type ProductCategory = 'all' | 'ajwa' | 'safawi' | 'combos';
+
 export interface Product {
   id: string;
   slug: string;
   name: string;
   weight: string;
-  origin: string;
-  coordinates: string;
+  categoryKey: Exclude<ProductCategory, 'all'>;
   tag: string;
+  tagTone: 'emerald' | 'gold' | 'terracotta';
   subtitle: string;
   price: number;
   compareAtPrice?: number;
+  origin: string;
   image: string;
   description: string;
   highlights: string[];
-  tasteNote: string;
-  textureNote: string;
-  profileNote: string;
-  pairedWith: string;
-  sweetnessScore: number; // 1..10
-  chewScore: number; // 1..10
   nutritionPer100g: {
     energy: string;
     fiber: string;
@@ -27,14 +24,10 @@ export interface Product {
   defaultInStock: boolean;
 }
 
-export interface OriginChapterItem {
-  index: string;
-  meta: string;
-  title: string;
-  italicTitle: string;
-  caption: string;
-  image: string;
-  speed: number;
+export interface ComparisonRow {
+  attribute: string;
+  ajwa: string;
+  safawi: string;
 }
 
 export interface CartItem {
@@ -55,4 +48,3 @@ export interface OrderRecord {
 
 export type InquiryMode = 'corporate' | 'wholesale' | 'contact' | 'notify';
 export type PolicyKey = 'privacy' | 'terms' | 'refund' | 'shipping';
-export type ComparisonDimension = 'sweetness' | 'texture' | 'profile' | 'pairing';
