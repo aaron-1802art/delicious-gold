@@ -5,6 +5,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { ComparisonSection } from './components/ComparisonSection';
 import { Footer } from './components/Footer';
+import { HarvestWallSection } from './components/HarvestWallSection';
 import { HeroBanner } from './components/HeroBanner';
 import { InquiryModal } from './components/InquiryModal';
 import { Navbar } from './components/Navbar';
@@ -239,6 +240,16 @@ export function App() {
         </section>
 
         <ComparisonSection onAddToCart={(p) => handleAddToCart(p, 1)} />
+
+        <HarvestWallSection
+          onShopCollection={() => {
+            setActiveCategory('all');
+            document
+              .getElementById('signature-collection')
+              ?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          onOpenGifting={() => setInquiryMode('corporate')}
+        />
 
         <B2BAndTrustSection onOpenInquiry={(mode) => setInquiryMode(mode)} />
       </main>
