@@ -7,7 +7,8 @@ export interface Product {
   weight: string;
   categoryKey: Exclude<ProductCategory, 'all'>;
   tag: string;
-  tagTone: 'emerald' | 'gold' | 'terracotta';
+  tagTone: 'green' | 'orange' | 'gold';
+  discountBadge?: string;
   subtitle: string;
   price: number;
   compareAtPrice?: number;
@@ -28,6 +29,19 @@ export interface ComparisonRow {
   attribute: string;
   ajwa: string;
   safawi: string;
+}
+
+export interface BlogArticle {
+  id: string;
+  day: string;
+  month: string;
+  year: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  image: string;
+  readTime: string;
+  paragraphs: string[];
 }
 
 export interface CartItem {

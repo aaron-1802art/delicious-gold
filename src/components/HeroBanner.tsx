@@ -1,153 +1,151 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Award, ShieldCheck, Truck } from 'lucide-react';
-import { FEATURED_CATEGORIES } from '../data/products';
-import type { ProductCategory } from '../types/store';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Truck } from 'lucide-react';
+import { HERO_SLIDES } from '../data/products';
 
 interface HeroBannerProps {
   onShopCollection: () => void;
-  onSelectCategory: (cat: ProductCategory) => void;
   onOpenBulk: () => void;
 }
 
-export function HeroBanner({
-  onShopCollection,
-  onSelectCategory,
-  onOpenBulk,
-}: HeroBannerProps) {
+export function HeroBanner({ onShopCollection, onOpenBulk }: HeroBannerProps) {
+  const [slideIdx, setSlideIdx] = useState(0);
+  const activeSlide = HERO_SLIDES[slideIdx];
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6500);
+    return () => clearInterval(id);
+  }, []);
+
+  const prevSlide = () => setSlideIdx((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  const nextSlide = () => setSlideIdx((i) => (i + 1) % HERO_SLIDES.length);
+
   return (
     <section
       id="top"
-      className="border-b border-[#E6DDD0] bg-gradient-to-b from-[#FBF8F2] via-[#FAF4E8] to-[#FBF8F2] py-10 md:py-14"
+      className="relative overflow-hidden bg-[#FFF0CA] pt-10 pb-16 sm:pt-12 sm:pb-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Split Hero Banner */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          {/* Left Editorial Copy */}
+      {/* Subtle Sunlight Amber Accent Blob Matching Exotic Crate Warm Wash */}
+      <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-[#FFC837]/30 blur-3xl" />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <AnimatePresence mode="wait">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            key={activeSlide.id}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="lg:col-span-6"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35 }}
+            className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
           >
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#0E3B2E]/20 bg-[#0E3B2E]/8 px-3.5 py-1.5 text-xs font-bold tracking-wider text-[#0E3B2E] uppercase">
-              <Award size={14} className="text-[#C69335]" /> Direct from Al-Madinah Groves
-            </div>
+            {/* Left Copy */}
+            <div className="lg:col-span-6">
+              <div className="font-[family-name:var(--font-hand)] text-2xl sm:text-3xl font-bold tracking-wide text-[#3F730A]">
+                {activeSlide.kicker}
+              </div>
 
-            <h1 className="m-0 font-[family-name:var(--font-serif)] text-4xl sm:text-5xl lg:text-[58px] font-bold leading-[1.06] tracking-tight text-[#1E1915]">
-              Arabia&apos;s Finest,{' '}
-              <span className="italic text-[#0E3B2E]">Harvested Fresh</span>
-            </h1>
+              <h1 className="mt-1 font-[family-name:var(--font-display)] text-4xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.08] tracking-tight text-[#1F2021]">
+                {activeSlide.headlineTop}{' '}
+                <span className="text-[#6AAF50]">{activeSlide.headlineHighlight}</span>
+              </h1>
 
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#5C5146]">
-              Hand-graded Medina Ajwa &amp; Safawi Khajoor—naturally sweet, zero added glucose
-              syrup, and hygienically sealed for fresh Pan-India delivery.
-            </p>
+              <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#414141]">
+                {activeSlide.description}
+              </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <button
-                onClick={onShopCollection}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0E3B2E] px-7 py-3.5 text-sm font-bold text-[#FBF8F2] shadow-md hover:bg-[#144f3e] transition-all cursor-pointer"
-              >
-                Shop Collection <ArrowRight size={16} className="text-[#E09F3E]" />
-              </button>
-              <button
-                onClick={onOpenBulk}
-                className="inline-flex items-center gap-2 rounded-full border border-[#C69335] bg-white px-6 py-3.5 text-sm font-bold text-[#1E1915] hover:bg-[#FBF8F2] transition-colors cursor-pointer"
-              >
-                Bulk / Gifting
-              </button>
-            </div>
+              <div className="mt-6 flex flex-wrap items-center gap-3.5">
+                <button
+                  onClick={onShopCollection}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#6AAF50] px-7 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#3F730A] transition-colors cursor-pointer"
+                >
+                  Shop Collection <ArrowRight size={16} />
+                </button>
+                <button
+                  onClick={onOpenBulk}
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-[#1F2021] bg-white px-6 py-3 text-sm font-bold text-[#1F2021] hover:bg-[#1F2021] hover:text-white transition-colors cursor-pointer"
+                >
+                  Bulk &amp; Gifting Quote
+                </button>
+              </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E6DDD0] pt-5 text-xs font-semibold text-[#5C5146]">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck size={15} className="text-[#0E3B2E]" /> 100% Pure · No Added Sugar
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Truck size={15} className="text-[#C69335]" /> Free Shipping Above ₹1,499
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Right Studio Photography Frame */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, ease: 'easeOut', delay: 0.08 }}
-            className="lg:col-span-6"
-          >
-            <div className="relative overflow-hidden rounded-3xl border border-[#E6DDD0] bg-white p-3 shadow-[0_24px_60px_rgba(30,25,21,0.1)]">
-              <div className="relative aspect-[4/3.1] overflow-hidden rounded-2xl bg-[#F4EFE4]">
-                <img
-                  src="/images/hero-dates.jpg"
-                  alt="Glossy Ajwa and Safawi Dates on warm stone"
-                  className="h-full w-full object-cover"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E1915]/70 via-transparent to-transparent" />
-
-                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                  <div>
-                    <div className="text-[10.5px] font-bold tracking-[0.16em] text-[#E09F3E] uppercase">
-                      NEW SEASON HARVEST
-                    </div>
-                    <div className="font-[family-name:var(--font-serif)] text-2xl font-bold text-[#FBF8F2]">
-                      Ajwa &amp; Safawi Reserve
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-white/95 px-3.5 py-2 text-right shadow-sm">
-                    <div className="text-[10px] font-semibold text-[#5C5146] uppercase">
-                      500g Jar
-                    </div>
-                    <div className="text-base font-extrabold text-[#0E3B2E] tabular-price">
-                      ₹1,050
-                    </div>
-                  </div>
-                </div>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-[#414141]">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck size={15} className="text-[#3F730A]" /> 100% Pure · No Sugar Glaze
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Truck size={15} className="text-[#733620]" /> Free Shipping Above ₹1,499
+                </span>
               </div>
             </div>
-          </motion.div>
-        </div>
 
-        {/* 3-Column Featured Category / Promo Strip */}
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {FEATURED_CATEGORIES.map((cat, idx) => (
-            <motion.button
-              key={cat.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              onClick={() => {
-                onSelectCategory(cat.id);
-                document
-                  .getElementById('signature-collection')
-                  ?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="group relative overflow-hidden rounded-2xl border border-[#E6DDD0] bg-white text-left shadow-xs hover:border-[#C69335] transition-all cursor-pointer"
-            >
-              <div className="relative aspect-[16/9] overflow-hidden">
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0E3B2E]/90 via-[#0E3B2E]/35 to-transparent" />
-                <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2">
-                  <div>
-                    <div className="text-[10.5px] font-bold tracking-[0.14em] text-[#E09F3E] uppercase">
-                      {cat.caption}
-                    </div>
-                    <div className="font-[family-name:var(--font-serif)] text-xl font-bold text-[#FBF8F2]">
-                      {cat.title}
-                    </div>
-                  </div>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C69335] text-[#1E1915] transition-transform group-hover:translate-x-0.5">
-                    <ArrowRight size={15} />
+            {/* Right Framed Studio Image */}
+            <div className="lg:col-span-6">
+              <div className="relative overflow-hidden rounded-[28px] border-4 border-white bg-white shadow-[0_20px_50px_rgba(115,54,32,0.14)]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#F7F1E5]">
+                  <img
+                    src={activeSlide.image}
+                    alt={activeSlide.headlineHighlight}
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="absolute top-4 left-4 rounded-full bg-[#FFC837] px-3.5 py-1 text-xs font-extrabold text-[#1F2021] shadow-xs">
+                    {activeSlide.badge}
                   </span>
                 </div>
               </div>
-            </motion.button>
-          ))}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Exotic Crate Style Slider Controls */}
+        <div className="mt-7 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            {HERO_SLIDES.map((s, idx) => (
+              <button
+                key={s.id}
+                onClick={() => setSlideIdx(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                  idx === slideIdx ? 'w-8 bg-[#6AAF50]' : 'w-2.5 bg-[#1F2021]/20'
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={prevSlide}
+              aria-label="Previous slide"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2D4B0] bg-white text-[#1F2021] hover:border-[#6AAF50] hover:text-[#6AAF50] transition-colors cursor-pointer"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              onClick={nextSlide}
+              aria-label="Next slide"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2D4B0] bg-white text-[#1F2021] hover:border-[#6AAF50] hover:text-[#6AAF50] transition-colors cursor-pointer"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
         </div>
+      </div>
+
+      {/* Organic Curved White Wave Divider (Exotic Crate Elementor Shape Top/Bottom Signature) */}
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 leading-none">
+        <svg
+          viewBox="0 0 1440 48"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-7 w-full sm:h-10"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0 48H1440V16C1180 44 880 0 540 24C290 42 120 26 0 8V48Z"
+            fill="#FFFFFF"
+          />
+        </svg>
       </div>
     </section>
   );

@@ -37,49 +37,49 @@ export function CartDrawer({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex justify-end bg-[#1E1915]/55 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-[#1F2021]/55 backdrop-blur-xs"
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-full max-w-md flex-col border-l border-[#E6DDD0] bg-[#FBF8F2] text-[#1E1915] shadow-2xl"
+        className="flex h-full w-full max-w-md flex-col border-l border-[#EFE8DC] bg-[#F8F9FA] text-[#1F2021] shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-[#E6DDD0] bg-white px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#EFE8DC] bg-white px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag size={19} className="text-[#0E3B2E]" />
-            <h2 className="m-0 font-[family-name:var(--font-serif)] text-2xl font-bold">
+            <ShoppingBag size={19} className="text-[#6AAF50]" />
+            <h2 className="m-0 font-[family-name:var(--font-display)] text-xl font-extrabold">
               Your Shopping Cart
             </h2>
           </div>
           <button
             onClick={onClose}
             aria-label="Close Cart"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E6DDD0] bg-[#FBF8F2] text-[#1E1915] hover:border-[#C69335] cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#EFE8DC] bg-[#F8F9FA] text-[#1F2021] hover:border-[#6AAF50] cursor-pointer"
           >
             <X size={16} />
           </button>
         </div>
 
         {/* Free Shipping Progress Bar */}
-        <div className="border-b border-[#E6DDD0] bg-[#0E3B2E]/6 px-5 py-3.5">
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#1E1915]">
-            <Truck size={15} className="shrink-0 text-[#0E3B2E]" />
+        <div className="border-b border-[#EFE8DC] bg-[#EBF6E6] px-5 py-3.5">
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#1F2021]">
+            <Truck size={15} className="shrink-0 text-[#3F730A]" />
             {remainingForFree === 0 && subtotal > 0 ? (
-              <span className="text-[#0E3B2E]">
+              <span className="text-[#3F730A]">
                 Unlocked! Free express Pan-India shipping on this order.
               </span>
             ) : (
               <span>
                 Add{' '}
-                <strong className="text-[#0E3B2E] tabular-price">
+                <strong className="text-[#3F730A] tabular-price">
                   ₹{remainingForFree.toLocaleString('en-IN')}
                 </strong>{' '}
                 more for Free Pan-India Shipping
               </span>
             )}
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[#E6DDD0]">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-white">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#0E3B2E] to-[#C69335] transition-all duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-[#6AAF50] to-[#FFC837] transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -97,7 +97,7 @@ export function CartDrawer({
               </p>
               <button
                 onClick={onClose}
-                className="rounded-full bg-[#0E3B2E] px-6 py-3 text-sm font-bold text-[#FBF8F2] cursor-pointer"
+                className="rounded-full bg-[#6AAF50] px-6 py-3 text-sm font-bold text-white hover:bg-[#3F730A] cursor-pointer"
               >
                 Shop Collection
               </button>
@@ -188,9 +188,9 @@ export function CartDrawer({
 
             <button
               onClick={onCheckout}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0E3B2E] py-3.5 text-sm font-bold text-[#FBF8F2] hover:bg-[#14503e] transition-colors cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#6AAF50] py-3.5 text-sm font-bold text-white hover:bg-[#3F730A] transition-colors cursor-pointer"
             >
-              Proceed to Checkout <ArrowRight size={16} className="text-[#E09F3E]" />
+              Proceed to Checkout <ArrowRight size={16} />
             </button>
           </div>
         )}

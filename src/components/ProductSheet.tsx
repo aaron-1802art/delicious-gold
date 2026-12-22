@@ -22,11 +22,11 @@ export function ProductSheet({
   if (!product) return null;
 
   const tagColors =
-    product.tagTone === 'emerald'
-      ? 'bg-[#0E3B2E] text-[#FBF8F2]'
-      : product.tagTone === 'terracotta'
-        ? 'bg-[#A83232] text-[#FBF8F2]'
-        : 'bg-[#C69335] text-[#1E1915]';
+    product.tagTone === 'green'
+      ? 'bg-[#6AAF50] text-white'
+      : product.tagTone === 'orange'
+        ? 'bg-[#FE8F00] text-white'
+        : 'bg-[#FFC837] text-[#1F2021]';
 
   return (
     <div
@@ -143,9 +143,9 @@ export function ProductSheet({
                     onAddToCart(product, quantity);
                     onClose();
                   }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0E3B2E] px-6 py-3 text-sm font-bold text-[#FBF8F2] hover:bg-[#14503e] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#6AAF50] px-6 py-3 text-sm font-bold text-white hover:bg-[#3F730A] transition-colors cursor-pointer"
                 >
-                  <ShoppingBag size={15} className="text-[#E09F3E]" /> Add to Cart
+                  <ShoppingBag size={15} /> Add to Cart
                 </button>
               </div>
             ) : (
@@ -154,14 +154,14 @@ export function ProductSheet({
                   onClose();
                   onNotifyMe(product);
                 }}
-                className="inline-flex items-center gap-2 rounded-full border border-[#A83232] bg-[#A83232] px-6 py-3 text-sm font-bold text-white cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#FE8F00] bg-[#FE8F00] px-6 py-3 text-sm font-bold text-white cursor-pointer"
               >
                 <Bell size={15} /> Notify Me
               </button>
             )}
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#0E3B2E]">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#3F730A]">
             <ShieldCheck size={15} /> 7-Day Freshness Replacement Guarantee · COD Available
           </div>
         </div>

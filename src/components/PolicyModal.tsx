@@ -52,30 +52,30 @@ export function PolicyModal({ policy, onClose }: PolicyModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md rounded-2xl border border-[#E6DDD0] bg-[#FBF8F2] p-6 text-[#1E1915] shadow-2xl"
+        className="relative w-full max-w-md rounded-2xl border border-[#EFE8DC] bg-[#F8F9FA] p-6 text-[#1F2021] shadow-2xl"
       >
         <button
           onClick={onClose}
           aria-label="Close policy modal"
-          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#E6DDD0] bg-white text-[#1E1915] cursor-pointer"
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#EFE8DC] bg-white text-[#1F2021] cursor-pointer"
         >
           <X size={15} />
         </button>
 
-        <div className="text-xs font-bold tracking-[0.14em] text-[#C69335] uppercase">
+        <div className="text-xs font-bold tracking-[0.14em] text-[#6AAF50] uppercase">
           Delicious Gold Policies
         </div>
-        <h3 className="mt-1 mb-4 font-[family-name:var(--font-serif)] text-2xl font-bold">
+        <h3 className="mt-1 mb-4 font-[family-name:var(--font-display)] text-2xl font-extrabold">
           {info.title}
         </h3>
-        <ul className="mb-6 space-y-2.5 pl-4 text-sm leading-relaxed text-[#5C5146]">
+        <ul className="mb-6 space-y-2.5 pl-4 text-sm leading-relaxed text-[#414141]">
           {info.points.map((pt) => (
             <li key={pt}>{pt}</li>
           ))}
         </ul>
         <button
           onClick={onClose}
-          className="rounded-full bg-[#0E3B2E] px-6 py-2.5 text-sm font-bold text-[#FBF8F2] cursor-pointer"
+          className="rounded-full bg-[#6AAF50] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#3F730A] cursor-pointer"
         >
           Close
         </button>

@@ -23,11 +23,11 @@ export function ProductCard({
   const [justAdded, setJustAdded] = useState(false);
 
   const tagColors =
-    product.tagTone === 'emerald'
-      ? 'bg-[#0E3B2E] text-[#FBF8F2]'
-      : product.tagTone === 'terracotta'
-        ? 'bg-[#A83232] text-[#FBF8F2]'
-        : 'bg-[#C69335] text-[#1E1915]';
+    product.tagTone === 'green'
+      ? 'bg-[#6AAF50] text-white'
+      : product.tagTone === 'orange'
+        ? 'bg-[#FE8F00] text-white'
+        : 'bg-[#FFC837] text-[#1F2021]';
 
   const handleAction = () => {
     if (!isInStock) {
@@ -41,21 +41,21 @@ export function ProductCard({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.45 }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E6DDD0] bg-white shadow-[0_10px_30px_rgba(30,25,21,0.05)] transition-shadow hover:shadow-[0_18px_42px_rgba(30,25,21,0.1)]"
+      transition={{ duration: 0.4 }}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-[#EFE8DC] bg-white shadow-xs transition-all hover:border-[#6AAF50]/50 hover:shadow-[0_16px_38px_rgba(31,32,33,0.08)]"
     >
-      {/* Studio Photo Container */}
+      {/* Square / Clean Studio Frame */}
       <div
         onClick={() => onQuickView(product)}
-        className="relative aspect-[4/3.25] cursor-pointer overflow-hidden bg-[#FBF8F2]"
+        className="relative aspect-[4/3.3] cursor-pointer overflow-hidden bg-[#F8F9FA]"
       >
         <img
           src={product.image}
           alt={product.name}
-          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-106 ${
             !isInStock ? 'brightness-90 saturate-75' : ''
           }`}
         />
@@ -67,41 +67,41 @@ export function ProductCard({
           >
             {product.tag}
           </span>
-          <span className="rounded-full border border-[#E6DDD0] bg-white/95 px-2.5 py-1 text-xs font-bold text-[#1E1915] shadow-xs tabular-price">
+          <span className="rounded-full border border-[#EFE8DC] bg-white/95 px-2.5 py-1 text-xs font-bold text-[#1F2021] shadow-xs tabular-price">
             {product.weight}
           </span>
         </div>
 
-        {/* Quick View Pill */}
+        {/* Hover Quick View Strip (Exotic Crate Akola Style) */}
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
             onQuickView(product);
           }}
-          className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full border border-[#E6DDD0] bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#1E1915] shadow-xs hover:border-[#C69335] hover:text-[#0E3B2E] transition-colors cursor-pointer"
+          className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-[#1F2021] shadow-sm hover:bg-[#6AAF50] hover:text-white transition-colors cursor-pointer"
         >
-          <Eye size={13} className="text-[#C69335]" /> Quick View
+          <Eye size={13} /> Quick View
         </button>
 
         {!isInStock && (
-          <div className="pointer-events-none absolute bottom-3.5 left-3.5 rounded-full bg-[#A83232] px-3 py-1 text-[10.5px] font-bold tracking-wider text-white uppercase shadow-xs">
+          <div className="pointer-events-none absolute bottom-3.5 left-3.5 rounded-full bg-[#CF2E2E] px-3 py-1 text-[10.5px] font-bold tracking-wider text-white uppercase shadow-xs">
             Sold Out
           </div>
         )}
       </div>
 
-      {/* Elevated White Card Details */}
+      {/* Product Body */}
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-bold tracking-[0.1em] text-[#0E3B2E] uppercase">
+          <span className="text-[11px] font-bold tracking-wide text-[#3F730A] uppercase">
             {product.origin}
           </span>
           {product.toggleableStock && onToggleStock && (
             <button
               type="button"
               onClick={onToggleStock}
-              className="inline-flex items-center gap-1 rounded-full border border-[#D8CCB9] bg-[#FBF8F2] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#5C5146] hover:border-[#C69335] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E6E0D4] bg-[#F8F9FA] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#414141] hover:border-[#6AAF50] cursor-pointer"
             >
               <RefreshCw size={10} /> {isInStock ? 'In Stock' : 'Sold Out'}
             </button>
@@ -111,38 +111,41 @@ export function ProductCard({
         <div>
           <h3
             onClick={() => onQuickView(product)}
-            className="m-0 cursor-pointer font-[family-name:var(--font-serif)] text-2xl font-bold leading-snug text-[#1E1915] hover:text-[#0E3B2E] transition-colors"
+            className="m-0 cursor-pointer font-[family-name:var(--font-display)] text-lg font-bold leading-snug text-[#1F2021] hover:text-[#6AAF50] transition-colors"
           >
             {product.name}
           </h3>
-          <p className="mt-1 text-sm text-[#5C5146]">{product.subtitle}</p>
+          <p className="mt-1 text-xs sm:text-sm text-[#7A7A7A]">{product.subtitle}</p>
         </div>
 
         {/* Pricing */}
-        <div className="mt-auto flex items-baseline justify-between border-t border-[#F2EAE0] pt-3.5">
+        <div className="mt-auto flex items-baseline justify-between border-t border-[#F0EAE0] pt-3.5">
           <div className="flex items-baseline gap-2.5 tabular-price">
-            <span className="text-2xl font-extrabold text-[#1E1915]">
+            <span className="text-xl sm:text-2xl font-extrabold text-[#1F2021]">
               ₹{product.price.toLocaleString('en-IN')}
             </span>
             {product.compareAtPrice && (
-              <span className="text-sm font-medium text-[#8C7F72] line-through">
+              <span className="text-sm font-medium text-[#7A7A7A] line-through">
                 ₹{product.compareAtPrice.toLocaleString('en-IN')}
               </span>
             )}
           </div>
-          <span className="text-xs font-medium text-[#0E3B2E]">
-            {isInStock ? 'In Stock' : 'Restocking Soon'}
+          <span
+            className={`text-xs font-semibold ${isInStock ? 'text-[#6AAF50]' : 'text-[#CF2E2E]'}`}
+          >
+            {isInStock ? 'Ready to Ship' : 'Out of Stock'}
           </span>
         </div>
 
-        {/* Full-Width Emerald Add to Cart / Notify Me Button */}
+        {/* CTA Button */}
         {isInStock ? (
           <button
+            type="button"
             onClick={handleAction}
-            className={`mt-1 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-bold text-[#FBF8F2] transition-all cursor-pointer ${
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-bold transition-all cursor-pointer ${
               justAdded
-                ? 'bg-[#C69335] text-[#1E1915]'
-                : 'bg-[#0E3B2E] hover:bg-[#14503e]'
+                ? 'bg-[#FFC837] text-[#1F2021]'
+                : 'bg-[#6AAF50] text-white hover:bg-[#3F730A]'
             }`}
           >
             {justAdded ? (
@@ -151,16 +154,17 @@ export function ProductCard({
               </>
             ) : (
               <>
-                <ShoppingBag size={16} className="text-[#E09F3E]" /> Add to Cart
+                <ShoppingBag size={15} /> Add to Cart
               </>
             )}
           </button>
         ) : (
           <button
+            type="button"
             onClick={handleAction}
-            className="mt-1 flex w-full items-center justify-center gap-2 rounded-full border border-[#A83232] bg-[#A83232]/8 py-3 text-sm font-bold text-[#A83232] hover:bg-[#A83232] hover:text-white transition-colors cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#FE8F00] bg-white py-2.5 text-sm font-bold text-[#FE8F00] hover:bg-[#FE8F00] hover:text-white transition-colors cursor-pointer"
           >
-            <Bell size={15} /> Notify Me
+            <Bell size={15} /> Notify Me on Restock
           </button>
         )}
       </div>

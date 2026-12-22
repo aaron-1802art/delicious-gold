@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Menu, MessageCircle, Phone, Search, ShoppingBag, X } from 'lucide-react';
+import {
+  Globe,
+  Mail,
+  Menu,
+  MessageCircle,
+  Phone,
+  Search,
+  ShoppingBag,
+  X,
+} from 'lucide-react';
 import type { ProductCategory } from '../types/store';
 
 interface NavbarProps {
@@ -7,17 +16,18 @@ interface NavbarProps {
   onSearchChange: (q: string) => void;
   onSelectCategory: (cat: ProductCategory) => void;
   cartCount: number;
+  cartSubtotal: number;
   onOpenCart: () => void;
   onOpenInquiry: (mode: 'corporate' | 'wholesale' | 'contact') => void;
 }
 
 const NAV_LINKS: Array<{ label: string; href: string; category?: ProductCategory }> = [
   { label: 'Home', href: '#top' },
-  { label: 'Shop', href: '#signature-collection', category: 'all' },
-  { label: 'Combos', href: '#signature-collection', category: 'combos' },
-  { label: 'Bulk Orders', href: '#b2b-banners' },
-  { label: 'About', href: '#comparison' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About Us', href: '#about-company' },
+  { label: 'Our Products', href: '#signature-collection', category: 'all' },
+  { label: 'Gifting & Bulk', href: '#b2b-banners' },
+  { label: 'Blog', href: '#latest-blogs' },
+  { label: 'Contact Us', href: '#get-in-touch' },
 ];
 
 export function Navbar({
@@ -25,18 +35,14 @@ export function Navbar({
   onSearchChange,
   onSelectCategory,
   cartCount,
+  cartSubtotal,
   onOpenCart,
   onOpenInquiry,
 }: NavbarProps) {
-  const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLinkClick = (item: (typeof NAV_LINKS)[number]) => {
     setMobileMenuOpen(false);
-    if (item.label === 'Contact') {
-      onOpenInquiry('contact');
-      return;
-    }
     if (item.category) {
       onSelectCategory(item.category);
     }
@@ -44,36 +50,50 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40">
-      {/* Top Trust Bar — Deep Royal Emerald (#0E3B2E) */}
-      <div className="bg-[#0E3B2E] text-[#FBF8F2] text-xs px-4 py-2">
+    <header className="sticky top-0 z-40 shadow-xs">
+      {/* Tier 1: Exotic Crate Green Contact & Search Strip (#6AAF50) */}
+      <div className="bg-[#6AAF50] text-white text-xs px-4 py-2">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
-          <span className="font-medium tracking-wide">
-            Pan-India Delivery &nbsp;·&nbsp; 100% Authentic Arabian Dates &nbsp;·&nbsp;{' '}
-            <span className="text-[#E09F3E] font-semibold">Bulk &amp; Wholesale Inquiries</span>
-          </span>
-
-          <div className="hidden sm:flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
               href="tel:+919820000000"
-              className="inline-flex items-center gap-1.5 text-[#FBF8F2]/90 hover:text-[#E09F3E] transition-colors"
+              className="inline-flex items-center gap-1.5 font-medium text-white hover:text-[#FFF0CA] transition-colors"
             >
               <Phone size={12} /> +91 98200 00000
             </a>
+            <a
+              href="mailto:care@deliciousgold.in"
+              className="hidden sm:inline-flex items-center gap-1.5 font-medium text-white/95 hover:text-[#FFF0CA] transition-colors"
+            >
+              <Mail size={12} /> care@deliciousgold.in
+            </a>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="hidden md:inline text-white/90 font-medium">
+              Direct Arabian Dates Importer · Pan-India Supply
+            </span>
             <button
               onClick={() => onOpenInquiry('wholesale')}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#C69335] px-3 py-0.5 text-[11px] font-bold text-[#1E1915] hover:bg-[#E09F3E] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1F2021] px-3 py-0.5 text-[11px] font-semibold text-white hover:bg-[#3F730A] transition-colors cursor-pointer"
             >
-              <MessageCircle size={11} /> WhatsApp Desk
+              <MessageCircle size={11} className="text-[#FFC837]" /> Wholesale Desk
             </button>
+            <a
+              href="#get-in-touch"
+              aria-label="Pan-India Supply"
+              className="hidden sm:inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors"
+            >
+              <Globe size={12} />
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Clean Sticky Header — Crisp White/Cream with Hairline Border */}
-      <div className="border-b border-[#E6DDD0] bg-[#FFFFFF]/95 backdrop-blur-md">
+      {/* Tier 2: Main Brand Navigation Bar (Crisp White) */}
+      <div className="border-b border-[#EFE8DC] bg-white/98 backdrop-blur-md">
         <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          {/* Delicious GOLD Badge Logo */}
+          {/* Left: Logo + Exporter Subline */}
           <a
             href="#top"
             onClick={(e) => {
@@ -86,94 +106,95 @@ export function Navbar({
             <img
               src="/logo.png"
               alt="Delicious Gold Logo"
-              className="h-10 w-10 rounded-full border border-[#C69335]/50 object-cover shadow-xs"
+              className="h-10 w-10 rounded-full border border-[#6AAF50]/40 object-cover shadow-2xs"
             />
             <div className="leading-none">
-              <div className="font-[family-name:var(--font-serif)] text-xl sm:text-2xl font-bold tracking-wide text-[#1E1915]">
-                Delicious <span className="text-[#C69335]">GOLD</span>
+              <div className="font-[family-name:var(--font-display)] text-lg sm:text-xl font-extrabold tracking-tight text-[#1F2021]">
+                DELICIOUS <span className="text-[#6AAF50]">GOLD</span>
               </div>
-              <div className="hidden sm:block text-[10px] font-semibold tracking-[0.2em] text-[#0E3B2E] uppercase mt-0.5">
-                Royal Arabian Dates
+              <div className="hidden sm:block text-[10px] font-semibold tracking-wide text-[#7A7A7A] mt-0.5">
+                Pure Madinah Dates · FSSAI Certified
               </div>
             </div>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7">
+          {/* Center: Clean Horizontal Navigation */}
+          <nav className="hidden lg:flex items-center gap-6">
             {NAV_LINKS.map((item) => (
               <button
                 key={item.label}
                 onClick={() => handleLinkClick(item)}
-                className="text-sm font-semibold text-[#1E1915]/80 hover:text-[#0E3B2E] transition-colors cursor-pointer"
+                className="text-[13.5px] font-semibold text-[#1F2021] hover:text-[#6AAF50] transition-colors cursor-pointer"
               >
                 {item.label}
               </button>
             ))}
           </nav>
 
-          {/* Search & Cart Drawer Trigger */}
+          {/* Right: Inline Search + Cart Bag */}
           <div className="flex items-center gap-2.5">
-            <button
-              onClick={() => setSearchOpen((prev) => !prev)}
-              aria-label="Toggle Search"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6DDD0] bg-[#FBF8F2] text-[#1E1915] hover:border-[#C69335] transition-colors cursor-pointer"
-            >
-              {searchOpen ? <X size={16} /> : <Search size={16} />}
-            </button>
+            <div className="relative hidden md:block">
+              <Search
+                size={14}
+                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[#7A7A7A]"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search Ajwa, Safawi..."
+                className="h-9 w-44 rounded-full border border-[#E6E0D4] bg-[#F8F9FA] pr-3 pl-8 text-xs text-[#1F2021] placeholder:text-[#7A7A7A] focus:border-[#6AAF50] focus:bg-white focus:outline-none transition-all lg:w-48"
+              />
+            </div>
 
             <button
               onClick={onOpenCart}
               aria-label="Open Cart Drawer"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#0E3B2E] px-4 py-2 text-sm font-semibold text-[#FBF8F2] shadow-sm hover:bg-[#134c3b] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#6AAF50] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#3F730A] transition-colors cursor-pointer"
             >
-              <ShoppingBag size={16} className="text-[#E09F3E]" />
-              <span className="hidden sm:inline">Cart</span>
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C69335] px-1.5 text-xs font-bold text-[#1E1915] tabular-price">
-                {cartCount}
+              <ShoppingBag size={15} />
+              <span className="tabular-price">
+                {cartCount} {cartCount === 1 ? 'Item' : 'Items'}
               </span>
+              {cartSubtotal > 0 && (
+                <span className="hidden sm:inline border-l border-white/30 pl-2 tabular-price">
+                  ₹{cartSubtotal.toLocaleString('en-IN')}
+                </span>
+              )}
             </button>
 
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Open Navigation Menu"
-              className="flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-[#E6DDD0] bg-[#FBF8F2] text-[#1E1915] cursor-pointer"
+              aria-label="Toggle Menu"
+              className="flex lg:hidden h-9 w-9 items-center justify-center rounded-full border border-[#E6E0D4] bg-[#F8F9FA] text-[#1F2021] cursor-pointer"
             >
-              {mobileMenuOpen ? <X size={17} /> : <Menu size={17} />}
+              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
         </div>
 
-        {/* Expandable Search Input */}
-        {searchOpen && (
-          <div className="border-t border-[#E6DDD0] bg-[#FBF8F2] px-4 py-3">
-            <div className="mx-auto flex max-w-md items-center gap-2.5 rounded-full border border-[#D8CCB9] bg-white px-4 py-2 shadow-xs">
-              <Search size={15} className="text-[#C69335]" />
+        {/* Mobile Menu + Mobile Search */}
+        {mobileMenuOpen && (
+          <div className="border-t border-[#EFE8DC] bg-white px-4 py-4 lg:hidden space-y-3">
+            <div className="relative">
+              <Search
+                size={14}
+                className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#7A7A7A]"
+              />
               <input
                 type="search"
-                autoFocus
                 value={searchQuery}
-                onChange={(e) => {
-                  onSearchChange(e.target.value);
-                  document
-                    .getElementById('signature-collection')
-                    ?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                placeholder="Search Ajwa, Safawi, or 1kg Combo..."
-                className="w-full bg-transparent text-sm text-[#1E1915] placeholder:text-[#7A6F64] focus:outline-none"
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search Ajwa, Safawi, 1kg Combo..."
+                className="w-full rounded-full border border-[#E6E0D4] bg-[#F8F9FA] py-2 pr-4 pl-9 text-sm text-[#1F2021] focus:border-[#6AAF50] focus:outline-none"
               />
             </div>
-          </div>
-        )}
-
-        {/* Mobile Nav Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#E6DDD0] bg-white px-4 py-3">
-            <div className="flex flex-col divide-y divide-[#F0E8DA]">
+            <div className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
                 <button
                   key={item.label}
                   onClick={() => handleLinkClick(item)}
-                  className="py-3 text-left text-sm font-semibold text-[#1E1915] hover:text-[#0E3B2E]"
+                  className="rounded-lg px-2 py-2 text-left text-sm font-semibold text-[#1F2021] hover:bg-[#F7F1E5] hover:text-[#3F730A] cursor-pointer"
                 >
                   {item.label}
                 </button>

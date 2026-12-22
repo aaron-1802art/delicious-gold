@@ -73,18 +73,18 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
 
         {submitted ? (
           <div className="py-5 text-center">
-            <CheckCircle2 size={46} className="mx-auto mb-3 text-[#0E3B2E]" />
-            <h3 className="font-[family-name:var(--font-serif)] text-2xl font-bold">
+            <CheckCircle2 size={46} className="mx-auto mb-3 text-[#6AAF50]" />
+            <h3 className="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[#1F2021]">
               {isNotify ? 'Alert Registered' : 'Inquiry Received'}
             </h3>
-            <p className="mt-2 mb-6 text-sm text-[#5C5146]">
+            <p className="mt-2 mb-6 text-sm text-[#414141]">
               {isNotify
                 ? `We will contact ${contact} as soon as the 1kg Combo restocks.`
                 : `Thank you${name ? `, ${name}` : ''}. Our desk will reach out on ${contact} shortly.`}
             </p>
             <button
               onClick={handleClose}
-              className="rounded-full bg-[#0E3B2E] px-6 py-2.5 text-sm font-bold text-[#FBF8F2] cursor-pointer"
+              className="rounded-full bg-[#6AAF50] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#3F730A] cursor-pointer"
             >
               Back to Store
             </button>
@@ -144,7 +144,7 @@ export function InquiryModal({ mode, notifyProduct, onClose }: InquiryModalProps
 
             <button
               type="submit"
-              className="w-full rounded-full bg-[#0E3B2E] py-3 text-sm font-bold text-[#FBF8F2] hover:bg-[#14503e] cursor-pointer"
+              className="w-full rounded-full bg-[#6AAF50] py-3 text-sm font-bold text-white hover:bg-[#3F730A] cursor-pointer"
             >
               {isNotify ? 'Notify Me on Restock' : 'Submit Request'}
             </button>

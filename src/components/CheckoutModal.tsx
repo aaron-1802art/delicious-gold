@@ -72,23 +72,23 @@ export function CheckoutModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E6DDD0] bg-[#FBF8F2] p-6 text-[#1E1915] shadow-2xl"
+        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#EFE8DC] bg-[#F8F9FA] p-6 text-[#1F2021] shadow-2xl"
       >
         <button
           onClick={handleCloseAll}
           aria-label="Close checkout"
-          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#E6DDD0] bg-white text-[#1E1915] hover:border-[#C69335] cursor-pointer"
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#EFE8DC] bg-white text-[#1F2021] hover:border-[#6AAF50] cursor-pointer"
         >
           <X size={16} />
         </button>
 
         {confirmedOrder ? (
           <div className="py-4 text-center">
-            <CheckCircle2 size={50} className="mx-auto mb-3 text-[#0E3B2E]" />
-            <div className="text-xs font-bold tracking-[0.14em] text-[#C69335] uppercase">
+            <CheckCircle2 size={50} className="mx-auto mb-3 text-[#6AAF50]" />
+            <div className="text-xs font-bold tracking-[0.14em] text-[#6AAF50] uppercase">
               ORDER CONFIRMED
             </div>
-            <h2 className="mt-1 font-[family-name:var(--font-serif)] text-3xl font-bold">
+            <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-extrabold">
               Thank You, {confirmedOrder.customerName}!
             </h2>
             <p className="mt-2 mb-5 text-sm text-[#5C5146]">
@@ -118,7 +118,7 @@ export function CheckoutModal({
 
             <button
               onClick={handleCloseAll}
-              className="rounded-full bg-[#0E3B2E] px-7 py-3 text-sm font-bold text-[#FBF8F2] cursor-pointer"
+              className="rounded-full bg-[#6AAF50] px-7 py-3 text-sm font-bold text-white hover:bg-[#3F730A] cursor-pointer"
             >
               Continue Shopping
             </button>
@@ -126,10 +126,10 @@ export function CheckoutModal({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
-              <div className="text-xs font-bold tracking-[0.14em] text-[#C69335] uppercase">
+              <div className="text-xs font-bold tracking-[0.14em] text-[#6AAF50] uppercase">
                 PAN-INDIA EXPRESS CHECKOUT
               </div>
-              <h2 className="mt-1 font-[family-name:var(--font-serif)] text-3xl font-bold">
+              <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-extrabold">
                 Delivery &amp; Payment
               </h2>
             </div>
@@ -203,8 +203,8 @@ export function CheckoutModal({
                       onClick={() => setPaymentMethod(opt.id)}
                       className={`flex flex-col items-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold cursor-pointer ${
                         active
-                          ? 'border-[#0E3B2E] bg-[#0E3B2E] text-[#FBF8F2]'
-                          : 'border-[#E6DDD0] bg-white text-[#1E1915]'
+                          ? 'border-[#6AAF50] bg-[#6AAF50] text-white'
+                          : 'border-[#EFE8DC] bg-white text-[#1F2021]'
                       }`}
                     >
                       <Icon size={15} />
@@ -217,22 +217,22 @@ export function CheckoutModal({
 
             {error && <div className="text-xs font-semibold text-[#A83232]">{error}</div>}
 
-            <div className="flex items-center justify-between border-t border-[#E6DDD0] pt-4">
+            <div className="flex items-center justify-between border-t border-[#EFE8DC] pt-4">
               <div>
-                <div className="text-xs text-[#5C5146]">Total Payable</div>
-                <div className="text-xl font-extrabold text-[#0E3B2E] tabular-price">
+                <div className="text-xs text-[#7A7A7A]">Total Payable</div>
+                <div className="text-xl font-extrabold text-[#3F730A] tabular-price">
                   ₹{totalAmount.toLocaleString('en-IN')}
                 </div>
               </div>
               <button
                 type="submit"
-                className="rounded-full bg-[#0E3B2E] px-6 py-3 text-sm font-bold text-[#FBF8F2] hover:bg-[#14503e] cursor-pointer"
+                className="rounded-full bg-[#6AAF50] px-6 py-3 text-sm font-bold text-white hover:bg-[#3F730A] cursor-pointer"
               >
                 Place Order
               </button>
             </div>
 
-            <div className="flex items-center justify-center gap-1.5 text-xs text-[#0E3B2E]">
+            <div className="flex items-center justify-center gap-1.5 text-xs text-[#3F730A]">
               <ShieldCheck size={14} /> FSSAI Hygiene · 24-Hr Dispatch
             </div>
           </form>
